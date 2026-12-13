@@ -1,0 +1,267 @@
+# Bab 8, edisi Bahasa Indonesia. Build: python tools/i18n.py build 8
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch08.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 8
+source: en/08-most-inland-place.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"Indonesia in sand colour in a sea with blue rings. Each ring is 100 kilometres wide and lighter than the one before. Around the islands they follow the coast, and far out they become round.\"": "#| fig-alt: \"Indonesia berwarna pasir di laut dengan cincin-cincin biru. Setiap cincin selebar 100 kilometer dan lebih terang daripada yang sebelumnya. Di sekeliling pulau, cincin-cincin itu mengikuti pantai, dan di kejauhan menjadi bulat.\""
+  "#| fig-alt: \"Borneo in colours from dark blue at the coast to pale yellow in the middle, with thin lines of equal distance. A large white circle fills the island. Three orange lines run from a white point in its middle to three orange dots on the coast, two in the north-west and one in the south-east.\"": "#| fig-alt: \"Kalimantan dengan warna dari biru tua di pantai sampai kuning pucat di tengah, dengan garis-garis tipis berjarak sama. Lingkaran putih yang besar memenuhi pulau itu. Tiga garis jingga membentang dari titik putih di tengahnya ke tiga titik jingga di pantai, dua di barat laut dan satu di tenggara.\""
+  "#| fig-alt: \"Borneo drawn only by thousands of straight lines on black. They form fans, whose tips lie on the coast. The lines are dark blue near the coast and pale yellow at their inner ends. Dark gaps between the fans meet in the middle of the island.\"": "#| fig-alt: \"Kalimantan yang hanya digambar dengan ribuan garis lurus dengan latar hitam. Garis-garis itu membentuk kipas, dengan ujung di pantai. Garisnya biru tua di dekat pantai dan kuning pucat di ujung dalamnya. Celah-celah gelap di antara kipas bertemu di tengah pulau.\""
+  "#| fig-alt: \"The islands from Sumatra to New Guinea in dark blue, with a bright middle in Borneo and a less bright one in New Guinea. A white circle with an orange point stands in each of eighteen islands, the largest one in Borneo. The circles of Sulawesi and Java are small and almost equal.\"": "#| fig-alt: \"Pulau-pulau dari Sumatra sampai Papua berwarna biru tua, dengan bagian tengah yang terang di Kalimantan dan yang kurang terang di Papua. Lingkaran putih dengan titik jingga ada di masing-masing dari delapan belas pulau, yang terbesar di Kalimantan. Lingkaran di Sulawesi dan Jawa kecil dan hampir sama besar.\""
+  "#| fig-alt: \"The South Pacific in colours from dark blue near land to pale yellow far from it. A white point lies in the middle of a huge white circle. Three orange lines reach from it to the edge of the circle: to a tiny island in the north, to Easter Island in the north-east, and to the coast of Antarctica in the south. South America is at the right edge, and many tiny islands lie in the upper left.\"": "#| fig-alt: \"Pasifik Selatan dengan warna dari biru tua di dekat daratan sampai kuning pucat di tempat yang jauh darinya. Sebuah titik putih terletak di tengah lingkaran putih yang sangat besar. Tiga garis jingga membentang darinya ke tepi lingkaran: ke pulau yang sangat kecil di utara, ke Pulau Paskah di timur laut, dan ke pantai Antarktika di selatan. Amerika Selatan ada di tepi kanan, dan banyak pulau yang sangat kecil ada di kiri atas.\""
+  "#| fig-alt: \"Indonesia as a mosaic of bright colours. A white dot marks each airport, and around it the land is dark red. With distance it turns orange and then pale yellow. Thin dark lines separate the areas, and they run exactly along the brightest places.\"": "#| fig-alt: \"Indonesia sebagai mosaik dengan warna-warna terang. Titik putih menandai setiap bandara, dan di sekelilingnya daratan berwarna merah tua. Semakin jauh, warnanya berubah menjadi jingga, lalu kuning pucat. Garis-garis gelap yang tipis memisahkan wilayah-wilayahnya, dan letaknya tepat di sepanjang tempat yang paling terang.\""
+  "# The most inland point of Borneo: the raster and the true coast line must agree to two cells": "# Titik di Kalimantan yang terjauh dari laut: raster dan garis pantai yang sebenarnya harus cocok sampai dua sel"
+  "# Point Nemo against NOAA: 48 degrees 52.6 minutes south, 123 degrees 23.6 minutes west, 2,688 km": "# Point Nemo dibandingkan dengan NOAA: 48 derajat 52,6 menit LS, 123 derajat 23,6 menit BB, 2.688 km"
+cells:
+  - n: 0
+    en: "e9db90c269bb"
+    id: |-
+      ---
+      title: "Bab 8: Tempat terjauh dari laut"
+      glance:
+        story: "Bagian III, Wilayah. Bab 7 menggambar garis-garis di laut dengan jarak yang sama dari pantai. Bab ini mengukur jarak yang sama di daratan: tempat mana yang paling jauh dari pantai?"
+        build: "Titik di Kalimantan yang paling jauh dari laut, lingkaran terbesar di setiap pulau, titik di samudra yang paling jauh dari daratan, dan wilayah di sekitar setiap bandara di Indonesia"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Ruang kosong sekitar 300 MB"
+        time: "Perintah-perintahnya memerlukan sedikit lebih dari dua menit saat diuji, termasuk unduhan sebesar 4 MB"
+        level: "Menengah; raster dan poligon dipakai bersama"
+      ---
+  - n: 1
+    en: "f61f43d5445c"
+    id: |-
+      # Bab 8: Tempat terjauh dari laut
+
+      Tempat mana di Kalimantan yang paling jauh dari pantai mana pun? Pertanyaannya mudah, tetapi jawabannya tidak ada dalam data sebuah peta. Yang diperlukan adalah **jarak** ke pantai, yang dihitung untuk setiap tempat di pulau itu.
+
+      GDAL melakukannya dengan satu perintah, yang mengubah peta menjadi peta jarak. Bab ini menemukan titik yang paling jauh dari laut di sebuah pulau, lalu di delapan belas pulau sekaligus, kemudian titik di samudra yang paling jauh dari daratan mana pun, yang memiliki nama sendiri. Bagian terakhir menghitung wilayah cakupan setiap bandara di Indonesia.
+  - n: 2
+    en: "08647b8b8939"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - mengubah bentuk apa pun menjadi peta jarak, dengan satu pipeline;
+      - menemukan tempat nilai maksimum dalam sebuah raster, dan posisinya di Bumi;
+      - menjelaskan mengapa titik yang paling jauh dari laut adalah pusat lingkaran yang menyentuh pantai di tiga tempat;
+      - menggambar jalur terpendek ke laut dari ribuan tempat;
+      - menjalankan perhitungan yang sama untuk banyak wilayah sekaligus;
+      - memilih proyeksi yang mempertahankan jarak, dan memeriksa hasilnya terhadap hasil yang telah diterbitkan;
+      - membagi daratan di antara titik-titik, sehingga setiap tempat masuk ke wilayah titik terdekat.
+  - n: 3
+    en: "4644d1bc5de9"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch08`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch08). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "a0d6138fe5a3"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). Folder ini berisi daratan Indonesia sebagai satu bentuk, dalam meter. Gambar daratan itu sebagai raster dengan sel 3 km:
+  - n: 8
+    en: "f7eb49a26136"
+    id: |-
+      | Perintah | Fungsinya |
+      |---|---|
+      | `rasterize` | 1 adalah daratan, dan 0 adalah semua yang lain |
+      | `edit --nodata none` | mengubah file itu sendiri. `rasterize` menandai 0 sebagai "tanpa data", dan perintah berikutnya akan melewati sel-sel ini |
+      | `proximity` | memberi setiap sel jaraknya ke daratan terdekat, dalam meter |
+      | `color-map` | warna baru setiap 100 km. `nearest` mengambil warna terdekat dari filenya dan tidak mencampur warna |
+
+      **Periksa sebelum lanjut.** Di dekat pantai, cincin-cincinnya mengikuti bentuk setiap teluk. Lebih jauh ke luar, rinciannya hilang dan cincinnya menjadi bulat. Di selatan Jawa, tidak ada cincin di sekeliling Pulau Christmas. Pulau itu milik Australia, dan file ini hanya berisi daratan Indonesia.
+
+      Bab ini menghitung kebalikannya: berapa jauh dari daratan ke laut?
+  - n: 9
+    en: "d993beda0fd1"
+    id: |-
+      ## 1. Semua daratan, bagian demi bagian
+
+      Daratan Bumi berasal dari Natural Earth, dalam dua file: satu berisi bagian-bagian yang besar, dan satu lagi berisi 2.795 pulau kecil, yang nanti akan penting. `-explodecollections` memberi setiap bagian barisnya sendiri:
+  - n: 11
+    en: "9196449df676"
+    id: |-
+      Bagian-bagian itu tidak memiliki nama. File kecil `islands.csv` berisi nama dan satu titik di dalamnya untuk masing-masing dari delapan belas pulau, dan `st_intersects` menemukan bagian yang memuat titik itu. Cara ini dapat memberi nama pada bentuk, atau memilih satu dari ribuan bentuk.
+
+      Untuk bekerja tanpa koneksi, unduh [kedua](https://naciscdn.org/naturalearth/10m/physical/ne_10m_land.zip) [file itu](https://naciscdn.org/naturalearth/10m/physical/ne_10m_minor_islands.zip), seluruhnya 3,6 MB, lalu ubah awal alamatnya seperti di [Bab 1, bagian 9](01-other-side-of-the-earth.ipynb#the-same-line-with-your-own-copy).
+  - n: 12
+    en: "310b574dcb89"
+    id: |-
+      ## 2. Peta jarak
+
+      Ambil Kalimantan, lalu proyeksikan ke meter, dengan pusat proyeksi di pulau itu:
+  - n: 14
+    en: "9e42ebba8c30"
+    id: |-
+      Baris kedua adalah yang paling penting di bab ini:
+
+      | Langkah | Fungsinya |
+      |---|---|
+      | `rasterize --burn 1 --init 0` | menggambar pulau itu ke dalam sel 1 km: 1 adalah daratan, dan 0 adalah laut |
+      | `edit --nodata none` | menjadikan nilai nol angka biasa. Langkah berikutnya memerlukan lautnya |
+      | `proximity --target-values 0` | untuk **setiap** sel, jarak ke sel terdekat yang bernilai 0. Di daratan, itu adalah jarak ke laut |
+      | `--distance-units geo` | dalam meter. Tanpa opsi ini, jawabannya dalam sel |
+
+      Baris ketiga mencari nilai terbesar di dalam pulau itu. `max_center_x` dan `max_center_y` adalah tempatnya. Baris terakhir mengubah tempat ini kembali ke derajat, dan memberikan **posisi nilai maksimum**: 0,43 derajat LU dan 114,17 derajat BT, sekitar 328 km dari laut.
+
+      **`--strategy raster`** diperlukan di sini. Dengan strategi bawaan, GDAL 3.12.3 berhenti mendadak jika harus menemukan tempat nilai maksimum di beberapa wilayah (ledger L72), dan bagian 5 akan melakukannya.
+  - n: 15
+    en: "566f88c0d90f"
+    id: |-
+      ## 3. Tiga tempat di pantai dengan jarak yang sama
+
+      Raster mengukur dalam sel 1 km, dari tengah ke tengah. Garis pantai yang sebenarnya lebih tepat. Ukur dari titik itu ke pantai, lalu temukan **semua** tempat di pantai yang jaraknya hampir sama dekat:
+  - n: 17
+    en: "638a3daa61b0"
+    id: |-
+      Ada tiga tempat, bukan satu atau dua. Ini ada alasannya. Misalkan hanya satu tempat di pantai yang terdekat. Maka, satu langkah menjauhinya akan menuju titik yang lebih jauh dari laut. Dengan dua tempat, langkah seperti itu masih ada, di sepanjang garis tengah di antara keduanya. Baru dengan **tiga** tempat, langkah seperti itu tidak ada lagi. Jadi, titik yang paling jauh dari laut adalah pusat lingkaran terbesar yang muat di dalam pulau itu, dan lingkaran ini menyentuh pantai di sedikitnya tiga tempat.
+
+      Gambar lingkaran itu. Warnanya adalah jarak, dan garis gelap yang tipis adalah tempat-tempat dengan jarak yang sama, setiap 50 km:
+  - n: 20
+    en: "b6f8e6c952c4"
+    id: |-
+      **Periksa sebelum lanjut.** Garis-garis berjarak sama ini adalah cincin dari [Bab 7](07-simplifying-borders.ipynb#lines-in-the-sea), tetapi di sisi daratan. Di dekat pantai, garisnya mengikuti bentuk setiap teluk, dan lebih jauh ke dalam menjadi sederhana. Garis-garis terang di antaranya adalah tempat dengan dua titik terdekat di pantai.
+
+      Kota apa saja yang ada di dekat tempat ini? Hitung yang terdekat:
+  - n: 22
+    en: "dbe7ea17f6c4"
+    id: |-
+      Daftar Natural Earth hanya berisi kota yang lebih besar, dan kota yang terdekat berjarak hampir 300 km. Titik ini terletak di Indonesia, di Kabupaten Murung Raya, Kalimantan Tengah, pada ketinggian sekitar 1.500 m di atas permukaan laut (ledger L76).
+  - n: 23
+    en: "765744edd1d9"
+    id: |-
+      ## 4. Jalur terpendek ke laut
+
+      Raster itu berisi jarak ke laut, tetapi tidak berisi arahnya. `st_shortestline` memberikan garisnya. Letakkan satu titik setiap 12 km, dalam baris-baris yang setiap baris keduanya digeser setengah langkah, lalu gambar garis terpendek dari setiap titik ke pantai:
+  - n: 26
+    en: "3341cad2d8c8"
+    id: |-
+      **Periksa sebelum lanjut.** Tidak ada garis luar yang digambar, tetapi bentuk pulaunya tetap terlihat. Setiap kipas berakhir di sebuah tanjung: banyak tempat memiliki titik terdekat yang sama, karena tanjung terletak lebih ke luar daripada pantai di sebelahnya. Teluk adalah pantai terdekat hanya untuk sedikit tempat.
+
+      Celah-celah gelap adalah garis tempat dua pantai terdekat sama jauhnya. Di kedua sisinya, garis-garis terpendek menuju pantai yang berbeda. Celah-celah itu bertemu di tengah pulau, dan salah satu titik temunya adalah titik putih dari bagian 3.
+  - n: 27
+    en: "7e63f594b40f"
+    id: |-
+      ## 5. Delapan belas pulau dalam satu baris
+
+      Sekarang jalankan perhitungan yang sama untuk semua pulau dalam daftar. Baris-barisnya hampir tidak berubah. Proyeksinya harus mencakup seluruh kepulauan, dan zonanya kini terdiri dari banyak bentuk:
+  - n: 29
+    en: "9f8ed13fd139"
+    id: |-
+      `--include-field name` menyalin namanya ke dalam hasil. Beberapa baris tabel ini mungkin tidak terduga:
+
+      - **Pulau Papua lebih besar daripada Kalimantan, tetapi titiknya yang paling jauh dari laut lebih dekat ke laut.** Pulau yang panjang tidak memiliki tempat yang jauh dari laut.
+      - **Sulawesi sepertiga lebih besar daripada Jawa,** dan titiknya yang paling jauh dari laut hampir tidak lebih jauh. Sulawesi terdiri dari empat semenanjung yang sempit.
+      - Kolom terakhir adalah bagian pulau yang terletak di dalam lingkaran terbesarnya. Untuk pulau yang bulat, angkanya 100 persen. Sulawesi mencapai 15, dan hanya Halmahera, yang bentuknya serupa, yang lebih kecil.
+
+      Proyeksi `cea` tidak tepat untuk jarak. Di dekat khatulistiwa kesalahannya kecil, dan pada lintang 10 derajat sekitar 1,5 persen (ledger L73).
+  - n: 32
+    en: "14b2e6e7a8bf"
+    id: |-
+      ## 6. Titik di samudra yang terjauh dari daratan
+
+      Sekarang pertanyaan sebaliknya: tempat mana di laut yang paling jauh dari daratan mana pun? Letaknya di Pasifik Selatan, dan disebut **Point Nemo**, dari nama kapten dalam novel Jules Verne. Badan kelautan Amerika Serikat, NOAA, memberikan koordinatnya: 48°52,6′ LS dan 123°23,6′ BB, sekitar 2.688 km dari daratan terdekat (ledger L74). Jadi, cara di bab ini dapat diperiksa terhadap jawaban yang sudah diketahui.
+
+      Satu hal berbeda: ukurannya. Pada jarak ribuan kilometer, peta datar tidak dapat mempertahankan semua jarak. Namun, proyeksi **azimuthal equidistant** (`aeqd`) mempertahankan jarak dari **titik pusatnya** ke mana pun. Jadi, kerjakan dalam dua langkah: temukan tempatnya secara kasar, lalu letakkan pusat proyeksinya di sana. Mula-mula secara kasar, dengan sel 10 km:
+  - n: 34
+    en: "174f88502b1a"
+    id: |-
+      Tiga rincian berubah. `--target-values 1` kini memberikan jarak ke **daratan** terdekat. `--all-touched` menggambar setiap sel yang disentuh sebuah pulau, karena banyak pulau lebih kecil daripada satu sel dan akan hilang. Zonanya juga bukan sebuah pulau, melainkan sebuah kotak di tengah raster. Di dekat tepi raster, daratan di luarnya tidak ikut dihitung, sehingga jarak di sana terlalu besar.
+
+      Jawaban pertama terletak di dekat 49 derajat LS dan 124 derajat BB. Sekarang letakkan pusat sebuah proyeksi sama jarak di sana, lalu hitung lagi dengan sel 2 km:
+  - n: 36
+    en: "eeb387214182"
+    id: |-
+      **Apakah hasilnya benar?** Hampir, tetapi selisihnya terlalu besar. Titik kami terletak pada 49,02 derajat LS, sedangkan titik NOAA pada 48,88. Selisihnya sekitar 16 km, jauh lebih besar daripada satu sel. Jarak kami juga terlalu besar, 2.704 dan bukan 2.688 km.
+
+      NOAA menyebutkan tiga daratan terdekat: Pulau Ducie, Motu Nui di dekat Pulau Paskah, dan **Pulau Maher** di Antarktika. Apakah Pulau Maher ada di peta kami? Letaknya pada 72°58′ LS dan 126°22′ BB (ledger L74):
+  - n: 38
+    en: "1d6045501d4c"
+    id: |-
+      Pulau itu tidak ada: daratan terdekat di peta kami berjarak 34 km dari tempatnya. Jadi, tambahkan pulau itu, sebagai pulau bundar yang sangat kecil dan dibuat sendiri, lalu jalankan baris-baris yang sama sekali lagi:
+  - n: 40
+    en: "406fcfd52da7"
+    id: |-
+      **Periksa sebelum lanjut.** Dengan satu pulau tambahan, yang sangat kecil di peta ini, titiknya berpindah 16 km, dan kini terletak dalam jarak satu kilometer dari titik NOAA. Jaraknya juga benar sampai sekitar satu kilometer. Lingkarannya pun menyentuh tiga daratan.
+
+      Ini hasil penting dari bab ini: **tempat yang paling jauh bergantung pada pulau yang paling kecil.** Peta yang tidak memuat sebuah pulau kecil menggeser nilai maksimumnya. Hasil untuk Kalimantan di bagian 2 memiliki kelemahan yang sama. Garis pantai Natural Earth disederhanakan, jadi anggap hasil itu benar sampai beberapa kilometer.
+  - n: 43
+    en: "e6ec1df4cf43"
+    id: |-
+      ## 7. Bandara mana yang terdekat?
+
+      Pertanyaan di sini bukan seberapa jauh bandara terdekat, melainkan **yang mana**. Setiap tempat di Indonesia memiliki satu bandara terdekat, dan semua tempat dengan bandara terdekat yang sama membentuk satu wilayah. Pembagian seperti ini disebut **diagram Voronoi**, dan SQL memiliki fungsi untuknya.
+
+      `airports.csv` berisi 243 bandara di Indonesia, yaitu yang masih dipakai dan memiliki kode IATA, seperti CGK. Datanya berasal dari [OurAirports](https://ourairports.com/data/), daftar yang dibuat para sukarelawan, di domain publik (ledger L75). File itu dibuat dari daftar lengkapnya dengan baris berikut, jika Anda memerlukan yang lebih baru atau negara lain:
+
+      ```
+      ogr2ogr -f CSV airports.csv "CSV:/vsicurl/https://davidmegginson.github.io/ourairports-data/airports.csv" -dialect SQLite -sql "select iata_code iata, name, municipality town, type, round(cast(longitude_deg as real),5) lon, round(cast(latitude_deg as real),5) lat from airports where iso_country='ID' and iata_code<>'' and type in ('large_airport','medium_airport','small_airport') order by 1"
+      ```
+
+      (Daftar itu juga memiliki kolom untuk bandara dengan penerbangan berjadwal. Kami tidak memakai kolom ini. Untuk beberapa bandara nilainya tampak meragukan, dan kode IATA lebih mudah diperiksa.)
+  - n: 45
+    en: "28d2eb207743"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `st_collect(geom)` | semua bandara sebagai satu bentuk dengan banyak titik, karena fungsinya hanya menerima satu bentuk |
+      | `st_voronojdiagram` | membagi bidangnya. Di SpatiaLite, namanya memang ditulis dengan `j` |
+      | `-explodecollections` | satu baris untuk setiap sel |
+      | `join ... on st_intersects(c.geom,a.geom)` | sel-sel itu telah kehilangan namanya. Setiap sel berisi tepat satu bandara, dan mendapatkan namanya kembali |
+      | `st_intersection(c.geom,i.geom)` | hanya mengambil daratannya. `indonesia.gpkg.zip` adalah daratan dari Bab 7 dalam satu bentuk |
+
+      **Apakah hasilnya benar?** Jumlah luas wilayah semua bandara sama dengan luas negara. Tidak ada daratan yang hilang, dan tidak ada yang dihitung dua kali.
+
+      Tiga dari lima wilayah terluas terletak di bagian dalam Kalimantan, di sekitar titik dari bagian 2. Wilayah yang luas tidak berarti bandara yang ramai. Artinya, bandara itu tidak memiliki tetangga yang dekat.
+  - n: 46
+    en: "ec5ea67eeac0"
+    id: |-
+      ## 8. Dua cara menuju batas yang sama
+
+      Bagian ini membandingkan cara dengan raster dan cara dari bagian 7. Hitung jarak ke bandara terdekat sebagai raster, lalu gambar batas-batas wilayahnya di atasnya:
+  - n: 49
+    en: "822abb449406"
+    id: |-
+      **Periksa sebelum lanjut.** Warnanya berasal dari raster yang tidak memakai wilayah-wilayah itu. Garisnya berasal dari geometri yang tidak memakai rasternya. Setiap garis terletak di sepanjang tempat yang paling terang. Memang harus demikian: di sebuah batas, dua bandara sama jauhnya, dan di kedua sisinya salah satunya lebih dekat.
+
+      Batas di antara titik selalu lurus, sedangkan batas di antara pantai dapat melengkung, seperti di bagian 4. Namun, prinsipnya sama.
+
+      Tempat mana di Indonesia yang paling jauh dari semua bandara ini? Barisnya sama dengan yang di bagian 2:
+  - n: 51
+    en: "bdb6fd494536"
+    id: |-
+      Tempat itu adalah pulau kecil di Laut Banda, di Kabupaten Maluku Barat Daya. Bandara terdekat berjarak 237 km, dan yang kedua hampir sama jauhnya. Secara rata-rata di Indonesia, jarak ke bandara yang memiliki kode adalah 55 km, dalam garis lurus.
+  - n: 52
+    en: "889bbb93e584"
+    id: |-
+      ## Coba sendiri
+
+      - **Pulau Anda sendiri.** Tambahkan satu baris ke `islands.csv`, dengan titik yang terletak di pulau itu. Untuk negara tanpa pantai, baris-baris yang sama menemukan tempat yang paling jauh dari perbatasan.
+      - **Danau sebagai air.** Baris-baris di bab ini memperlakukan Danau Toba sebagai daratan. Hapus danau-danau dari Sumatra dengan `st_difference`, lalu periksa seberapa jauh titiknya berpindah.
+      - **Sel yang lebih halus.** Ganti 1000 dengan 250 di bagian 2. Filenya menjadi 16 kali lebih besar. Seberapa jauh titiknya berpindah?
+      - **Titik lain.** Ganti bandara dengan rumah sakit, sekolah, atau daftar Anda sendiri. Tempat mana yang paling jauh dari titik terdekatnya?
+      - **Tempat di Asia yang paling jauh dari laut.** Di mana letaknya? Anda memerlukan proyeksi lain, dan kedua langkah dari bagian 6.
+  - n: 53
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 55
+    en: "e977ba7a4324"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | `zonal-stats` berhenti setelah beberapa wilayah, atau shell melaporkan program berhenti mendadak | `max_center_x` dengan strategi bawaan, di GDAL 3.12.3 (ledger L72) | `--strategy raster` |
+      | Jaraknya berupa angka kecil seperti 328 | Jaraknya dalam sel | `--distance-units geo` |
+      | Seluruh peta berwarna sama | `proximity` tidak menemukan target | `edit --nodata none` sebelumnya, dan `--target-values` yang benar |
+      | Jarak terbesar ada di tepi raster | Daratan atau laut di luar tepinya tidak ikut dihitung | `--extent` yang lebih besar, dan zona di tengah |
+      | `Argument '-t_srs' not allowed with '-a_srs'` | `-a_srs` hanya mencatat sistemnya dan tidak mengonversi koordinat | `-s_srs` bersama `-t_srs` |
+      | `no such function: st_voronoidiagram` | SpatiaLite menulisnya dengan `j` | `st_voronojdiagram` |
+  - n: 56
+    en: "1b7f7de3abb8"
+    id: |-
+      ## Selanjutnya
+
+      Di bab ini, sebuah raster dibuat dari bentuk, dan isinya adalah jarak. Sebagian besar raster berisi hal lain, misalnya ketinggian permukaan tanah. [Bab 9: Relief dengan garis profil](09-relief-with-profile-lines.ipynb) bekerja ke arah sebaliknya, dari raster ke bentuk, dan menggambar ketinggian seluruh pulau dengan sedikit garis.
+
+      Daratan dan kota: [Natural Earth](https://www.naturalearthdata.com/), di domain publik. Bandara: [OurAirports](https://ourairports.com/data/), di domain publik, dibaca pada 3 Desember 2026. Daratan Indonesia: Badan Pusat Statistik (BPS), melalui OCHA, CC BY-IGO, disederhanakan dan digabungkan, seperti di Bab 7.

@@ -1,0 +1,432 @@
+# Bab 15, edisi Bahasa Indonesia. Build: python tools/i18n.py build 15
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch15.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 15
+source: en/15-tsunami-walking-times.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"A dark map of Padang, between the sea and the mountains. The city is bright where people live. Inland it is grey. Along the coast, a strip is turquoise, and large orange areas lie on its inner side and in the south, at the river Arau.\"": "#| fig-alt: \"Peta gelap kota Padang, di antara laut dan pegunungan. Kota itu terang di tempat penduduknya tinggal. Bagian dalamnya abu-abu. Di sepanjang pantai, sebuah jalur berwarna pirus, dan daerah jingga yang luas terletak di sisi dalamnya dan di selatan, di Sungai Arau.\""
+  "#| fig-alt: \"Four maps of the coast of Padang side by side, with a dark sea. Below 5 m is orange and red, above is pale to dark blue. The first has polygons with one colour each. The second is pale blue with a few small orange spots. The third has triangles with smooth colours and sharp edges. The fourth has a broad orange strip along the coast, with fine details.\"": "#| fig-alt: \"Empat peta pantai Padang berdampingan, dengan laut yang gelap. Di bawah 5 m berwarna jingga dan merah, di atasnya biru pucat sampai biru tua. Peta pertama berisi poligon dengan masing-masing satu warna. Peta kedua biru pucat dengan beberapa bintik jingga kecil. Peta ketiga berisi segitiga dengan warna halus dan tepi tajam. Peta keempat memiliki jalur jingga yang lebar di sepanjang pantai, dengan rincian yang halus.\""
+  "#| fig-alt: \"A dark map of Padang between the sea and the mountains, bright where people live. The inner city and the valleys are turquoise. Towards the coast, the colour changes to yellow, orange and red, and the beach is purple. The strip is widest in the north and narrows to the south, where it ends in yellow at the river Arau, before a hill.\"": "#| fig-alt: \"Peta gelap kota Padang di antara laut dan pegunungan, terang di tempat penduduknya tinggal. Bagian dalam kota dan lembah-lembahnya berwarna pirus. Ke arah pantai, warnanya berubah menjadi kuning, jingga, dan merah, dan pantainya ungu. Jalur ini paling lebar di utara dan menyempit ke selatan, dan di sana berakhir dengan warna kuning di Sungai Arau, sebelum sebuah bukit.\""
+  "#| fig-alt: \"The same map of the city, now in three colours only. The whole interior is blue. A broad strip along the coast, with the old city centre in it, is cream white. Directly at the beach, in the north, is a thin bright pink strip.\"": "#| fig-alt: \"Peta kota yang sama, sekarang hanya dalam tiga warna. Seluruh bagian dalam biru. Jalur lebar di sepanjang pantai, yang mencakup pusat kota lama, berwarna krem. Tepat di pantai, di utara, ada jalur tipis berwarna merah muda terang.\""
+  "#| fig-alt: \"The same map of the city with a red strip along the coast. In the south, the strip is covered by overlapping yellow circles. Six mint green circles follow to the north along the coast, one after another. Between and beyond them, the strip stays red. The interior is blue-grey.\"": "#| fig-alt: \"Peta kota yang sama dengan jalur merah di sepanjang pantai. Di selatan, jalur ini tertutup lingkaran-lingkaran kuning yang bertumpang tindih. Enam lingkaran hijau mint menyusul ke utara di sepanjang pantai, satu demi satu. Di antara dan di luar lingkaran itu, jalurnya tetap merah. Bagian dalam kota berwarna biru keabu-abuan.\""
+  "#| fig-alt: \"The same map of the city by village. In the north, five villages along the coast are pale yellow. South of them, some are orange and red, a few are violet. The old centre and the whole interior are grey.\"": "#| fig-alt: \"Peta kota yang sama menurut kelurahan. Di utara, lima kelurahan di sepanjang pantai berwarna kuning pucat. Di selatannya, beberapa berwarna jingga dan merah, dan sedikit yang ungu. Pusat kota lama dan seluruh bagian dalam abu-abu.\""
+cells:
+  - n: 0
+    en: "b1fcc137f747"
+    id: |-
+      ---
+      title: "Bab 15: Waktu berjalan ke tempat aman saat tsunami"
+      glance:
+        story: "Bagian VI, Keputusan. Bab-bab sebelumnya mengukur jarak, ketinggian, hujan, perubahan, dan jumlah penduduk. Bab ini memakai beberapa di antaranya bersama-sama untuk mendukung sebuah keputusan"
+        build: "Peta Padang yang diwarnai menurut waktu berjalan ke tempat aman; peta yang sama untuk 27 kombinasi asumsi, karena asumsinya mungkin salah; satu baris yang menemukan tempat terbaik untuk selter baru, dan yang terbaik berikutnya jika Anda menjalankannya lagi; dan satu tabel untuk wali kota"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Bab 8 menjelaskan kueri SQL pada raster"
+        time: "Perintah-perintahnya memerlukan sekitar dua menit saat diuji, termasuk unduhan sebesar sekitar 10 MB, atau sedikit lebih cepat dengan salinan di dalam folder. Ruang kosong sekitar 400 MB"
+        level: "Menengah; dua kueri yang lebih panjang di bagian 5 dan 6 ada di dalam file, dengan komentar"
+      ---
+  - n: 1
+    en: "ebb929e8cb8b"
+    id: |-
+      # Bab 15: Waktu berjalan ke tempat aman saat tsunami
+
+      Bab-bab sebelumnya mengukur jarak, ketinggian, dan jumlah penduduk. Bab ini memakai ukuran-ukuran itu bersama-sama, untuk mendukung sebuah keputusan: di mana selter sebaiknya dibangun, dan kelurahan mana yang didahulukan?
+
+      Tempatnya Padang, ibu kota Sumatra Barat. Di lepas pantainya, megathrust Mentawai telah mengumpulkan regangan sejak gempa besar tahun 1797 dan 1833. Keduanya menyebabkan tsunami di Padang (ledger L144). Suatu hari akan ada lagi. Pertanyaan bab ini adalah: **siapa yang tidak dapat berjalan ke tempat aman tepat waktu?**
+
+      Jawabannya berupa sebuah angka, dan angka ini tidak akan tepat. Jadi, paruh kedua bab ini mengukur seberapa besar ketidakpastiannya, dan menunjukkan keputusan apa yang tetap dapat diambil.
+  - n: 2
+    en: "4142134cac68"
+    id: |-
+      ::: {.callout-warning}
+      ## Ini latihan, bukan rencana evakuasi
+
+      Bab ini memakai data terbuka, garis lurus, dan asumsi. Jika Anda tinggal di Padang, atau mengunjunginya, pakai peta evakuasi dan rambu-rambu dari kota (BPBD Kota Padang). Dalam latihannya, kota meminta orang-orang di zona bahaya untuk pergi **segera dan secara mandiri**, berjalan cepat dan tidak berlari, ke selter atau ke tanah yang aman (ledger L150).
+      :::
+  - n: 3
+    en: "ff7a89bedd03"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - mengubah beberapa raster menjadi **satu tabel sel**, dan menjawab banyak pertanyaan dengannya;
+      - mengukur bagaimana atap-atap dalam model ketinggian dari satelit mengubah jumlah penduduk;
+      - membuat permukaan dari sedikit pengukuran dengan tiga cara, dan mengujinya dengan titik-titik yang tidak dipakai;
+      - menggambar satu gambar dengan dua pesan: warna untuk bahayanya, terangnya untuk penduduknya;
+      - menghitung hasil untuk 27 kombinasi asumsi sekaligus;
+      - menemukan tempat yang baik untuk selter baru, satu demi satu;
+      - menulis tabel untuk orang yang tidak memakai peta.
+  - n: 4
+    en: "05f703332d83"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch15`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch15). Di notebook ini, sel berikut yang melakukannya.
+  - n: 6
+    en: "5237f4084612"
+    id: |-
+      ## Pemanasan
+
+      Berapa penduduk Padang yang tinggal lebih rendah dari 5 m? Anda memerlukan peta penduduk, yang ada di dalam folder (`people.tif`, WorldPop 2025, ledger L79), dan relief yang dipakai sejak Bab 0, dari servernya. Tempatkan keduanya pada sel yang sama, selebar 30 m:
+  - n: 8
+    en: "b1de0f28f93a"
+    id: |-
+      **Tanpa koneksi,** pakai salinannya: `gdal raster convert offline_roofs.tif roofs.tif --overwrite`. Sekarang tandai sel-sel yang rendah, lalu jumlahkan penduduk di atasnya:
+  - n: 10
+    en: "af50fbfc5d9b"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `-r sum` | peta penduduk memiliki sel 92 m. Setiap orang di dalamnya harus dihitung di **satu** sel kecil, bukan di semuanya. `sum` membagi penduduknya ke sel-sel kecil, dan jumlah totalnya tetap sama |
+      | `(H<5) ? 1 : 0` | 1 di tempat yang ketinggiannya di bawah 5 m |
+      | `zonal-stats ... --stat sum` | menjumlahkan penduduk, sekali untuk sel dengan 0, dan sekali untuk sel dengan 1 |
+
+      **Periksa sebelum lanjut.** Baris kedua menunjukkan 189.000 orang. Sebuah laporan kini dapat dimulai dengan "sekitar 190.000 orang tinggal lebih rendah dari 5 m".
+
+      Namun, angka ini terlalu kecil, dengan selisih hampir 90.000 orang. Ketiga baris itu tidak memiliki kesalahan. Penyebabnya ada di datanya: filenya bernama `roofs.tif` (atap), dan bagian berikutnya menjelaskan alasannya.
+  - n: 11
+    en: "b01ca398b164"
+    id: |-
+      ## 1. Ketinggian tanah, atau ketinggian atap?
+
+      Satelit radar mengukur permukaan tertinggi yang dapat dijangkaunya dari atas. Di kota, permukaan ini sering berupa atap. Jadi, di model ini, penduduk Padang ditempatkan pada ketinggian atapnya, bukan pada ketinggian tanah.
+
+      Ada model yang atap dan pohonnya telah dihapus. Salah satunya adalah **DeltaDTM**, yang dibuat untuk pantai rendah di seluruh dunia (ledger L142). Tile-tile-nya untuk Asia ada dalam satu file zip sebesar 17 GB. Bab ini memerlukan dua di antaranya. GDAL dapat membaca di dalam file zip di server, dan hanya mengunduh bagian yang diperlukan:
+  - n: 13
+    en: "4651c1e6e22a"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `/vsicurl/https://...` | file di sebuah server |
+      | `/vsizip/{...}/name.tif` | file **di dalam** file zip. Kurung kurawal menunjukkan di mana nama zip-nya berakhir, karena yang ini tidak memiliki `.zip` dalam namanya |
+      | `edit --nodata none` | airnya bernilai -9999, sebagai "tanpa data". Di sini nilainya harus tetap menjadi angka biasa. Jika tidak, `calc` menulis 0 untuknya, dan laut menjadi daratan pada 0 m |
+
+      Ini memerlukan sekitar 8 detik di sini. **Tanpa koneksi,** pakai `gdal raster convert offline_ground.tif ground.tif --overwrite`, lalu baris kedua.
+
+      ### Satu tabel sel
+
+      Inilah metode terpenting di bab ini. Tumpuk ketiga rasternya, lalu tulis **setiap sel sebagai satu baris** tabel:
+  - n: 15
+    en: "bcfa15bea2bc"
+    id: |-
+      `band_1` adalah jumlah penduduk, `band_2` tanahnya, dan `band_3` atapnya. (Jumlah penduduknya bukan bilangan bulat, karena petanya adalah perkiraan. Peta itu membagi penduduk sebuah kecamatan ke bangunan-bangunannya.)
+
+      Tabelnya memiliki 810.000 baris, yang dapat diolah SQLite dengan cepat. Satu kueri juga dapat menjawab beberapa pertanyaan sekaligus:
+  - n: 17
+    en: "083f37cf5792"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `json_array(3,5,7,10,15)` | daftar lima ketinggian |
+      | `json_each(...)` | membuat tabel kecil dari daftar itu. Koma di depannya menggabungkan setiap sel dengan setiap ketinggian |
+      | `case when ... then band_1 end` | penduduk sel ini, jika selnya lebih rendah. `sum` tidak menghitung yang lain |
+      | `band_2>-9000` | hanya daratan. Beberapa ribu orang berada di sel air, karena kedua peta menggambar garis pantai secara berbeda |
+
+      **Periksa sebelum lanjut.** Di bawah 5 m, atap memberikan 185.000 orang, dan tanah memberikan 278.000. Itu satu setengah kalinya. Lihat juga baris-baris lainnya. Pada 3 m, angkanya hampir dua kali lipat. Pada 15 m, keduanya hampir sama. Galat satu atau dua meter tidak penting di bukit. Galat itu penting di pantai yang rendah, dan di situlah bahayanya.
+
+      Penelitian lain menemukan hal yang sama. Di seluruh dunia, 110 juta orang tinggal di bawah air pasang tinggi saat ini, menurut model ketinggian yang telah dikoreksi dari galat seperti itu. Model lama dari Space Shuttle memberikan 28 juta (ledger L151). Di Padang sendiri, sebuah kelompok peneliti menghitung tsunami yang sama pada dua model ketinggian. Pada model lokal yang baik, tsunami itu menggenangi 16 km². Pada model dari Space Shuttle, 7 km² (ledger L149).
+
+      Di mana orang-orang yang tidak tercakup dalam model dengan atap? Berikan kelas kepada setiap sel, beri warna, dan buat lebih terang di tempat yang lebih banyak **penduduknya**:
+  - n: 20
+    en: "a65f42eca523"
+    id: |-
+      Abu-abu: tanahnya lebih tinggi dari 5 m. Pirus: lebih rendah dari 5 m di kedua model. **Jingga: lebih rendah dari 5 m, tetapi hanya di model tanpa atap.**
+
+      | Bagian | Fungsinya |
+      |---|---|
+      | `C` | warnanya, dengan tiga band |
+      | `P/6` | penduduk untuk setiap sel, sehingga sel dengan 6 orang memiliki terang penuh (di sini itu berarti 67 orang per hektare) |
+      | `min(1,...)` | tidak ada sel yang lebih terang daripada warnanya |
+      | `0.2+...*0.9` | sel tanpa penduduk mempertahankan seperlima warnanya |
+      | `S*0.05` | sedikit bayangan, agar pegunungannya tidak sepenuhnya hitam |
+      | `(G<-9000) ? C` | air mendapat warnanya tanpa perubahan |
+
+      Satu baris ini membuat peta dengan dua pesan: warnanya menunjukkan **kelas**, dan terangnya menunjukkan **jumlah penduduk**. Sawah yang jingga tetap gelap. Bab ini memakai baris yang sama empat kali lagi, dan hanya warna di `c.tif` yang berubah.
+  - n: 21
+    en: "f60be6ccaf46"
+    id: |-
+      ## 2. Dari sedikit pengukuran menjadi permukaan
+
+      Mungkin tidak ada DeltaDTM untuk tempat Anda, atau Anda tidak yakin akan mutunya. Kalau begitu, Anda dapat mengukur ketinggiannya sendiri. Seberapa baik hasilnya dengan 200 titik?
+
+      `spots.csv` berisi 200 titik ketinggian. Titik-titik ini tidak diukur di lapangan. Untuk latihan ini, 200 sel yang berpenduduk dipilih secara acak, dan ketinggiannya dibaca dari model tanah di bagian 1. Ini berguna untuk pengujian, karena permukaan yang benar diketahui, dan setiap hasil dapat dibandingkan dengannya.
+
+      Bab 0 telah menunjukkan ketiga metodenya: titik terdekat, rata-rata semua titik, dan segitiga. Di sana, yang halus adalah yang terburuk. Mula-mula sisihkan 50 titik, dan jangan pakai untuk permukaannya. Lalu buat permukaan dari 150 titik lainnya:
+  - n: 23
+    en: "16874396b019"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `nearest` | setiap sel mengambil ketinggian titik terdekat |
+      | `invdist` | setiap sel mengambil rata-rata dari **semua** titik. Yang dekat memiliki bobot lebih besar |
+      | `linear` | menghubungkan titik-titik menjadi segitiga, dan memasang bidang datar pada masing-masing |
+      | `id>50` | tidak memakai 50 titik pertama. Titik-titiknya dipilih secara acak, sehingga 50 yang pertama sama baiknya dengan yang lain |
+      | `--zfield height` | kolom dengan angkanya |
+
+      Sekarang pengujiannya. Gambar lingkaran kecil di sekitar masing-masing dari 50 titik itu, lalu baca semua permukaan di sana. Sebagai perbandingan, model satelit dengan atapnya ditambahkan:
+  - n: 25
+    en: "381d8add5126"
+    id: |-
+      `error_m` adalah galat rata-rata di titik-titik yang disisihkan, dalam meter. (DeltaDTM berakhir pada 30 m, jadi 30 berarti "30 atau lebih", dan `min(30,...)` memberikan batas yang sama kepada yang lain.) `leans_by_m` adalah rata-rata **dengan** tandanya: di atas 0, permukaannya terlalu tinggi.
+
+      Jadi, model satelit memiliki galat terkecil, yaitu 1,4 m, rata-rata semua titik jelas memiliki yang terbesar, dan dua lainnya di antaranya. Banyak laporan akan berhenti di sini, dan menyarankan model satelit.
+
+      Bab 0 mengajukan pertanyaan lain: **bagaimana galat seperti itu mengubah sebuah keputusan?** Hitung lagi penduduknya:
+  - n: 28
+    en: "c34784a39759"
+    id: |-
+      Tiga baris terakhir meletakkan empat jendela berdampingan, seperti di Bab 14 (`GTI:` membaca tabelnya sebagai satu gambar).
+
+      **Periksa sebelum lanjut.** Dari kiri: titik terdekat, rata-rata semua titik, segitiga, dan tanah yang benar. Jingga adalah lebih rendah dari 5 m. Baca tabelnya bersama gambarnya:
+
+      - **Titik terdekat** terdiri dari poligon dengan masing-masing satu ketinggian. Tampaknya sederhana, tetapi angkanya tidak buruk.
+      - **Rata-rata semua titik** tampak halus. Namun, sembilan dari sepuluh orang tidak tercakup. Jauh dari sebuah titik, hasilnya mendekati ketinggian rata-rata semua titik, termasuk bukit-bukit. Hanya daerah kecil tanah rendah yang tersisa, di sekitar titik-titik yang rendah.
+      - **Segitiga** memiliki bidang datar dan tepi tajam. Di tempat dengan sedikit titik, seperti di selatan, sebagian tanah rendah tidak tercakup.
+      - **Atap** memiliki galat terkecil. Namun, model ini menempatkan lebih banyak orang di sisi yang salah dari batas 5 m daripada titik terdekat atau segitiga.
+
+      Bagaimana permukaan dengan galat terkecil dapat memberikan jawaban yang lebih buruk? Lihat `leans_by_m`. Galat titik terdekat dan segitiga ada yang ke atas **dan** ada yang ke bawah. Sebagian orang tidak tercakup dan sebagian lagi ditambahkan, dan dalam jumlahnya, banyak galat ini saling meniadakan. Atap selalu lebih tinggi daripada tanah. Jadi, galat model satelit kecil, tetapi hampir semuanya ke arah yang sama, dan ke arah ini sebagian penduduk hilang dari hasilnya.
+
+      Jadi, jangan hanya memeriksa seberapa besar sebuah galat. Periksa juga arahnya.
+
+      Pengujian yang sama dengan 20 kumpulan titik lain memberikan antara 221.000 dan 306.000 orang dengan titik terdekat, dan antara 198.000 dan 266.000 dengan segitiga (ledger L153). Angka yang benar untuk latihan ini adalah 278.000. Jadi, satu hasil seperti itu tidak pasti, tetapi 150 pengukuran yang baik dapat sama bergunanya dengan model satelit.
+
+      (Pengukuran yang baik berarti sipat datar, atau penerima GNSS yang baik. Sebelum Anda memakai ketinggian dari ponsel, uji di titik yang ketinggiannya diketahui.)
+  - n: 29
+    en: "cf28f1eb0dbd"
+    id: |-
+      ## 3. Berapa lama berjalan ke tempat aman?
+
+      Tanah yang rendah saja belum berarti bahaya. Jika ada bukit di belakang rumah, orang dapat berjalan naik. Jadi, yang diperlukan adalah **waktu** ke tempat aman. Pertama-tama, apa yang dianggap aman? Bab ini memakai ketinggian, seperti kota Padang, dan menambahkan jarak, karena gelombang kehilangan kekuatannya di daratan:
+
+      > Sebuah tempat dianggap aman jika tanahnya pada ketinggian 10 m atau lebih, **atau** jika jaraknya 3 km atau lebih dari laut lepas.
+
+      Kedua angka ini adalah asumsi. Zona lama kota ini adalah: merah di bawah 5 m, kuning dari 5 sampai 10 m, dan hijau di atas 15 m. Satu penelitian tentang Padang menganggap semua yang di atas 10 m aman (ledger L147). Untuk 3 km, tidak ditemukan angka resmi. Dalam tsunami hasil perhitungan, airnya mencapai 1 sampai 2,5 km ke dalam kota, dan angka yang lebih besar adalah pilihan yang hati-hati. Bagian 4 menguji semua asumsi ini.
+
+      ### Di mana laut lepasnya?
+
+      Di model tanah, laut adalah air, begitu juga sungai yang mengalir melalui kota. Namun, hanya jarak ke laut lepas yang diperlukan. Bagaimana satu baris dapat memisahkan keduanya? **Sungai adalah air yang tidak pernah jauh dari daratan:**
+  - n: 31
+    en: "5eb42a9e45ed"
+    id: |-
+      `proximity` menulis untuk setiap sel seberapa jauh sel terdekat dengan nilai 1. Baris pertama memberikan jarak ke daratan kepada setiap sel air. Baris kedua mempertahankan air yang lebih dari 300 m dari daratan, yang pasti laut, lalu mengukur dari sana. Jadi, `sea.tif` mulai dari garis 300 m dari pantai, dan 3 km dari pantai adalah 3.300 di dalamnya.
+
+      ### Tempat aman harus cukup luas
+
+      Sekarang tempat-tempat yang aman, dan jarak ke sana:
+  - n: 33
+    en: "912c46e9816b"
+    id: |-
+      Bab 0 memakai `sieve` untuk menghapus daerah-daerah kecil. Di sini hal itu penting. Tanpa langkah ini, ada 47 daerah kecil tanah aman di kota yang rendah. Salah satunya hanya seluas tiga lapangan sepak bola, dan 13.700 orang tinggal dalam jarak 15 menit berjalan kaki darinya. Di peta, semuanya akan dianggap aman, padahal ruang di sana tidak cukup. Jadi, hanya tempat dengan 30 sel, yaitu 2,7 hektare, atau lebih yang dihitung.
+
+      `way2.tif` berisi garis lurus ke tanah aman, dalam meter. Namun, orang tidak berjalan dalam garis lurus. Perbandingan dengan jalan-jalan di OpenStreetMap, untuk semua orang di zona bahaya, menunjukkan bahwa jarak melalui jalan 1,4 kali lebih panjang (ledger L152). Seberapa cepat orang berjalan? Bab ini memakai 1,1 m per detik, jalan yang lambat, karena sebuah keluarga berjalan dengan kecepatan anggotanya yang paling lambat (ledger L146). Jadi, menitnya adalah:
+
+      > garis lurus × 1,4 / 1,1 / 60
+  - n: 36
+    en: "ec0ff556a7e5"
+    id: |-
+      **Periksa sebelum lanjut.** Orang-orang di daerah pirus berada di tempat aman, atau di dekatnya. Kuning adalah 15 menit berjalan kaki, jingga kemerahan 25, dan pantai yang ungu memerlukan 45 atau lebih.
+
+      Lihat bagian selatan, di tempat jalur merah berakhir dengan warna kuning di muara Sungai Arau. Di belakang sungai ada sebuah bukit, Gunung Padang, dan garis lurusnya menyeberangi air. Melalui jalan dan jembatan, orang-orang di sana memerlukan sekitar 15 menit, bukan 12. Di sini, selisihnya kecil. Namun, selalu periksa rintangan apa yang dilintasi garis lurus Anda.
+
+      Sekarang angkanya:
+  - n: 38
+    en: "80b196504515"
+    id: |-
+      Baris-baris ini juga menyiapkan data untuk bagian-bagian berikutnya. `way1.tif` dan `way3.tif` dibuat dengan baris yang sama, tetapi dengan definisi "aman" yang lain: 5 m atau 2 km, dan 15 m atau 4 km. `village.tif` berisi nomor *kelurahan* di setiap sel. Semuanya masuk ke dalam satu tabel, `city.gpkg`. Di dalamnya, `band_3`, `band_4`, dan `band_5` adalah ketiga jaraknya.
+
+      Berapa waktu yang tersedia? Perkiraan yang telah diterbitkan untuk gelombang pertama di Padang adalah sekitar 20, 30, dan 40 menit (ledger L144). Namun, orang tidak mulai berjalan pada detik pertama. Mula-mula ada gempanya sendiri, lalu peringatannya, lalu persiapannya, misalnya mengumpulkan anak-anak. Satu penelitian menghitung 15 menit untuk ini (ledger L146). Jika gelombangnya memerlukan 30 menit, tersisa **15 menit untuk berjalan**.
+
+      Jadi, baca baris dengan 15: sekitar 262.000 orang memerlukan waktu lebih lama dari itu. Itu lebih dari seperempat penduduk kota ini.
+
+      Seberapa pasti angka ini?
+  - n: 39
+    en: "95e70c373d35"
+    id: |-
+      ## 4. Bagaimana jika asumsinya salah?
+
+      Perhitungan ini memiliki tiga asumsi:
+
+      | Asumsi | Rendah | Tengah | Tinggi |
+      |---|---|---|---|
+      | Apa yang dianggap aman? | 5 m, atau 2 km | 10 m, atau 3 km | 15 m, atau 4 km |
+      | Seberapa cepat orang berjalan? | 0,9 m/s | 1,1 m/s | 1,5 m/s |
+      | Berapa menit yang tersisa untuk berjalan? | 5 | 15 | 25 |
+
+      (5, 15, dan 25 menit adalah 20, 30, dan 40 menit dari gelombangnya, dikurangi 15 untuk persiapan.)
+
+      Banyak laporan hanya memakai kolom tengah. Namun, tiga asumsi dengan masing-masing tiga nilai menghasilkan 27 kombinasi, dan setiap kombinasi mungkin terjadi. Di dalam kode, sebuah kombinasi disebut *world*. Satu kueri dapat menghitung semua 27 kombinasi:
+  - n: 41
+    en: "91e8f10a7e73"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `with way as (...)` | mula-mula tabel kecil: untuk setiap definisi aman, jumlah orang pada setiap jarak dalam meter |
+      | `j.key` | posisi dalam daftar, 0, 1, atau 2, sehingga `safe` adalah 1, 2, atau 3 |
+      | `m*1.4>s.value*60*t.value` | jaraknya lebih panjang daripada yang dapat ditempuh orang dalam waktu ini |
+      | `group by 1,2,3` | satu baris untuk setiap kombinasi |
+
+      **Periksa sebelum lanjut.** Dalam kombinasi terbaik, 13.000 orang tidak mencapai tempat aman tepat waktu. Dalam yang terburuk, 480.000. Itu perbandingan 37 kali. Baris tengah menunjukkan 262.000, dan angka ini saja tidak menunjukkan seberapa besar ketidakpastiannya.
+
+      Asumsi mana yang paling mengubah angkanya? Hitung rata-rata dari sembilan kombinasi yang memiliki nilai yang sama:
+  - n: 43
+    en: "4315de05f030"
+    id: |-
+      Definisi "aman" paling mengubahnya, dari 82.000 menjadi 377.000. Jadi, jika kota memiliki dana untuk satu penelitian, sebaiknya tentang seberapa jauh airnya mencapai daratan.
+
+      Waktunya di urutan kedua, dari 313.000 menjadi 172.000. Waktu 15 menit sebelum mulai berjalan adalah bagian darinya. Tidak ada yang dapat mengubah waktu tibanya gelombang. Namun, orang dapat mulai lebih awal. Dalam kombinasi tengah, mulai **sepuluh menit lebih awal** membawa 69.000 orang lagi ke tempat aman. Ini tidak memerlukan bangunan baru. Yang diperlukan hanyalah bahwa semua orang telah mempelajari aturannya: jika gempanya kuat, segera pergi, dan jangan menunggu perintah.
+
+      Kecepatan berjalan paling sedikit mengubah angkanya. Ini berguna, karena kecepatan itu juga yang paling sulit diubah.
+
+      ### Peta tempat yang pasti dan yang tidak pasti
+
+      Sekarang hitung untuk setiap sel dalam berapa kombinasi sel itu terlalu jauh dari tempat aman, dari 0 sampai 27:
+  - n: 46
+    en: "7abe6b7cf245"
+    id: |-
+      Kecepatan dan waktu bersama-sama menghasilkan **satu** angka, yaitu jarak dalam meter yang dapat ditempuh orang. (0,9 m/s, 5 menit, dan jarak 1,4 kali: 193 m.) Baris kedua berisi sembilan jarak ini, dan menjumlahkan dalam berapa kombinasi sebuah sel terlalu jauh. Dua di antaranya sama, yaitu 964 m, jadi yang ini dihitung dua kali. `sum(L)` dengan `--flatten` menjumlahkan ketiga band, satu untuk setiap definisi aman. Dengan `--flatten`, setiap masukan adalah daftar band, jadi tanahnya sekarang `G[1]`.
+
+      **Periksa sebelum lanjut.** Biru: orang mencapai tempat aman tepat waktu dalam semua 27 kombinasi. Merah muda: mereka tidak mencapainya dalam kombinasi mana pun. Krem: **hasilnya bergantung pada asumsinya.** Sekitar setengah penduduk tinggal di daerah krem.
+
+      Jadi, apa yang pasti tanpa penelitian lain? Di jalur merah muda, ada 13.000 orang yang tidak mungkin berjalan ke tanah aman tepat waktu. Mereka memerlukan bangunan tinggi atau tempat tinggi lain di dekatnya. Lalu 470.000 orang di daerah biru sebaiknya tidak memakai jalan, jika bisa, agar jalannya kosong untuk yang lain. Pada September 2009, setelah gempa kuat yang terakhir, orang meninggalkan zona rendah dengan mobil dan sepeda motor, dan jalan-jalan macet selama berjam-jam (ledger L148).
+  - n: 47
+    en: "f165d975b292"
+    id: |-
+      ## 5. Di mana selter berikutnya sebaiknya dibangun?
+
+      Jika jarak ke tanah aman terlalu panjang, orang dapat naik ke bangunan yang kuat. `shelters.csv` berisi 23 bangunan di Padang yang direncanakan sebagai selter evakuasi: sekolah, kantor, hotel, masjid. Daftarnya berasal dari sebuah penelitian tahun 2017 (ledger L149).
+
+      Masukkan dua tabel ke dalam satu file. `far` berisi orang-orang yang terlalu jauh dari tanah aman dalam kombinasi tengah (lebih dari 707 m dalam garis lurus), dalam blok 90 m, agar ukurannya kecil. `shelter` berisi bangunannya:
+  - n: 49
+    en: "9be168d0fff6"
+    id: |-
+      262.000 orang terlalu jauh dari tanah aman. 125.000 di antaranya memiliki salah satu dari 23 bangunan itu dalam jarak 15 menit. Bangunan-bangunan ini memiliki 58.200 tempat. Jadi, walaupun semuanya dapat dipakai setelah gempa, tempatnya hanya cukup untuk kurang dari setengah orang-orang ini.
+
+      Di mana bangunan baru paling membantu? Uji setiap blok sebagai tempatnya, lalu hitung orang yang dapat mencapainya. Kueri ini lebih panjang, jadi ditulis di dalam file:
+  - n: 50
+    en: "078c3052ed46"
+    id: |-
+      ```sql
+      insert into shelter (id, name, places, x, y)
+      with
+        -- people who are still too far from every building in the table (707 m = 15 minutes of walking)
+        alone as materialized (
+          select * from far f where not exists (
+            select 1 from shelter s where (s.x-f.x)*(s.x-f.x)+(s.y-f.y)*(s.y-f.y) < 707*707)),
+        -- for each of their places: how many of them would reach a building that stands here?
+        here as (
+          select a.x, a.y, sum(b.people) people
+          from alone a join alone b on (a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y) < 707*707
+          group by a.fid)
+      select (select max(id)+1 from shelter), 'new', cast(people as integer), x, y
+      from here order by people desc limit 1
+      ```
+  - n: 51
+    en: "75409c4970f6"
+    id: |-
+      `x*x+y*y < 707*707` adalah teorema Pythagoras: lebih dekat dari 707 m, tanpa akar kuadrat. Lihat juga baris pertamanya. Kueri ini tidak hanya **menemukan** tempat terbaik. Kueri ini juga **menulisnya** ke dalam tabel `shelter`, sehingga kueri berikutnya memakainya:
+  - n: 53
+    en: "a562158df1bd"
+    id: |-
+      Tidak ada yang ditampilkan, dan satu selter ditambahkan. Sekarang tekan tombol panah ↑ dan Enter, lalu Anda mendapat tempat terbaik berikutnya, **dengan syarat yang pertama dibangun**. Lakukan lima kali:
+  - n: 55
+    en: "75d168eac33e"
+    id: |-
+      Di mana tempat-tempat barunya?
+  - n: 57
+    en: "b0b0038134c5"
+    id: |-
+      Tempat pertama ada di Bungo Pasang, dan yang kedua di Parupuk Tabing. Setelah perhitungan ini, hasilnya dibandingkan dengan selter yang dibangun kota itu sendiri sejak 2017. Kota ini memiliki selter di **Bungo Pasang** (Shelter Darussalam), dan satu di **Parupuk Tabing** (Shelter Nurul Haq), masing-masing untuk sekitar 5.000 orang (ledger L150). Keduanya tidak ada dalam daftar bab ini. Jadi, kuerinya menemukan dua kelurahan yang sama, hanya dari peta penduduk, peta ketinggian, dan jarak.
+
+      Namun, lihat kolom terakhir. Lebih dari 11.000 orang dapat mencapai tempat pertama. Dengan 1 m² untuk setiap orang, yaitu angka yang biasa dipakai (ledger L149), mereka memerlukan 11.000 m² lantai di atas air. Ini seluas satu setengah lapangan sepak bola. Kuerinya memberikan tempat yang baik. Pertanyaan tentang ukurannya tidak terjawab.
+
+      Gambar hasilnya. Orang yang dapat mencapai bangunan dari daftar lama mendapat kelas 3, dan orang yang dapat mencapai salah satu dari enam tempat baru mendapat kelas 4:
+  - n: 60
+    en: "be807ba9bc4e"
+    id: |-
+      **Periksa sebelum lanjut.** Di daerah biru keabu-abuan, orang dapat berjalan ke tanah aman. Di daerah kuning, mereka dapat mencapai bangunan dari daftar, dan di daerah hijau mint, salah satu tempat baru. Di daerah merah, tidak ada yang dapat mereka capai tepat waktu.
+
+      Daftar tahun 2017 mencakup pusat kota lama. Keenam tempat dari kueri semuanya terletak di utaranya, berderet di sepanjang pantai, di jalur rendah yang sama yang banyak penduduknya. Daerah merah di antaranya menunjukkan bahwa enam tidak cukup.
+  - n: 61
+    en: "4fadf3344140"
+    id: |-
+      ## 6. Satu tabel untuk wali kota
+
+      Wali kota memerlukan tabel yang pendek, bukan GeoPackage. Pertanyaannya adalah: **kelurahan mana yang didahulukan?**
+
+      Di bagian 4, jumlah totalnya berubah sampai 37 kali. Jadi, apakah ada daftar yang dapat diandalkan? Untuk mengujinya, temukan dalam setiap kombinasi dari 27 itu sepuluh kelurahan dengan orang terbanyak yang tidak dapat mencapai tempat aman tepat waktu. Lalu hitung seberapa sering setiap kelurahan ada di daftar. Kuerinya ada di `mayor.sql`:
+  - n: 62
+    en: "2994d3144434"
+    id: |-
+      ```sql
+      with
+        -- how many people of each village are how far from safety, for my three ideas of "safe"
+        way as (
+          select cast(band_6 as integer) village, j.key safe, cast(j.value as integer) m, sum(band_1) n
+          from cell, json_each(json_array(band_3, band_4, band_5)) j
+          where band_1 > 0 and band_2 > -9000 and band_6 > 0 group by 1, 2, 3),
+        -- the people who do not make it, for each village in each of the 27 worlds
+        world as (
+          select village, 9*safe + 3*s.key + t.key world, sum(case when m*1.4 > s.value*60*t.value then n else 0 end) n
+          from way, json_each(json_array(0.9, 1.1, 1.5)) s, json_each(json_array(5, 15, 25)) t group by 1, 2),
+        -- the place of the village in the list of its world
+        list as (
+          select *, rank() over (partition by world order by n desc) place from world)
+      select v.name, v.district,
+        cast(min(n) as integer) lowest,
+        cast(max(case when world = 13 then n end) as integer) middle,
+        cast(max(n) as integer) highest,
+        sum(place <= 10 and n > 0) in_top_10,
+        v.geom
+      from list join village v on v.fid = list.village
+      group by v.fid order by in_top_10 desc, middle desc
+      ```
+  - n: 64
+    en: "f2df4037c008"
+    id: |-
+      `rank() over (partition by world order by n desc)` membuat daftar untuk setiap kombinasi, dan memberikan posisi di dalamnya kepada setiap kelurahan. `lowest`, `middle`, dan `highest` adalah orang-orang yang tidak dapat mencapai tempat aman tepat waktu, dalam kombinasi terbaik, dalam yang tengah, dan dalam yang terburuk.
+
+      **Periksa sebelum lanjut.** **Angkanya** sangat berubah: di Lubuk Buaya, dari 6 orang sampai lebih dari 21.000. Namun, **bagian atas daftarnya** sangat sedikit berubah. Tiga kelurahan termasuk sepuluh teratas dalam semua 27 kombinasi, dan Batang Kabung serta Bungo Pasang dalam 26 dan 25. (Lebih ke bawah, daftarnya memang berubah: 19 kelurahan termasuk sepuluh teratas setidaknya sekali.) Jadi, jumlah orangnya tidak pasti, tetapi kelurahan tempat pekerjaan sebaiknya dimulai hampir pasti.
+
+      Keadaan seperti ini sering terjadi. Banyak keputusan tidak memerlukan angka yang tepat. Yang diperlukan adalah urutannya, dan urutannya dapat diandalkan walaupun angkanya tidak. Namun, hal ini harus diuji, dengan asumsi yang berbeda-beda.
+
+      Hal yang sama sebagai peta, dengan baris dari bagian 1:
+  - n: 67
+    en: "41ea23823a42"
+    id: |-
+      Kuning pucat: ada di daftar dalam hampir setiap kombinasi. Jingga dan merah: dalam sebagian. Abu-abu: tidak pernah.
+
+      `mayor.csv` adalah file yang Anda kirim. Sertakan tiga kalimat. Di mana enam kelurahan teratas. Bahwa angkanya dapat salah sampai 37 kali, tetapi bagian atas daftarnya tetap sama. Dan bahwa mulai berjalan sepuluh menit lebih awal membantu banyak orang, dan tidak memerlukan bangunan baru.
+  - n: 68
+    en: "5af45db1a271"
+    id: |-
+      ## Coba sendiri
+
+      - **Semua 200 titik.** Di bagian 2, hilangkan `--sql`. Apakah jumlah penduduknya lebih dekat dengan yang benar? Dan apakah Anda masih dapat mengujinya?
+      - **Bobot lebih besar untuk titik yang dekat.** `gdal vector grid invdist ... --power 6` memberikan bobot yang jauh lebih besar kepada titik yang dekat. Hasilnya menjadi mirip dengan gambar yang mana?
+      - **Tanpa jarak.** Di bagian 3, pakai ketinggiannya saja: tulis `--calc "(G>=10) ? 1 : 0"`. Apa yang berubah di selatan kota, dan apa di utara?
+      - **Mulai lebih awal.** Di `next.sql`, tulis 1179 (25 menit) sebagai pengganti 707, buat lagi `plan.gpkg` dengan angka itu, lalu temukan enam tempat. Apakah tempatnya di kelurahan lain?
+      - **Daftar Anda sendiri.** Apakah Anda memiliki informasi tentang selter lain di Padang? Tambahkan ke `shelters.csv`, dengan `id` baru, lalu jalankan lagi bagian 5.
+      - **Pantai Anda sendiri.** Pertanyaan yang sama penting untuk Bengkulu, Cilacap, Pacitan, dan Palu. Tile-tile DeltaDTM dinamai menurut sudut barat dayanya, misalnya `S04E102`. [WorldPop](https://hub.worldpop.org/) memiliki data penduduknya.
+  - n: 69
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 71
+    en: "91a0b3dcfc43"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | Laut penuh dengan "daratan" yang aman atau rendah | `calc` menulis 0 di tempat masukannya tanpa data | `gdal raster edit ground.tif --nodata none`, setiap kali setelah Anda membuat file itu |
+      | Penduduknya terlalu banyak | Peta penduduk ditempatkan ke sel yang lebih kecil dengan `near` atau `bilinear` | `-r sum`. Bandingkan jumlah totalnya dengan `gdalinfo -stats`, atau dengan pemanasan |
+      | `no such column: band_4` | `stack` mendapat lebih sedikit file daripada yang diperlukan kuerinya | Band-bandnya berurutan seperti filenya. Hitung jumlahnya |
+      | Selter baru terletak tepat di atas yang terakhir | `next.sql` dijalankan pada tabel tanpa kolom `people` di `far`, atau dengan jarak yang berbeda dari `far` | Pakai jarak yang sama di semua tempat: 707 |
+      | `Cannot open` untuk nama panjang dengan `/vsizip/` | Tanda kutipnya tidak ada, sehingga shell membaca kurung kurawalnya | Pertahankan tanda kutipnya. Atau pakai `offline_ground.tif` |
+      | Bagian 5 memberikan tempat lain ketika dijalankan dua kali | Tabelnya masih berisi selter dari yang pertama kali | Mulai lagi dengan dua baris yang membuat `plan.gpkg` |
+  - n: 72
+    en: "c59550181331"
+    id: |-
+      ## Selanjutnya
+
+      Tabel seperti ini diperlukan lagi ketika ada data baru. Bab ini memiliki sekitar tujuh puluh baris perintah, dan mengetiknya lagi setiap kali tidak praktis. [Bab 16: Mengulang dan membagikan pekerjaan](16-repeating-and-sharing.ipynb) menunjukkan cara menyimpan baris-baris itu, mengulanginya secara otomatis, dan membagikannya.
+
+      *Penduduk: [WorldPop](https://www.worldpop.org/), 2025, R2025A, CC BY 4.0. Tanah: [DeltaDTM](https://doi.org/10.4121/21997565) v1.1 oleh M. Pronk dan lain-lain, CC BY 4.0. Atap, dan dasar DeltaDTM: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Kelurahan: [BPS, melalui HDX](https://data.humdata.org/dataset/cod-ab-idn), CC BY-IGO. Selter: Tabel 2 dari Muhammad dan lain-lain (2017), [doi:10.5194/nhess-17-2245-2017](https://doi.org/10.5194/nhess-17-2245-2017), CC BY 3.0. Faktor 1,4 diukur dengan jalan-jalan © kontributor [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL.*

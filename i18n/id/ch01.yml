@@ -1,0 +1,363 @@
+# Bab 1, edisi Bahasa Indonesia. Build: python tools/i18n.py build 1
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch01.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 1
+source: en/01-other-side-of-the-earth.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "# a folder outside the repository; see src/oneline.py to choose it": "# folder di luar repositori; lihat src/oneline.py untuk memilihnya"
+  "#| fig-alt: \"The land of the world in white on black, in the usual position.\"": "#| fig-alt: \"Daratan dunia berwarna putih di atas hitam, dalam posisi yang biasa.\""
+  "#| fig-alt: \"The same world, rotated by 90 degrees and mirrored, in a tall picture. North is on the right, and Antarctica is a white strip at the left edge.\"": "#| fig-alt: \"Dunia yang sama, diputar 90 derajat dan dicerminkan, dalam gambar yang tinggi. Utara ada di kanan, dan Antarktika menjadi jalur putih di tepi kiri.\""
+  "#| fig-alt: \"World map on a dark blue background. Indonesia is yellow. Its antipode lies across northern South America: cream where it falls on land, from Ecuador to the Guianas, and red where it falls in the sea, off Ecuador and in the Atlantic.\"": "#| fig-alt: \"Peta dunia dengan latar biru tua. Indonesia berwarna kuning. Antipodenya melintang di Amerika Selatan bagian utara: krem di daratan, dari Ekuador sampai kawasan Guyana, dan merah di laut, yaitu di lepas pantai Ekuador dan di Samudra Atlantik.\""
+  "#| fig-alt: \"Map of Europe in grey with Indonesia in red laid over it at the same scale. Sumatra runs from west of Ireland to the Bay of Biscay, Borneo covers the Low Countries and Germany, Java lies across southern France and the Alps, and Papua reaches the Caucasus and the Caspian Sea.\"": "#| fig-alt: \"Peta Eropa berwarna abu-abu, dengan Indonesia berwarna merah di atasnya dalam skala yang sama. Sumatra membentang dari sebelah barat Irlandia sampai Teluk Biscay, Kalimantan menutupi Belanda, Belgia, dan Jerman, Jawa melintang di Prancis selatan dan Pegunungan Alpen, dan Papua mencapai Kaukasus dan Laut Kaspia.\""
+cells:
+  - n: 0
+    en: "5dbe7ab9ff48"
+    id: |-
+      ---
+      title: "Bab 1: Sisi lain Bumi"
+      glance:
+        story: "Bagian I, Tempat. Bab 0 memakai satu perintah pada satu file. Mulai dari sini, baris-baris perintah menjawab pertanyaan tentang tempat. Pertanyaan pertama: tempat mana yang tepat berseberangan dengan Indonesia?"
+        build: "Peta daratan di seberang Indonesia, daftar kota yang terdekat dengan titik-titik di seberang kota-kota Indonesia, dan Indonesia yang digambar di atas Eropa dalam ukuran sebenarnya"
+        needs: "Bab 0, setidaknya bagian 1, dan koneksi internet untuk beberapa unduhan kecil"
+        time: "Perintah-perintahnya selesai dalam kurang dari satu menit saat diuji"
+        level: "Pemula"
+      ---
+  - n: 1
+    en: "bebd0ed27cb6"
+    id: |-
+      # Bab 1: Sisi lain Bumi
+
+      Bayangkan sebuah garis lurus dari Indonesia melewati pusat Bumi ke sisi lainnya. Tempat mana yang dicapai garis itu? Bab ini menjawab pertanyaan itu hanya dengan program-program baris perintah GDAL, dan memakainya untuk menunjukkan bagian-bagian sebuah perintah satu baris: sumber datanya, langkah-langkahnya, dan file hasilnya.
+
+      Cara yang sama kemudian menjawab tiga pertanyaan lagi: negara mana yang terletak di seberang, kota mana yang terdekat dengan titik-titik di seberang kota-kota Indonesia, dan sebesar apa Indonesia jika digambar di atas Eropa.
+  - n: 2
+    en: "9e0ba9781f67"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - membaca file di dalam zip di server web, tanpa mengunduhnya sendiri;
+      - membaca file yang sama dari disk Anda, atau dari sebuah *fork* di GitHub;
+      - membaca setiap baris GDAL dalam tiga bagian: sumber, langkah, tujuan;
+      - menulis satu baris dan menjalankannya di bash, PowerShell, dan cmd;
+      - memakai SQL di dalam sebuah baris untuk memindahkan dan mengukur bentuk;
+      - membuat peta yang sudah jadi hanya dengan GDAL;
+      - memeriksa sebuah hasil dengan jawaban yang sudah Anda ketahui sebelumnya.
+  - n: 3
+    en: "fc1d5118f3ae"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb), yang memasang GDAL. Baris-barisnya dapat ditempelkan satu per satu ke terminal, atau dijalankan dari notebook ini.
+  - n: 4
+    en: "b132acbe5338"
+    id: |-
+      ## 1. Folder kerja
+
+      [Bab 0](00-one-command-one-file.ipynb) memasang GDAL dan menjelaskan bentuk sebuah perintah. Jika itu sudah Anda ketahui, Anda hanya memerlukan bagian 1 dari bab tersebut.
+
+      Bab ini memakai kedua kelompok program: yang baru, bernama `gdal`, dan yang lama, yang namanya diawali `gdal` untuk raster dan `ogr` untuk vektor. Program-program lama disebut "traditional" dalam dokumentasi GDAL, dan klasik dalam seri ini (ledger L2).
+
+      **Di terminal:** buat folder kosong, masuk ke sana, lalu salin ke dalamnya kedua file warna dari [`sample-data/ch01`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch01). File-file itu dipakai di bagian 6 dan 8.
+
+      **Di notebook ini:** sel berikut melakukannya untuk Anda, dan menambahkan sel `%%line` dari Bab 0.
+  - n: 7
+    en: "af47acbef9d4"
+    id: |-
+      **Periksa sebelum lanjut.** Bab ini diuji dengan GDAL 3.12.3 di Windows 11 (ledger L1). Baris-baris `gdal pipeline` di bagian 6 dan 8 memerlukan versi 3.12 atau yang lebih baru (ledger L3). Program `gdal` masih bersifat sementara, dan pembuatnya dapat mengubahnya kapan saja (ledger L2), sehingga baris-baris ini mungkin memerlukan sedikit penyesuaian untuk versi berikutnya.
+  - n: 8
+    en: "08a16cd83988"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). Perintah-perintah ini memerlukan peta dunia yang kecil, dan baris pertama membacanya dari web. Alamatnya yang panjang dijelaskan di bagian 2:
+  - n: 11
+    en: "07bfc1dae988"
+    id: |-
+      Itulah peta dunia dalam empat perintah. (Perintah ketiga mempertahankan latar hitamnya, yang tanpa perintah itu akan menjadi transparan. Bagian 3 dari Bab 0 menjelaskannya.) Setiap titiknya memiliki dua angka, x ke timur dan y ke utara. Apa yang terjadi jika seseorang menukar keduanya?
+  - n: 14
+    en: "78f6f733f4eb"
+    id: |-
+      **Periksa sebelum lanjut.** Petanya diputar 90 derajat dan dicerminkan. Ini kesalahan yang umum pada data sungguhan, karena sebagian program menulis lintang lebih dulu. Jika titik-titik Anda berada di tempat yang mustahil, coba `swap-xy`.
+
+      Contoh ini juga menunjukkan cara yang dipakai bab ini. Bentuk-bentuk di peta disimpan sebagai angka, dan sebuah perintah dapat menghitung dengan angka-angka itu. Di bagian 6, perhitungan seperti ini memindahkan setiap titik Indonesia ke sisi Bumi yang berseberangan.
+  - n: 15
+    en: "c5050781ce9b"
+    id: |-
+      ## 2. Apa isi sebuah zip di server web?
+
+      [Natural Earth](https://www.naturalearthdata.com/) adalah kumpulan layer peta dunia yang gratis dan berada di domain publik (ledger L6). Layer negaranya tersedia sebagai zip. Baris ini menampilkan daftar layer di dalamnya:
+  - n: 17
+    en: "b4f37dd17429"
+    id: |-
+      `ogrinfo` menjelaskan isi sebuah dataset vektor, dan `-q` membuat jawabannya singkat. Sisanya adalah alamat, yang dibaca dari kanan ke kiri:
+
+      - `https://naciscdn.org/...zip` adalah alamat web biasa;
+      - `/vsicurl/` di depannya membuat GDAL membaca dari web seolah-olah dari disk;
+      - `/vsizip/` di depannya lagi membuat GDAL membaca file di dalam zip.
+
+      Awalan-awalan ini disebut sistem file virtual, dan dapat dirangkai seperti ini (ledger L4). Awalan itu berfungsi hampir di semua tempat yang biasanya diisi dengan nama file.
+
+      Zip ini berisi satu layer, `ne_50m_admin_0_countries`, yang terdiri dari poligon.
+  - n: 18
+    en: "5bb98a42427e"
+    id: |-
+      ## 3. Bagian-bagian sebuah baris
+
+      Membaca dari web setiap kali itu lambat, dan menambah beban server tanpa perlu. Baris berikutnya menyimpan salinan lokal, hanya dengan kolom-kolom yang diperlukan bab ini.
+  - n: 20
+    en: "4ebec2f6db9b"
+    id: |-
+      Baris itu tidak mencetak apa pun, dan itu berarti tidak ada galat. `ogr2ogr` menyalin data vektor dari segala format yang dapat dibaca GDAL ke segala format yang dapat ditulisnya, dan dapat mengubahnya sekaligus. Bagian-bagiannya:
+
+      | Bagian | Peran | Artinya |
+      |---|---|---|
+      | `ogr2ogr` | program | salin dan konversi |
+      | `-overwrite` | opsi | timpa layernya jika sudah ada, sehingga baris ini dapat dijalankan lagi |
+      | `world.gpkg` | **tujuan** | sebuah GeoPackage, satu file yang memuat banyak layer |
+      | `"/vsizip//vsicurl/...zip"` | **sumber** | zip di web |
+      | `-nln land` | langkah | nama layer yang baru |
+      | `-nlt PROMOTE_TO_MULTI` | langkah | simpan setiap bentuk sebagai multipoligon, karena ada negara yang terdiri dari satu poligon dan ada yang terdiri dari banyak poligon |
+      | `-select "..."` | langkah | pertahankan empat kolom |
+
+      **`ogr2ogr` memerlukan tujuan lebih dulu, baru sumbernya.** Ini kebalikan dari `cp` dan `copy`, dan juga dari `gdal_translate`, program untuk menyalin raster. Sebaiknya periksa dua kali sebelum menekan Enter.
+
+      Sekarang lihat sebagian isinya. Tujuan `/vsistdout/` adalah layar:
+  - n: 22
+    en: "6b024430adf7"
+    id: |-
+      **Periksa sebelum lanjut.** Setiap baris tabel adalah satu negara, dengan perkiraan jumlah penduduknya. Guyana Prancis tidak memiliki baris sendiri. Dalam layer ini, wilayah seberang laut termasuk negara yang memerintahnya (ledger L7), dan hal itu akan terlihat di bagian 7.
+  - n: 23
+    en: "7113955941d1"
+    id: |-
+      ## 4. Satu negara dari file dunia
+
+      Inilah baris untuk pekerjaan sehari-hari: satu negara, tiga kolom, sebagai file GeoJSON kecil untuk halaman web. Ada dua cara untuk menulisnya. Cara pertama memakai opsi `ogr2ogr` sendiri, yaitu `-where` untuk baris dan `-select` untuk kolom. Cara kedua melakukan keduanya dalam SQL, dan juga membulatkan koordinatnya menjadi tiga desimal.
+  - n: 26
+    en: "a2afb9d475bd"
+    id: |-
+      **Periksa sebelum lanjut.** Pembulatan memangkas ukuran file menjadi setengahnya. `-lco` meneruskan opsi kepada format yang sedang ditulis, di sini GeoJSON. Seperseribu derajat kira-kira 111 m di khatulistiwa (40.075 km dibagi 360 lalu dibagi 1.000). Itu cukup untuk peta seluruh negara di layar, dan terlalu kasar untuk sebuah jalan.
+
+      Sekarang lihat kolom-kolomnya. File pertama juga memuat `CONTINENT`, yang tidak diminta oleh barisnya. Di GDAL 3.12.3, membaca GeoPackage dengan `-where` dan `-select` bersama-sama mengabaikan `-select` tanpa peringatan (ledger L14). Baris di bagian 3 tidak terpengaruh, karena tidak memakai `-where`. Jika sebuah kolom bersifat rahasia, tulis kolom-kolomnya dalam SQL seperti di baris kedua, dan periksa hasilnya sebelum mengirimkannya.
+
+      **Baris yang sama dalam sintaks yang baru.** Dengan `gdal`, sebuah baris dapat ditulis sebagai pipeline. Langkah-langkahnya berurutan sesuai kejadiannya, dipisahkan oleh `!` (ledger L3), dan sumbernya ditulis paling depan:
+  - n: 29
+    en: "e4387d06fcdc"
+    id: |-
+      Langkah `select` hanya mempertahankan yang disebutkannya, dan itu termasuk bentuknya: tanpa `_ogr_geometry_` dalam daftar itu, filenya berisi ketiga kolom tanpa geometri.
+
+      Seri ini memakai kedua bentuk itu. Skrip yang sudah ada biasanya memakai program-program klasik. Pipeline lebih mudah dibaca jika langkahnya banyak, dan dapat berpindah dari vektor ke raster tanpa file di antaranya (bagian 6).
+
+      **Satu sumber kesalahan lagi, yang juga sudah diuji.** Sebuah pipeline dapat memuat langkah dengan SQL. Kedua baris ini menghitung bentuk yang tersisa setelah hanya Indonesia yang dipertahankan, dan perbedaannya hanya satu langkah bernama `materialize`:
+  - n: 31
+    en: "53665db5e77a"
+    id: |-
+      **Periksa sebelum lanjut.** Baris pertama menghitung semua negara. Di GDAL 3.12.3, langkah `sql` kembali ke layer aslinya, mengabaikan filternya, dan tidak memberi peringatan. `materialize` menyimpan hasil sementara, dan barulah hitungannya benar. Lebih aman jika syaratnya ditulis di dalam SQL, seperti di bagian-bagian berikutnya.
+
+      Pertahankan `--dialect SQLite` di kedua baris ini. Pada sebuah GeoPackage, `read --input-layer` yang diikuti `sql` tanpa opsi itu mencetak jawabannya, lalu programnya berhenti mendadak (*crash*) di versi ini (ledger L13).
+  - n: 32
+    en: "8fc57599f02d"
+    id: |-
+      ## 5. Satu baris untuk semua shell
+
+      Shell adalah program yang membaca apa yang Anda ketik: cmd atau PowerShell di Windows, bash atau zsh di Linux dan macOS. Masing-masing memiliki aturan sendiri untuk tanda kutip dan karakter khusus. Dengan empat aturan berikut, sebuah baris tetap sama di semuanya. Setiap alasannya sudah diuji dengan sebuah program kecil yang mencetak argumen yang diterimanya (ledger L9):
+
+      | Aturan | Yang terjadi jika tidak |
+      |---|---|
+      | Tanda kutip ganda di luar, tanda kutip tunggal di dalam: `"ADMIN='Indonesia'"` | di cmd, `'a b'` tiba sebagai dua kata, karena tanda kutip tunggal tidak memiliki arti di sana. PowerShell menghapus tanda kutip tunggal yang tidak berada di dalam tanda kutip ganda, padahal SQL memerlukannya |
+      | Beri tanda kutip pada setiap alamat web, dan pada apa pun yang memuat spasi atau salah satu dari `& ; ( ) { } @ #` | `http://x/?a=1&b=2` tiba sebagai `http://x/?a=1` di cmd dan Git Bash, dan sama sekali tidak berjalan di PowerShell |
+      | Tanpa `$`, tanpa *backtick*, dan tanpa `%` | `$HOME` diganti di PowerShell dan bash, dan `%OS%` di cmd. *Backtick* memulai karakter khusus di PowerShell, dan memulai perintah di bash |
+      | Tanpa tanda kutip di sekeliling seluruh pipeline | di dalamnya akan diperlukan `\"`, dan PowerShell 7 dan Windows PowerShell memotong teks seperti itu di tempat yang berbeda |
+
+      Aturan PowerShell tentang tanda kutip tercantum dalam dokumentasinya (ledger L8).
+
+      Semua baris dalam bab ini dijalankan tanpa perubahan di cmd, Windows PowerShell 5.1, PowerShell 7, dan Git Bash, dan memberikan keluaran yang sama dan file yang sama. bash dan zsh di Linux diberi baris-baris yang sama tanpa GDAL, dan meneruskan argumen yang persis sama (ledger L10). Belum ada yang dijalankan di macOS.
+
+      **Git Bash di Windows memerlukan satu pengaturan.** Git Bash mengubah kata yang diawali `/` menjadi path Windows (ledger L11), sehingga `/vsizip/` tiba di GDAL sebagai folder yang tidak ada. Ketik ini satu kali di setiap jendela Git Bash:
+
+      ```
+      export MSYS_NO_PATHCONV=1
+      ```
+  - n: 33
+    en: "e520a71a31dd"
+    id: |-
+      ## 6. Sisi lain Indonesia
+
+      Titik yang tepat berseberangan dengan titik lain, melewati pusat Bumi, disebut **antipode**. Aturannya singkat: balikkan tanda lintangnya, dan ubah bujurnya sebesar 180 derajat. Jakarta, di sekitar 6,2 LS 106,8 BT, menjadi 6,2 LU 73,2 BB.
+
+      Sebelum memakai sebuah aturan, ujilah dulu. EPSG:4978 menyatakan posisi sebagai x, y, dan z dalam meter dari pusat Bumi. Dua titik yang berseberangan harus memiliki tiga angka yang sama dengan tanda yang berlawanan:
+  - n: 35
+    en: "ad7f13a6c820"
+    id: |-
+      **Periksa sebelum lanjut.** Angka-angkanya cocok sampai digit terakhir, dengan tanda yang terbalik. Jadi, aturan itu juga berlaku pada elipsoid, yaitu bola yang sedikit pepat yang dipakai GPS, dan tidak hanya pada bola sempurna.
+
+      Untuk memindahkan satu negara utuh dengan cara ini, SQL memiliki dua fungsi: `shiftcoords` menambahkan sebuah angka pada x dan y, dan `scalecoords` mengalikannya.
+  - n: 37
+    en: "c9ed0c34ebb6"
+    id: |-
+      `-sql` mengganti layer sumber dengan hasil sebuah kueri, dan `-update` menambahkan layer ke file yang ada, bukan memulai file baru. GeoPackage adalah basis data SQLite, sehingga kuerinya adalah SQL milik SQLite, ditambah fungsi-fungsi spasial dari SpatiaLite. Fungsi yang sama juga berjalan pada format lain dengan `-dialect SQLite`, asalkan GDAL dibangun dengan SpatiaLite (ledger L5).
+
+      Jika antipode itu jatuh di daratan, kedua bentuk bertumpukan. Baris ini mempertahankan bagian yang bertumpukan, negara demi negara:
+  - n: 39
+    en: "c2fb5fc6f72d"
+    id: |-
+      Sekarang petanya, sebagai satu pipeline dari bentuk menjadi gambar PNG:
+  - n: 42
+    en: "3ab01198df2d"
+    id: |-
+      Bacalah langkah demi langkah:
+
+      1. `sql` menumpuk empat kelompok bentuk dan memberi masing-masing sebuah angka `v`: semua daratan 1, Indonesia 2, antipodenya 3, bagian yang bertumpukan 4.
+      2. `rasterize` menulis angka setiap bentuk ke dalam sel-sel di dalamnya. Bentuk yang lebih belakang menggantikan yang lebih dulu, jadi urutan dalam kueri itu penting. `--init 0` adalah laut, dan `--extent` membuat wilayah kutub tidak ikut digambar.
+      3. `edit --nodata none` menyatakan bahwa 0 adalah nilai biasa seperti yang lain. Tanpa langkah ini, laut akan dianggap "tanpa data".
+      4. `color-map` mengubah angka menjadi warna, dengan `antipode.txt`. Setiap baris di dalamnya berisi sebuah angka beserta merah, hijau, dan birunya.
+      5. `write` menentukan formatnya dari akhiran `.png`.
+
+      **Periksa sebelum lanjut.** Kuning adalah Indonesia, krem adalah bagian antipodenya yang berada di daratan, dan merah adalah bagian yang berada di laut. Antipode Sumatra berada di Kolombia dan Ekuador, antipode Kalimantan di Brasil bagian utara, Venezuela, dan Kolombia, dan antipode Papua di Samudra Atlantik (ledger L15). Utara dan selatan tertukar, tetapi timur dan barat tidak, sehingga antipode Jawa terletak di sebelah utara antipode Kalimantan.
+  - n: 43
+    en: "26174a4c10da"
+    id: |-
+      ## 7. Negara dan kota di sisi lain
+
+      **Negara mana yang terletak di seberang, dan seluas apa daratannya?** `st_area(geom, 1)` mengukur pada elipsoid, dalam meter persegi, sehingga layernya tidak perlu diproyeksikan lebih dulu.
+  - n: 45
+    en: "d6cf6c370ad0"
+    id: |-
+      **Periksa sebelum lanjut.** Sekitar dua pertiga wilayah Indonesia memiliki daratan di sisi lainnya, dan sebagian besarnya di Brasil dan Kolombia. "France" di Amerika Selatan adalah Guyana Prancis, seperti yang dijelaskan di bagian 3: kota Cayenne terletak di dalam poligon bernama France (ledger L7).
+
+      **Kota mana yang terdekat dengan setiap titik di seberang?** Untuk itu kita memerlukan data kota. Baris pertama menambahkan layer kota dari Natural Earth ke dalam file. Baris kedua memindahkan kota-kota Indonesia dengan penduduk di atas 1,5 juta jiwa ke sisi lain, dengan ekspresi yang sama seperti sebelumnya.
+  - n: 48
+    en: "1d8692cec84e"
+    id: |-
+      Ini kueri terpanjang dalam bab ini. Kueri ini menunjukkan cara menemukan **yang terdekat dari banyak titik**, yang juga berguna dalam proyek lain.
+
+      - `join ... on abs(...)<2` memasangkan setiap titik di seberang dengan kota-kota yang jaraknya kurang dari 2 derajat di kedua arah. Dua derajat di sini lebih dari 200 km, sehingga kota yang lebih dekat daripada jarak dalam tabel tidak mungkin terlewat.
+      - `makeline` membuat garis dari titik di seberang ke kota itu, dan `st_length(..., 1)` mengukurnya pada elipsoid.
+      - `group by s.city` dengan `min(...)` mempertahankan yang terpendek. Di SQLite, kolom-kolom lainnya kemudian berasal dari baris yang sama itu (ledger L12). Ini aturan SQLite: jangan mengandalkannya di basis data lain.
+
+      **Periksa sebelum lanjut.** Titik di seberang Jakarta berjarak 34 km dari Socorro, di Kolombia. Hanya kota dalam daftar Natural Earth yang dihitung, jadi mungkin saja ada tempat yang lebih kecil dan lebih dekat. Titik di seberang Medan berada di laut: 3,58 LS 81,35 BB terletak di sebelah barat pantai Tumbes, di Peru.
+  - n: 49
+    en: "8fea1dafbe95"
+    id: |-
+      ## 8. Ukuran Indonesia yang sebenarnya
+
+      Proyeksi Mercator, juga dalam bentuk yang dipakai peta web, meregangkan apa pun yang jauh dari khatulistiwa. Pada 50 LU, jarak digambar 1,56 kali lebih panjang daripada di khatulistiwa (ledger L16), sehingga Eropa tampak lebih besar di samping Indonesia daripada yang sebenarnya. Untuk membandingkan keduanya, pindahkan bentuk Indonesia ke Eropa tanpa mengubah ukurannya. Untuk itu diperlukan dua baris.
+
+      Baris pertama memproyeksikan Indonesia dengan proyeksi sama luas yang berpusat di negara itu sendiri, pada 2,5 LS 118 BT, di laut antara Balikpapan di Kalimantan dan Majene di Sulawesi (ledger L15). Setiap titik kini dinyatakan sebagai sekian meter ke timur dan ke utara dari pusat itu.
+  - n: 51
+    en: "e13d3c866e47"
+    id: |-
+      Baris kedua memberi angka-angka dalam meter ini pusat yang berbeda. `-a_srs` tidak mengubah satu pun koordinat: opsi ini hanya **menyatakan** sistem koordinat mana yang dipakai. Di sini, sistem yang dinyatakan sengaja bukan yang sebenarnya. Pusatnya berada pada 50 LU 15 BT, di antara Praha dan Pardubice di Ceko (ledger L15). Nilainya dalam meter tetap sama, dan bentuk Indonesia kini berada di Eropa.
+  - n: 54
+    en: "76c7526a4286"
+    id: |-
+      **Periksa sebelum lanjut.** Jika digambar di atas Eropa, Indonesia membentang dari Samudra Atlantik di sebelah barat Irlandia sampai Laut Kaspia. Kedua bentuk digambar dalam proyeksi sama luas yang sama, sehingga luasnya dapat dibandingkan dengan mata.
+
+      Apakah pemindahan itu mengubah ukurannya? Konversikan bentuk yang sudah dipindahkan itu ke bujur dan lintang, ukur di sana pada elipsoid, lalu bandingkan dengan aslinya. Keduanya harus cocok.
+  - n: 56
+    en: "41b3be069f2d"
+    id: |-
+      **Ingat perbedaan antara kedua opsi ini,** karena jika keduanya tertukar, data mudah sekali jatuh di tempat yang salah:
+
+      | Opsi | Yang dilakukannya | Dipakai jika |
+      |---|---|---|
+      | `-t_srs` | menghitung koordinat baru | file memiliki sistem koordinat yang benar, dan Anda memerlukan yang lain |
+      | `-a_srs` | memasang label tanpa mengubah satu pun koordinat | labelnya tidak ada atau salah. Bagian 8 adalah pengecualian: di sana opsi ini memindahkan sebuah bentuk |
+  - n: 57
+    en: "b71c38403d69"
+    id: |-
+      ## 9. Baris yang sama dengan salinan Anda sendiri
+
+      Baris-baris sejauh ini membaca dari web. Itu praktis, tetapi setiap kali memerlukan koneksi. Dengan file di disk Anda sendiri, **hanya bagian awal alamatnya yang berubah**, dan selebihnya tetap sama. GDAL juga dapat membuat salinannya:
+  - n: 59
+    en: "aa67c650a5d1"
+    id: |-
+      Baris pertama mengunduh zip itu, seperti yang dilakukan peramban. Baris kedua mengekstraknya ke sebuah folder. Sekarang jalankan kueri yang sama tiga kali: dengan file di web, dengan zip di disk, dan dengan file yang sudah diekstrak:
+  - n: 61
+    en: "fa00135d1803"
+    id: |-
+      Hasilnya sama. Inilah semua awalan yang Anda perlukan:
+
+      | Letak file | Yang ditulis |
+      |---|---|
+      | zip di server web | `"/vsizip//vsicurl/https://server/file.zip"` |
+      | zip di folder tempat Anda berada | `/vsizip/file.zip` |
+      | zip di tempat lain di disk Anda | `"/vsizip/C:/data/file.zip"` di Windows, `/vsizip//home/me/data/file.zip` di Linux dan macOS. Windows juga menerima `/` di antara nama folder |
+      | folder yang sudah Anda ekstrak | `"C:/data/countries/ne_50m_admin_0_countries.shp"` |
+      | GeoPackage di dalam zip, misalnya `usgs.gpkg.zip` | namanya saja sudah cukup, karena GDAL mengenali akhiran ini |
+      | file yang bukan zip, di server web | `"/vsicurl/https://server/file.tif"` |
+
+      **Dari *clone* atau *fork* tutorial ini.** Repositori ini memuat file-file kecil untuk setiap bab di `sample-data`, dan untuk beberapa bab juga salinan datanya. Jika Anda sudah membuat *clone*, semuanya ada di disk Anda. Ketik ini di folder repositori:
+
+      ```
+      ogrinfo sample-data/ch04/usgs.gpkg.zip
+      ```
+
+      Tanpa *clone*, GDAL membacanya dari GitHub. Ganti `YOUR-NAME` dengan nama akun Anda sendiri jika Anda membuat *fork*, atau dengan `osgeoid` untuk yang asli:
+
+      ```
+      ogrinfo "/vsizip//vsicurl/https://raw.githubusercontent.com/YOUR-NAME/gdal-oneliners/main/sample-data/ch04/usgs.gpkg.zip"
+      ```
+
+      Alamatnya harus diawali `raw.githubusercontent.com`. Alamat di peramban Anda, yang memuat `github.com` dan `blob`, mengarah ke halaman web tentang file itu, bukan ke filenya (ledger L64).
+
+      **Untuk bekerja tanpa koneksi,** unduh dulu file-file berikut ke folder `data` di dalam repositori. Git mengabaikan folder dengan nama ini, sehingga tidak ada file besar yang tanpa sengaja masuk ke *fork* Anda.
+
+      | Bab | File | Ukuran | Tanpa koneksi |
+      |---|---|---|---|
+      | 0 | tidak ada | | semua data ada di `sample-data/ch00` |
+      | 1 | [negara](https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries.zip), [negara versi kecil](https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip) untuk pemanasan, [kota](https://naciscdn.org/naturalearth/10m/cultural/ne_10m_populated_places_simple.zip) | 1,5 MB | `/vsizip/` dan nama zip-nya |
+      | 2 | tidak ada | | semua data ada di `sample-data/ch02` |
+      | 3 | [bintang](https://codeberg.org/astronexus/hyg/media/branch/main/data/hyg/CURRENT/hyg_v44.csv.gz), [rasi bintang](https://raw.githubusercontent.com/ofrohn/d3-celestial/master/data/constellations.lines.json) | 14 MB | `CSV:/vsigzip/` dan namanya untuk bintang, dan namanya saja untuk rasi bintang |
+      | 4 | gempa bumi dari permintaan ke USGS, [daratan](https://naciscdn.org/naturalearth/50m/physical/ne_50m_land.zip) | 0,5 MB, dan sampai 10 MB untuk gempa bumi | salinan data gempa bumi ada di `sample-data/ch04` |
+      | 5 | [badai](https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/shapefile/IBTrACS.since1980.list.v04r01.points.zip), daratan, negara | 21 MB | `/vsizip/` dan nama zip-nya |
+      | 6 | [jadwal](https://gtfs.transjakarta.co.id/files/file_gtfs.zip) | 2,5 MB | `GTFS:` dan nama zip-nya |
+      | 7 | kabupaten | 3 MB | tidak ada yang perlu diunduh: filenya ada di `sample-data/ch07` |
+      | 8 | [daratan](https://naciscdn.org/naturalearth/10m/physical/ne_10m_land.zip), [pulau-pulau kecil](https://naciscdn.org/naturalearth/10m/physical/ne_10m_minor_islands.zip), kota seperti di Bab 1 | 4 MB | `/vsizip/` dan nama zip-nya. Bandara dan daratan Indonesia ada di `sample-data/ch08` |
+      | 9 | sebagian ETOPO 2022 dan sebagian relief Copernicus, [gunung](https://naciscdn.org/naturalearth/10m/physical/ne_10m_geography_regions_elevation_points.zip) | 23 MB | salinan semuanya kecuali gunung ada di `sample-data/ch09` |
+      | 10 | sebagian relief Copernicus (Bali) | 9 MB | salinannya ada di `sample-data/ch10` |
+      | 11 | sebagian curah hujan CHIRPS3 tahun 2023 dan sebagian ESA WorldCover | 2 MB | salinannya ada di `sample-data/ch11` |
+      | 12 | sebagian ETOPO 2022 dan sebagian relief Copernicus (Bali) | 13 MB | salinannya ada di `sample-data/ch12` |
+      | 13 | tidak ada | | semua data ada di `sample-data/ch13` |
+      | 14 | sebagian relief Copernicus (Danau Toba), bagian dari sekitar 100 citra Sentinel-2 | 150 MB | salinan semuanya, kecuali lembar peta di bagian 3 dan film di bagian 6, ada di `sample-data/ch14` |
+      | 15 | sebagian relief Copernicus dan sebagian DeltaDTM (Padang) | 10 MB | salinannya ada di `sample-data/ch15` |
+      | 16 | gempa bumi selama sebulan, daftar gunung api, dan relief 101 gunung api | 500 MB | salinannya ada di `sample-data/ch16` (2 MB untuk gambar dengan semua gunung api) |
+      | 17 | sebagian ETOPO 2022, badai, gempa bumi, daratan | 53 MB | salinan semuanya kecuali [bola dunia](https://naciscdn.org/naturalearth/110m/physical/ne_110m_land.zip) ada di `sample-data/ch17` |
+
+      Sebagai contoh, jika zip untuk Bab 5 ada di folder `data`, alamat panjang di baris pertamanya menjadi `/vsizip/../data/IBTrACS.since1980.list.v04r01.points.zip`, asalkan Anda bekerja di folder yang terletak di sebelah `data`.
+  - n: 62
+    en: "f20d64d0d1d0"
+    id: |-
+      ## Coba sendiri
+
+      - **Negara lain.** Ganti `Indonesia` di dua baris pertama bagian 6. Untuk negara di bujur barat, seperti Brasil, tulis `180` sebagai pengganti `-180` agar hasilnya tetap di antara -180 dan 180.
+      - **Perbandingan lain.** Di bagian 8, pusatkan proyeksi kedua di tempat pilihan Anda sendiri, dan ubah jendela `-clipsrc` (barat, selatan, timur, utara).
+      - **Warna lain.** Ubah `antipode.txt`, lalu jalankan lagi pipeline di bagian 6.
+  - n: 63
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 65
+    en: "45ca01ef4d16"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | `gdalinfo` tidak dikenali, atau perintahnya tidak ditemukan | Environment belum aktif di terminal ini | `conda activate gdal-oneliners` |
+      | `gdal` tidak dikenali, tetapi `gdalinfo` berfungsi | Versi GDAL lebih lama dari 3.11 | Buat environment dari Bab 0, bagian 1 |
+      | Git Bash: alamat dengan `/vsizip/` atau `/vsistdout/` tidak ditemukan | Git Bash mengubahnya menjadi path Windows | `export MSYS_NO_PATHCONV=1` (bagian 5) |
+      | Keluarannya memuat kolom yang tidak disebut di `-select` | `-where` dan `-select` bersama-sama pada GeoPackage, di GDAL 3.12.3 (ledger L14) | Sebutkan kolom-kolomnya di `-sql` (bagian 4) |
+      | File dari sebuah pipeline memiliki kolom tetapi tidak memiliki bentuk | Langkah `select` membuang geometrinya | Tambahkan `_ogr_geometry_` ke daftarnya |
+      | `no such function: shiftcoords` | GDAL ini dibangun tanpa SpatiaLite | Pakai versi conda-forge dari Bab 0, bagian 1 |
+      | Laut berwarna putih atau transparan dalam gambar | 0 masih dinyatakan sebagai "tanpa data" | Pertahankan langkah `edit --nodata none` |
+      | Pipeline dengan `--input-layer` dan `sql` berhenti mendadak setelah mencetak hasilnya | *Bug* di GDAL 3.12.3 (ledger L13) | Tambahkan `--dialect SQLite` pada langkah itu, atau hilangkan `--input-layer` |
+      | Hitungan atau jumlahnya terlalu besar setelah `filter ! sql` | Langkah `sql` membaca layer yang belum difilter | Tulis syaratnya dalam SQL, atau tambahkan `materialize` (bagian 4) |
+  - n: 66
+    en: "1a063bac5502"
+    id: |-
+      ## Selanjutnya
+
+      Di bagian 8, Indonesia lebih lebar daripada sebagian besar Eropa. Di peta dinding banyak ruang kelas, Indonesia tidak tampak selebar itu, padahal kedua peta dibuat dari koordinat yang sama. [Bab 2: Memilih proyeksi peta](02-choosing-a-map-projection.ipynb) menjelaskan mengapa setiap peta datar mengubah ukuran atau bentuk, dan cara memilih proyeksi dengan kesalahan yang kecil untuk keperluan Anda.
+
+      Dibuat dengan [Natural Earth](https://www.naturalearthdata.com/).

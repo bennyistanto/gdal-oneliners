@@ -1,0 +1,323 @@
+# Bab 12, edisi Bahasa Indonesia. Build: python tools/i18n.py build 12
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch12.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 12
+source: en/12-visible-from-a-summit.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"The relief of Bali in grey, with the visible places in white. A half disc of sea lies in front of the beach. Beyond a dark gap, the long slopes in the north, the cone of Agung and the heights of Nusa Penida are white.\"": "#| fig-alt: \"Relief Bali dalam warna abu-abu, dengan tempat-tempat yang terlihat berwarna putih. Setengah cakram laut terletak di depan pantai. Di luar celah gelap, lereng-lereng panjang di utara, kerucut Agung, dan bagian tinggi Nusa Penida berwarna putih.\""
+  "#| fig-alt: \"A night map of eastern Java, Bali, Lombok and Sumbawa. A large disc of sea around Agung is bright blue, with sharp dark areas behind mountains. On land, only slopes that face Agung are golden: the south of Bali, the west of Lombok, and mountain sides in Java and Sumbawa.\"": "#| fig-alt: \"Peta malam Jawa bagian timur, Bali, Lombok, dan Sumbawa. Cakram laut yang besar di sekeliling Agung berwarna biru terang, dengan daerah gelap yang tajam di belakang gunung-gunung. Di daratan, hanya lereng yang menghadap Agung yang berwarna emas: selatan Bali, barat Lombok, dan sisi-sisi gunung di Jawa dan Sumbawa.\""
+  "#| fig-alt: \"Bali in soft relief. The south is clear. Violet areas cover the whole west, the north coast and the eastern tip, darkest behind the summit of Agung and behind the volcanoes in the middle of the island.\"": "#| fig-alt: \"Bali dalam relief yang lembut. Bagian selatannya tidak berwarna. Daerah ungu menutupi seluruh bagian barat, pantai utara, dan ujung timur, paling gelap di belakang puncak Agung dan di belakang gunung-gunung api di tengah pulau.\""
+  "#| fig-alt: \"The land in grey on black, stretched downwards from a white upper edge, which is the summit. At the left is Bali with the ring of Batur, and Java below it. At the right are Lombok with the bright crater of Rinjani, and Sumbawa.\"": "#| fig-alt: \"Daratan dalam warna abu-abu dengan latar hitam, yang teregang ke bawah dari tepi atas yang putih, yaitu puncaknya. Di kiri ada Bali dengan cincin Batur, dan Jawa di bawahnya. Di kanan ada Lombok dengan kawah Rinjani yang terang, dan Sumbawa.\""
+  "#| fig-alt: \"A panorama over 360 degrees. At the left, across a blue strait, the steep cone of Rinjani rises above the horizon. Then follow the cliffs of Nusa Penida, the flat south of Bali, and at the right the volcanoes of Bali and Java and the large crater of Batur at the bottom.\"": "#| fig-alt: \"Panorama 360 derajat. Di kiri, di seberang selat yang biru, kerucut Rinjani yang curam menjulang di atas cakrawala. Lalu ada tebing Nusa Penida, bagian selatan Bali yang datar, dan di kanan gunung-gunung api Bali dan Jawa serta kawah Batur yang besar di bagian bawah.\""
+  "#| fig-alt: \"The view to the west. In front lies the crater of Batur with its cone and ridges, behind it the pointed volcanoes of central Bali, and on the horizon Java with pale mountains and the sea on both sides.\"": "#| fig-alt: \"Pemandangan ke barat. Di depan ada kawah Batur dengan kerucut dan punggung bukitnya, di belakangnya gunung-gunung api runcing di Bali tengah, dan di cakrawala ada Jawa dengan gunung-gunung pucat dan laut di kedua sisinya.\""
+  "#| fig-alt: \"Bali in low golden light from the upper right. The shadow of Agung is a long dark triangle that points to the south-west, across the middle of the island. The west of Bali lies in the shadow of its own mountains, and every river valley is a thin dark line.\"": "#| fig-alt: \"Bali dalam cahaya keemasan yang rendah dari kanan atas. Bayangan Agung berupa segitiga gelap yang panjang dan menunjuk ke barat daya, melintasi bagian tengah pulau. Bagian barat Bali berada dalam bayangan gunungnya sendiri, dan setiap lembah sungai berupa garis gelap yang tipis.\""
+  "#| fig-alt: \"Bali in bright colours on black. The brightest places are the south-western side of Agung, the top of Batukaru, the heights of Nusa Penida and the hills of the far south. The crater of Batur is a black hole with one bright dot in its middle, and dark lines mark the valleys.\"": "#| fig-alt: \"Bali dalam warna terang dengan latar hitam. Tempat yang paling terang adalah sisi barat daya Agung, puncak Batukaru, bagian tinggi Nusa Penida, dan perbukitan di ujung selatan. Kawah Batur berupa lubang hitam dengan satu titik terang di tengahnya, dan garis-garis gelap menandai lembah.\""
+  "#| fig-alt: \"Java, Bali, Lombok and Sumbawa at night. Thin blue lines join the 38 summits. Six of them have a golden point and are joined by a golden line that runs from the western end of Java, with a bend to the north coast, to the volcano Tambora on Sumbawa.\"": "#| fig-alt: \"Jawa, Bali, Lombok, dan Sumbawa pada malam hari. Garis-garis biru tipis menghubungkan ke-38 puncak. Enam di antaranya memiliki titik emas dan dihubungkan oleh garis emas yang membentang dari ujung barat Jawa, dengan belokan ke pantai utara, sampai gunung api Tambora di Sumbawa.\""
+  "# The horizon on an empty sea must be where geometry puts it": "# Cakrawala di laut kosong harus berada di tempat menurut geometri"
+cells:
+  - n: 0
+    en: "e225a8b25b28"
+    id: |-
+      ---
+      title: "Bab 12: Apa yang terlihat dari puncak"
+      glance:
+        story: "Bagian IV, Permukaan. Sebuah relief juga menunjukkan tempat mana yang dapat dilihat dari sebuah gunung. Bab ini menghitungnya"
+        build: "Pemandangan dari Agung sebagai peta dan sebagai panorama; peta tempat-tempat yang tidak dapat melihat puncaknya; bayangan sebuah gunung api pada pukul tujuh pagi; dan rangkaian enam puncak yang saling terlihat dari Banten sampai Sumbawa"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Bab 9 menjelaskan raster sebagai tabel"
+        time: "Perintah-perintahnya memerlukan sekitar tiga menit saat diuji, termasuk unduhan sebesar 13 MB, atau tanpa unduhan dengan salinan di folder. Ruang kosong sekitar 600 MB"
+        level: "Menengah; perintah-perintah pertamanya pendek, dan bagian 4 dan 7 memiliki kueri yang lebih panjang"
+      ---
+  - n: 1
+    en: "2de1b45bba2e"
+    id: |-
+      # Bab 12: Apa yang terlihat dari puncak
+
+      Dari sebuah gunung, sebuah tempat terlihat jika ada garis lurus ke sana tanpa penghalang. Setiap tempat yang tidak terlihat memiliki sesuatu di depannya: punggung bukit, tepi kawah, atau lengkung Bumi itu sendiri.
+
+      Sebuah relief sudah cukup untuk menghitungnya, untuk semua sel peta sekaligus. GDAL memiliki perintah untuk ini, `viewshed`. Bab ini memakainya untuk gunung tertinggi di Bali. Seberapa jauh cakrawalanya? Tempat mana yang tidak dapat melihat puncaknya? Seperti apa pemandangannya?
+
+      Perhitungan yang sama juga berlaku ke arah sebaliknya. Jika sebuah tempat terlihat dari tempat lain, hal sebaliknya juga benar. Tempat dengan garis bebas ke matahari berada dalam cahaya. Jika setiap puncak dapat melihat puncak berikutnya, sebuah pesan dapat diteruskan dengan api. Seberapa jauh rangkaian seperti itu?
+  - n: 2
+    en: "a99f292f5ad7"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - menghitung apa yang dapat dilihat dari sebuah tempat, di darat dan di laut;
+      - menguji sebuah perintah pada peta buatan yang jawabannya sudah Anda ketahui;
+      - menemukan sel tertinggi di dekat sebuah titik, dan menjelaskan mengapa Anda memerlukannya;
+      - menghitung seberapa tinggi sesuatu harus berada agar dapat dilihat;
+      - menggambar panorama, dengan satu proyeksi dan satu window function;
+      - menghitung bayangan gunung, dengan matahari sebagai pengamat;
+      - menemukan tempat yang terlihat dari paling banyak tempat lain;
+      - menghubungkan puncak-puncak yang saling terlihat, dan menemukan rangkaian terpendek.
+  - n: 3
+    en: "e2481529f3ff"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch12`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch12). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "6286bcaddf47"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek. Folder ini berisi relief Bali, dalam meter. Pengamatnya berdiri di Pantai Sanur, di tenggara. Apa yang terlihat dari sana?
+  - n: 7
+    en: "b6dd55d4c545"
+    id: |-
+      Hanya itu. `--pos` berisi tiga angka: timur, utara, dan tinggi mata di atas tanah, di sini 2 m. Hasilnya adalah raster dengan 255 di tempat yang tanahnya terlihat, dan 0 di tempat yang tidak. Letakkan raster itu di atas reliefnya:
+  - n: 10
+    en: "d30b4d5ac4a7"
+    id: |-
+      **Periksa sebelum lanjut.** Daratan di belakang pengamat tersembunyi: pohon dan rumah pertama sudah cukup menutupinya. Di depannya ada setengah cakram laut, yang berakhir hanya lima kilometer jauhnya. Namun, lereng-lereng gunung api berwarna putih lagi, sampai ke puncak Agung, yang berjarak 46 km. Dari Nusa Penida, bagian tingginya terlihat dan pantainya tidak.
+
+      Jadi, dua hal menentukan apa yang terlihat: apa yang menghalangi, dan seberapa tinggi tempatnya. Namun, mengapa laut yang terlihat itu berakhir?
+  - n: 11
+    en: "7af3654b200a"
+    id: |-
+      ## 1. Pengujian dengan jawaban yang diketahui
+
+      Sebelum memercayai sebuah perintah, uji perintah itu di tempat yang hasilnya dapat Anda periksa. Inilah bentang alam yang paling sederhana: laut kosong selebar 500 km, dengan ketinggian 0 di mana-mana. Di tengahnya, pengamat berada 3.000 m di atas air:
+  - n: 13
+    en: "1136bca22307"
+    id: |-
+      Bahkan di laut kosong, tidak semuanya terlihat. Bumi itu bulat, dan pada jarak tertentu airnya berada di bawah garis pandang. Inilah **cakrawala**. GDAL memperhitungkannya tanpa opsi tambahan.
+
+      Angka yang diharapkan berasal dari geometri. Jarak ke cakrawala adalah akar kuadrat dari `2 * R * h`, dengan jari-jari Bumi `R` dan ketinggian pengamat `h`. Udara sedikit membelokkan cahaya, searah lengkung Bumi, sehingga cakrawalanya lebih jauh daripada itu. Untuk ini, GDAL mengurangi lengkungnya sebesar sepertujuh (ledger L121). Keduanya bersama-sama menghasilkan aturan yang berguna (ledger L122):
+
+      `jarak dalam km = 3,86 * akar kuadrat ketinggian Anda dalam meter`
+
+      Kedua angka itu cocok sampai seukuran satu sel di sini, yaitu setengah kilometer. Sekarang pakai aturan itu untuk ketinggian lain:
+  - n: 15
+    en: "01ec6b438912"
+    id: |-
+      Di pantai, cakrawala berjarak lima setengah kilometer. Itulah setengah cakram dalam pemanasan. Dari atap setinggi 10 m, jaraknya dua kali lebih jauh. Dari ketinggian Agung, jaraknya lebih dari 200 km.
+  - n: 16
+    en: "f508027aaa42"
+    id: |-
+      ## 2. Pemandangan dari Agung
+
+      Pemandangan seperti ini memerlukan peta yang luas. Ambil dua relief, satu untuk tempat yang jauh dan satu untuk yang dekat:
+  - n: 18
+    en: "e74a0ac3f1b3"
+    id: |-
+      | Baris | Fungsinya |
+      |---|---|
+      | 1 | Jawa, Bali, Lombok, dan sebagian besar Sumbawa, dalam sel sekitar 460 m (ledger L123). File ini juga berisi dasar laut. `reclassify` mengubah semua yang di bawah 0 menjadi 0, karena yang diperlukan di sini adalah permukaan air |
+      | 2 | Bali saja, dalam sel 80 m, dari model Copernicus (ledger L80) |
+      | 3 | keduanya bersama, untuk semua yang mungkin terlihat dari Agung, dalam meter. `viewshed` mengukur jarak, sehingga memerlukan proyeksi dalam meter. Di tempat dua file bertumpang tindih, yang dipakai adalah file terakhir, sehingga puncaknya berasal dari file yang lebih halus |
+
+      **Tanpa koneksi,** pakai `offline_relief.tif` sebagai `relief.tif`, dan `offline_bali.tif` sebagai `bali.tif`.
+
+      Di mana puncaknya? `summits.csv` berisi posisi Agung, dari sebuah gazetir (daftar nama tempat). Baca ketinggian relief di sana. Lalu temukan sel tertinggi dalam jarak 3 km:
+  - n: 20
+    en: "f5a80d04acbd"
+    id: |-
+      Di posisi dari gazetir, ketinggiannya 2.669 m, lebih dari 300 m terlalu rendah, dan puncaknya berjarak 800 m dari situ. Posisi itu tidak salah. Posisi itu menandai **gunung apinya**, dan Agung memiliki kawah dengan dinding yang curam, dengan titik tertinggi di tepi baratnya (ledger L129). Dari titik yang ditandai, hanya dinding batu dan langit yang terlihat.
+
+      Ini kesalahan yang paling umum pada garis pandang: titiknya benar di peta, tetapi berada di samping puncak dalam relief. Selalu ambil posisinya dari relief itu sendiri.
+
+      Sekarang hitung pemandangannya, dari 2 m di atas sel tertinggi. Satu raster menunjukkan apa yang terlihat, raster kedua menunjukkan mana darat dan mana laut, dan `zonal-stats` menghitungnya. (Angka kedua di sini 9077800, bukan 9077720, karena `wide.tif` memiliki sel yang lebih besar. Inilah titik tengah sel tertingginya.)
+  - n: 22
+    en: "a62c174a9915"
+    id: |-
+      Dari satu titik, sekitar 100.000 km2 laut terlihat, dan sekitar 9.000 km2 daratan. Angka untuk daratan kurang dapat diandalkan. Relief ini tidak memiliki punggung bukit yang kecil, sehingga terlalu sedikit yang tersembunyi. Dengan sel 200 m, dari model yang lebih halus, daratan yang terlihat hanya 7.400 km2, dan lautnya hampir tidak berubah (ledger L127).
+
+      Inilah pemandangannya sebagai peta:
+  - n: 25
+    en: "b2db351fbea9"
+    id: |-
+      **Periksa sebelum lanjut.** Tempat-tempat yang terang terlihat dari puncak. Tepi bulatnya adalah cakrawala dari bagian 1. Di belakang setiap gunung tinggi ada daerah gelap, yang semakin lebar menurut jaraknya. Rinjani, di Lombok, menyembunyikan sebagian besar Sumbawa.
+
+      Di tepi kiri, di Jawa, ada daratan yang terlihat **di luar** cakrawala. Laut di sebelahnya sudah berada di bawah garis pandang, tetapi puncak-puncak gunungnya masih di atasnya. Bintik emas kecil di tepi paling luar adalah Semeru, gunung tertinggi di Jawa, yang berjarak 285 km.
+
+      Di pantai utara Bali, bagian gelapnya mulai kurang dari 30 km dari puncak. Gunung-gunung menyembunyikan lebih banyak daratan daripada lengkung Bumi.
+  - n: 26
+    en: "557ab6fe1fa9"
+    id: |-
+      ## 3. Tempat mana yang tidak dapat melihat puncak?
+
+      Di Bali, gunung juga merupakan arah. *Kaja* berarti ke arah gunung, dan *kelod* berarti ke arah laut. Jadi, *kaja* adalah utara bagi orang di selatan pulau, dan selatan bagi orang di utara (ledger L124). Namun, dapatkah mereka melihat gunung itu dari tempat tinggalnya?
+
+      Sebuah angka di sini lebih berguna daripada ya atau tidak. Jika puncak Agung tidak terlihat dari sebuah tempat, **berapa meter di atas tanah** puncak itu mulai terlihat? Ini juga ketinggian yang diperlukan sebuah layang-layang di tempat itu agar terlihat dari puncak. `--mode ground` menghitungnya untuk setiap sel:
+  - n: 29
+    en: "06647933f277"
+    id: |-
+      (`materialize` di dalam kurung itu opsional. Tanpa langkah ini, GDAL 3.12 meninggalkan file kecil di folder Anda yang namanya adalah teks di dalam kurung itu.)
+
+      **Periksa sebelum lanjut.** Di tempat yang tidak berwarna ungu, puncaknya terlihat. Warna ungu menunjukkan udara di bawah garis pandang terakhir, yang tepat menyentuh punggung bukit di depan tempat itu. Warna yang lebih gelap berarti ketinggian yang lebih besar. Punggung bukit yang tinggi berada di atas garis ini dan tidak berwarna.
+
+      Sekarang hitung angkanya untuk tempat-tempat yang nyata. Kota-kotanya berupa titik, dan `zonal-stats` memerlukan area, jadi beri setiap kota lingkaran 300 m:
+  - n: 31
+    en: "aad5de2f9daf"
+    id: |-
+      Dari Denpasar, Ubud, dan kota-kota lain di selatan, puncaknya terlihat, jika tidak ada rumah yang menghalangi. (Relief ini memuat rumah dan pohon, tetapi kabur, dalam sel 80 m.)
+
+      Dari Singaraja, di pantai utara, puncaknya tidak terlihat. Puncak itu baru terlihat 177 m di atas kota. Toyabungkah terletak di tepi danau di kawah Batur, hanya 15 km dari puncak, dan di sana angkanya 576 m.
+
+      Angka terbesar, lebih dari 2.000 m, adalah milik Amed. Tempat ini terletak di kaki gunung, di sisi timur, 16 km dari puncak. Penyebabnya adalah posisi pengamat, di tepi **barat** kawah. Tepi timurnya menghalangi. Dari sebuah puncak, daratan yang tepat di bawahnya sering tidak terlihat.
+  - n: 32
+    en: "f33a260d559c"
+    id: |-
+      ## 4. Panorama dari puncak
+
+      Petanya menunjukkan tempat mana yang terlihat, tetapi tidak menunjukkan seperti apa pemandangannya. Bagian ini menggambar pemandangan ke segala arah, seperti yang dilihat seseorang di puncak.
+
+      Untuk ini, daratan harus disusun dalam urutan lain: bukan menurut timur dan utara, melainkan menurut **arah** dan **jarak**. Bola dunia sudah memiliki urutan ini. Di sekeliling Kutub Utara, meridian adalah arah, dan garis lintang adalah cincin dengan jarak yang sama. Jadi, pilih proyeksi khusus, seperti di [Bab 2](02-choosing-a-map-projection.ipynb), dan pindahkan Kutub Utara ke Agung:
+  - n: 35
+    en: "e6beed787c6b"
+    id: |-
+      **Periksa sebelum lanjut.** Ini daratan di sekeliling Agung, yang bentuknya sangat berubah. Tepi putih di atas adalah puncaknya sendiri. Bali ada di kiri, dan Jawa di bawahnya. Di kanan ada Lombok dan Sumbawa. Selatan ada di tengah, sehingga barat seharusnya di kanan: gambarnya terbalik seperti di cermin, dan langkah menggambar di bawah membalikkannya.
+
+      | Bagian | Artinya |
+      |---|---|
+      | `+proj=ob_tran +o_proj=longlat` | bujur dan lintang, tetapi pada bola dunia yang telah diputar |
+      | `+o_lat_p=-8.3407 +lon_0=-64.502` | kutub yang baru berada di lintang Agung, dan di bujurnya (115,498) dikurangi 180 |
+      | `+o_lon_p=180` | selatan ada di tengah gambar |
+      | `-te -180 87.3 180 90` | semua arah, dan jarak 2,7 derajat dari kutub, yaitu 300 km |
+
+      **Setiap kolom kini adalah sebuah garis pandang.** Garis itu mulai di atas, di puncak, dan jaraknya bertambah ke bawah. Tidak ada persiapan lain yang diperlukan.
+
+      Ikuti satu kolom ke bawah, dan beri setiap sel **sudutnya**: seberapa jauh di atas atau di bawah arah mendatar sel itu tampak. Simpan sudut tertinggi sejauh ini. Jika sel berikutnya lebih tinggi daripada itu, sel itu terlihat, dan bagian yang terlihat tepat berupa jalur di antara kedua sudut itu. Jika tidak, sel itu tersembunyi. "Yang tertinggi sejauh ini" adalah sebuah window function:
+  - n: 37
+    en: "2b3115b0fcdb"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `band_1-2999` | ketinggian sel, dibandingkan dengan mata pengamat |
+      | `0.0673*...*0.0901` | `0.0673*km*km`: berapa meter lebih rendah daratan itu tampak pada jarak ini karena lengkung Bumi, dengan pembelokan cahaya. Pada jarak 100 km, nilainya 673 m |
+      | `max(a) over (partition by col order by row ...)` | sudut tertinggi sebelum sel ini, pada arah yang sama |
+      | `buildmbr(...)` | sebuah kotak, selebar satu arah, dan setinggi jalur yang terlihat |
+      | `v` | warnanya: 40 tingkat biru untuk laut; untuk daratan, 15 tingkat kabut dengan 12 tingkat cahaya |
+
+      Gambar kotak-kotak itu, dengan arah ke kanan dan sudut ke atas:
+  - n: 40
+    en: "878b7750d934"
+    id: |-
+      **Periksa sebelum lanjut.** Utara ada di kedua ujung, dan selatan di tengah. Rinjani di Lombok berdiri tinggi di atas cakrawala, dan di belakangnya, pucat, ada Sumbawa. Nusa Penida terlihat dengan dua pulau kecil di sebelahnya. Bagian selatan Bali berakhir dengan jalur daratan yang sempit. Di kanan ada kawah Batur, dilihat dari atas.
+
+      Tidak ada yang digambar secara manual, dan tidak ada program 3D yang dipakai. Gambar ini memerlukan satu `gdalwarp` dan satu kueri.
+
+      Lebar gambarnya 360 derajat dan tingginya hanya 12, sehingga semua gunung tampak sembilan kali terlalu curam. Bagian yang lebih kecil, ke arah barat, lebih sedikit berubah bentuknya. Hanya angka untuk jendela dan ukurannya yang berubah:
+  - n: 43
+    en: "011b60bc1bd5"
+    id: |-
+      Puncak runcing di kiri adalah Batukaru, yang berjarak 45 km, dan kelompok di sebelahnya berdiri di sekitar danau-danau Bedugul. Di belakangnya, di seberang selat, ada Jawa: Raung, dan di kanannya Merapi di Ijen. Puncak kecil yang pucat di kiri Raung adalah Semeru. Semeru juga merupakan bintik emas terakhir di peta dari bagian 2.
+
+      **Apakah hasilnya benar?** Petanya berasal dari `viewshed`, dan gambar ini dari sebuah window function. Ini dua cara menuju jawaban yang sama, sehingga kami membandingkannya. Dalam jarak 200 km, keduanya cocok untuk 99% laut dan 95% daratan (ledger L127). Kecocokan penuh hampir tidak mungkin, karena keduanya memakai sel dengan bentuk yang berbeda.
+  - n: 44
+    en: "cbf1b5d2413a"
+    id: |-
+      ## 5. Bayangan di pagi hari
+
+      Tempat dengan garis bebas ke matahari berada dalam cahaya. Jika ada yang menghalangi, tempat itu berada dalam bayangan. Jadi, peta bayangan adalah peta keterlihatan, dengan matahari sebagai pengamatnya.
+
+      Pada 21 Juni 2026, pukul tujuh kurang sembilan menit pagi, matahari berada 4 derajat di atas cakrawala Agung, pada arah 66 derajat, di antara timur laut dan timur (ledger L125). Jaraknya yang sebenarnya terlalu besar untuk sebuah peta. Namun, 10.000 km ke arah ini sudah cukup jauh sehingga sinarnya hampir sejajar:
+  - n: 47
+    en: "581b32959ba1"
+    id: |-
+      Peringatan GDAL benar: pengamatnya berada di luar peta. Di sini, hal itu disengaja. `--curvature-coefficient 0` membuat Bumi datar, karena ketinggian mataharinya sudah dihitung untuk tempat ini.
+
+      **Periksa sebelum lanjut.** Bayangan Agung berupa segitiga dengan ujung yang runcing. Ujung ini terletak 36 km dari puncak, melewati bagian tengah pulau. Seperempat jam kemudian, matahari lebih tinggi, dan bayangannya sudah jauh lebih pendek.
+
+      Dua pertiga dari daratan yang gelap ini tidak membelakangi matahari (ledger L127). Daratan itu gelap karena ada gunung di depannya, sampai sejauh 36 km. `hillshade` tidak menghitung hal ini. Perintah itu hanya membandingkan sel yang bertetangga, seperti ditunjukkan Bab 11.
+  - n: 48
+    en: "f68548acfd07"
+    id: |-
+      ## 6. Tempat yang terlihat dari paling banyak tempat lain
+
+      Sampai di sini, pengamatnya satu. Sekarang letakkan pengamat di mana-mana, lalu hitung. `--mode cumulative` meletakkan satu pengamat di setiap sel kesepuluh ke kedua arah, dan menjumlahkan semua pemandangannya:
+  - n: 51
+    en: "0ae35560625d"
+    id: |-
+      **Periksa sebelum lanjut.** Peta ini tidak berisi cahaya dan ketinggian. Tempat yang terang terlihat dari banyak tempat lain. Sisi Agung yang menghadap ke barat daya terlihat dari sebagian besar pulau. Kawah Batur terlihat dari sangat sedikit tempat, kecuali puncak gunung api muda di tengahnya, yang lebih tinggi daripada dinding kawahnya.
+
+      Titik mana yang terlihat dari paling banyak tempat lain? Ambil sel terbaik dari setiap blok 20 km, lalu empat blok terbaik:
+  - n: 53
+    en: "1ddcf2fd88c9"
+    id: |-
+      Skornya bukan jumlah orang. Tempat yang terlihat dari paling banyak tempat lain mendapat 255, dan semua angka lain dinyatakan terhadap nilai itu. Yang pertama adalah puncak Agung, dan sedikit di bawahnya Batukaru, di ujung lain pegunungan itu. Lalu ada Abang, di tepi kawah Batur, dan Patas di barat.
+
+      Ada satu keterbatasan. Para pengamat juga berdiri di atas air, dan petanya berakhir di dekat pantai. Di Lombok tidak ada pengamat. Tempat di tepi peta terlihat dari lebih banyak tempat daripada yang ditunjukkan warnanya.
+  - n: 54
+    en: "c08227b85f74"
+    id: |-
+      ## 7. Rangkaian enam puncak
+
+      Puncak-puncak yang saling terlihat berguna untuk pengukuran. Pada abad ke-19, para juru ukur mengukur seluruh Jawa dengan jaringan 114 titik, sebagian besar di gunung, karena setiap titik harus dapat melihat tetangga-tetangganya. Mereka menyelesaikannya pada 1880 (ledger L126).
+
+      Bagian ini memakai jaringan seperti itu untuk meneruskan sebuah pesan. Pesan itu harus sampai dari Gunung Karang di Banten, di dekat ujung barat Jawa, ke Tambora di Sumbawa, sekitar 1.300 km jauhnya. Di setiap puncak ada seseorang dengan api, yang menyalakannya ketika api sebelumnya mulai terlihat. **Berapa jumlah api yang paling sedikit?**
+
+      Mula-mula puncaknya. Relief menjadi tabel sel, dan puncak adalah sel setinggi sedikitnya 1.400 m tanpa sel yang lebih tinggi dalam jarak 32 sel, sekitar 15 km:
+  - n: 56
+    en: "98498b4f7095"
+    id: |-
+      Relief ini memiliki 38 puncak, dan `summits.csv` memberi masing-masing nama gunung terdekat dari sebuah gazetir.
+
+      Sekarang periksa garis pandang di antara setiap pasang puncak. Ikuti garis lurus di antara keduanya, dalam 400 langkah. Di setiap langkah, bandingkan daratannya dengan garis pandang di antara kedua puncak. Selisih terkecilnya adalah **celahnya** (dalam kueri: gap). Jika celah itu di atas nol, kedua puncak saling terlihat:
+  - n: 58
+    en: "3e431ab78415"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `h1+(h2-h1)*i/400` | garis lurus dari mata ke mata |
+      | `0.0673*km*km*i*(400-i)/160000` | seberapa jauh lengkung Bumi naik mendekati garis ini, paling besar di tengah. Untuk 285 km, nilainya 1.367 m |
+      | `between 1.5 and km-1.5` | tidak menyertakan puncak-puncaknya sendiri |
+      | `join land` | menemukan sel di setiap langkah. Di atas air, tidak ada sel yang ditemukan. Laut tidak menghalangi pasangan mana pun, selama daratannya tidak menghalangi |
+
+      Hasilnya adalah sebuah jaringan: 38 puncak dan garis-garis di antaranya. Sebuah rangkaian adalah jalur dalam jaringan ini, selalu ke arah timur, dan kueri rekursif mencoba semuanya, sampai enam api. Jika beberapa rangkaian sama pendeknya, yang diambil adalah rangkaian dengan **garis terpanjang** yang paling pendek:
+  - n: 60
+    en: "10e7c437ca34"
+    id: |-
+      **Karang, Ciremai, Muria, Semeru, Agung, Tambora.** Enam api sudah cukup untuk sebuah pesan melintasi seluruh Jawa, Bali, Lombok, dan setengah Sumbawa. Gambar jaringannya, dan rangkaian di dalamnya:
+  - n: 63
+    en: "7eda824d84c9"
+    id: |-
+      **Periksa sebelum lanjut.** Garis emasnya membelok ke utara. Muria adalah yang terendah dari keenamnya, kurang dari setengah ketinggian kedua tetangganya, dan berdiri sendiri di tepi laut. Inilah alasan Muria ada dalam rangkaian ini. Gunung-gunung api besar di Jawa bagian tengah saling menyembunyikan, sedangkan garis ke dan dari gunung kecil di pantai itu lewat di sampingnya.
+
+      **Apakah ini mungkin?** Relief ini kasar, dan membuat puncak lebih rendah daripada yang sebenarnya. Kelima garis yang sama di atas model Copernicus yang lebih halus, dengan sel 90 m, tetap berada lebih dari 100 m di atas daratan (ledger L127). Jadi, gunung-gunungnya tidak menghalangi.
+
+      (Jendela bab ini berakhir di 10,3 derajat LS karena ada alasannya. Pada versi pertama, jendelanya lebih besar, dan dari sebuah puncak di laut selatan Jawa, setengah pulau terlihat. Itu adalah Pulau Christmas. Dalam file ini ketinggiannya 1.633 m, dan dalam model Copernicus 366 m (ledger L123). Ketinggian yang salah sulit ditemukan di peta. Dalam jaringan garis pandang, kesalahan itu mudah ditemukan.)
+
+      **Udara** adalah syarat yang lain. Mungkinkah melihat sejauh 285 km? Ya, pada hari dengan udara yang sangat jernih: garis pandang terpanjang dalam sebuah foto adalah 493 km, dari Türkiye ke Kaukasus, pada Desember 2024 (ledger L128). Namun, hari seperti itu jarang. Jadi, hitung lagi, dengan batas untuk jarak pandang. Berapa api yang diperlukan, jika jarak pandangnya dibatasi pada sejumlah kilometer tertentu?
+  - n: 65
+    en: "dba3e2c63ccf"
+    id: |-
+      Dengan jarak pandang 200 km, sepuluh api sudah cukup. Dengan 120 km, diperlukan tujuh belas. Dengan 100 km, tidak ada jumlah api yang cukup: di suatu tempat di perjalanan, puncak berikutnya selalu lebih jauh daripada itu. Di mana tempat itu? Gambar jaringannya dengan `where km<=100`, lalu cari celahnya.
+  - n: 66
+    en: "54c3e86ccd47"
+    id: |-
+      ## Coba sendiri
+
+      - **Sore hari.** Pada hari yang sama, matahari terbenam di barat laut, pada arah 294 derajat. Di mana bayangan Agung jatuh saat itu?
+      - **Puncak lain.** Pakai Batukaru, atau Rinjani. Temukan sel tertingginya lebih dulu.
+      - **Dari pantai.** Letakkan kutub dari bagian 4 di Sanur (115.2635, -8.6915), ganti 2999 dengan 3, dan pakai sudut dari -0,5 sampai 4.
+      - **Sebuah menara.** Di bagian 2, ganti 2 m dengan 60 m. Seberapa banyak tambahan yang terlihat? Mengapa begitu sedikit?
+      - **Tanpa Muria.** Keluarkan Muria dari rangkaian: tulis `and s.b<>21` setelah `s.a=w.id`. Dengan `n<6` tidak ada hasil, karena enam api tidak lagi cukup. Naikkan batasnya menjadi `n<8`. Berapa yang diperlukan sekarang?
+      - **Rangkaian Anda sendiri.** Dari Pangrango ke Agung, atau dari Tambora kembali ke Karang dengan gunung-gunung lain.
+  - n: 67
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 69
+    en: "b507b39c9d4c"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | Hampir semuanya tersembunyi | Pengamatnya berada di samping puncak, atau di dalam kawah | Temukan sel tertinggi, seperti di bagian 2 |
+      | Terlalu banyak yang terlihat | `--curvature-coefficient 0` | Hapus opsi ini. Hanya matahari di bagian 5 yang memerlukannya |
+      | Hasilnya salah, dan sangat kecil | Rasternya dalam derajat, sedangkan ketinggiannya dalam meter | Proyeksikan ke meter lebih dulu |
+      | Yang terlihat jauh lebih sedikit daripada kenyataannya | Relief ini adalah permukaan dengan pohon dan rumah, dan pengamatnya berdiri di antaranya | Angka ketiga yang lebih besar dalam `--pos` |
+      | Laut yang terlihat memiliki lubang | Dasar laut ada di dalam reliefnya | Ubah semua yang di bawah 0 menjadi 0, seperti di baris 1 dari bagian 2 |
+      | Panoramanya terbalik seperti di cermin | Arah berjalan ke sisi sebaliknya di sekeliling kutub | `2400-col` dan `2399-col`, bukan `col` |
+  - n: 70
+    en: "21bb85474070"
+    id: |-
+      ## Selanjutnya
+
+      Bab 11 membandingkan sebuah tempat dengan tetangganya, dan bab ini dengan tempat-tempat sampai ke cakrawala. Keduanya tentang ruang. [Bab 13: Kapan hujan memuncak](13-when-the-rain-peaks.ipynb) membandingkan sebuah tempat dengan dirinya sendiri sepanjang **tahun**: 36 peta hujan menjadi satu peta yang menunjukkan kapan hujan paling kuat, berapa banyak, dan berapa lama musimnya.
+
+      *Relief: ETOPO 2022, NOAA National Centers for Environmental Information; Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Nama dan posisi puncak serta kota: [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*

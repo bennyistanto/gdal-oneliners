@@ -1,0 +1,332 @@
+# Bab 17, edisi Bahasa Indonesia. Build: python tools/i18n.py build 17
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch17.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 17
+source: en/17-complete-map-sheet.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"South-east Asia with its land in sand and green and the sea floor in blue, shaded. Trenches, ridges and the shallow shelf are clearly visible. A black frame surrounds the map.\"": "#| fig-alt: \"Asia Tenggara dengan daratan berwarna pasir dan hijau dan dasar laut berwarna biru, dengan bayangan. Palung, punggungan, dan paparan yang dangkal terlihat jelas. Bingkai hitam mengelilingi petanya.\""
+  "#| fig-alt: \"A relief of the sea floor around Indonesia in dark blues, and the land in greys. Deep trenches curve around Sumatra and Java, and the shallow seas between the islands are pale.\"": "#| fig-alt: \"Relief dasar laut di sekitar Indonesia berwarna biru tua, dan daratannya abu-abu. Palung-palung yang dalam melengkung di sekitar Sumatra dan Jawa, dan laut dangkal di antara pulau-pulau berwarna pucat.\""
+  "#| fig-alt: \"The dark relief with coast lines. A band of pale and green dots follows the west coast of Sumatra, Java and the islands to the east, and another runs through the Philippines. Blue, pink, orange and yellow lines fill the upper right and the lower left.\"": "#| fig-alt: \"Relief gelap dengan garis pantai. Jalur titik-titik pucat dan hijau mengikuti pantai barat Sumatra, Jawa, dan pulau-pulau di timurnya, dan jalur lain melalui Filipina. Garis-garis biru, merah muda, jingga, dan kuning memenuhi bagian kanan atas dan kiri bawah.\""
+  "#| fig-alt: \"The word Nusantara in large white letters. Behind each letter is a blue box of a different width, and an orange line runs along the lower edge of the letters.\"": "#| fig-alt: \"Kata Nusantara dalam huruf putih yang besar. Di belakang setiap huruf ada kotak biru dengan lebar yang berbeda, dan garis jingga terletak di sepanjang tepi bawah huruf-hurufnya.\""
+  "#| fig-alt: \"A finished dark map sheet with the title Between the storms. Storm tracks in blue, pink, orange and yellow cover the sea north-east and south-west of Indonesia, and dots of earthquakes follow the island arcs between them. There are coordinates along the frame, a legend for wind, depth and magnitude, a scale bar, a line with the sources, a small globe in the corner, and four short notes on the map.\"": "#| fig-alt: \"Lembar peta gelap yang selesai dengan judul Between the storms (Di antara badai). Lintasan badai berwarna biru, merah muda, jingga, dan kuning menutupi laut di timur laut dan barat daya Indonesia, dan titik-titik gempa mengikuti busur kepulauan di antaranya. Ada koordinat di sepanjang bingkai, legenda untuk angin, kedalaman, dan magnitudo, skala batang, satu baris dengan sumber-sumbernya, bola dunia kecil di sudut, dan empat catatan pendek di peta.\""
+  "#| fig-alt: \"The same dark map sheet with all words in Indonesian. The title is Di antara badai, and the coordinates end in BT, LU and LS.\"": "#| fig-alt: \"Lembar peta gelap yang sama dengan semua kata dalam bahasa Indonesia. Judulnya Di antara badai, dan koordinatnya berakhir dengan BT, LU, dan LS.\""
+  "#| fig-alt: \"The sea floor around Indonesia as a stack of paper. The land is cream, and the steps below it go from pale green to dark blue. Each step has a soft shadow to the lower right.\"": "#| fig-alt: \"Dasar laut di sekitar Indonesia sebagai tumpukan kertas. Daratannya berwarna krem, dan tingkat-tingkat di bawahnya dari hijau pucat sampai biru tua. Setiap tingkat memiliki bayangan lembut ke kanan bawah.\""
+  "#| fig-alt: \"A finished light map sheet with the title Seas between islands. The sea floor is a stack of paper layers from pale green to dark blue, and the land is cream. The names of oceans, seas and straits run along curves in slanted letters, and the names of the large islands in upright brown capitals. Below the map are a legend of depths, a scale bar and the source, and a small globe is in the corner.\"": "#| fig-alt: \"Lembar peta terang yang selesai dengan judul Seas between islands (Laut di antara pulau). Dasar lautnya adalah tumpukan lapisan kertas dari hijau pucat sampai biru tua, dan daratannya krem. Nama samudra, laut, dan selat tertulis di sepanjang lengkungan dengan huruf miring, dan nama pulau-pulau besar dengan huruf kapital cokelat yang tegak. Di bawah petanya ada legenda kedalaman, skala batang, dan sumbernya, dan bola dunia kecil ada di sudut.\""
+  "#| fig-alt: \"An enlarged part of the paper map with Sulawesi, the Celebes Sea, the Molucca Sea and the Banda Sea. Letters, coasts and shadows are clean and sharp.\"": "#| fig-alt: \"Bagian peta kertas yang diperbesar dengan Sulawesi, Laut Sulawesi, Laut Maluku, dan Laut Banda. Huruf, garis pantai, dan bayangannya bersih dan tajam.\""
+  "# No letter may be lost: every character that is not a space must have become a polygon": "# Tidak boleh ada huruf yang hilang: setiap karakter selain spasi harus menjadi poligon"
+cells:
+  - n: 0
+    en: "20a064016b2e"
+    id: |-
+      ---
+      title: "Bab 17: Lembar peta yang lengkap"
+      glance:
+        story: "Bagian VII, Mengulang dan membagikan. Bab-bab sebelumnya membuat gambar. Bab ini membuat lembar peta yang lengkap, dengan judul, nama-nama, legenda, dan sumbernya"
+        build: "Dua peta siap cetak dari laut di sekitar Indonesia, dengan judul, legenda, koordinat, skala, catatan, dan nama yang melengkung, dalam dua bahasa, digambar hanya dengan GDAL"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Bab 4 dan 5 menjelaskan gempa dan badainya. Ruang kosong sekitar 1 GB"
+        time: "Perintah-perintahnya memerlukan sekitar tiga menit saat diuji, termasuk unduhan sebesar 53 MB."
+        level: "Lanjut; baris-barisnya panjang, dan masing-masing melakukan satu pekerjaan"
+      ---
+  - n: 1
+    en: "884bcdc30358"
+    id: |-
+      # Bab 17: Lembar peta yang lengkap
+
+      Setiap bab dalam tutorial ini berakhir dengan sebuah gambar. Tidak satu pun merupakan **peta** yang selesai. Peta yang selesai memiliki judul, legenda, koordinat, skala, sumber datanya, dan nama-nama. Biasanya, semua ini ditambahkan di program lain, misalnya di tata letak cetak QGIS.
+
+      Bab terakhir ini menambahkannya hanya dengan GDAL. Bab ini membuat dua lembar untuk dicetak, dan setiap huruf di atasnya ditempatkan oleh satu baris SQL. Ini mungkin karena **sebuah font dapat menjadi layer berisi poligon**, dan GDAL dapat menggambar layer poligon.
+  - n: 2
+    en: "62fd2e8922fb"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - menempatkan beberapa data di atas sebuah relief, dengan transparansi;
+      - menulis teks di peta dengan SQL, lurus atau di sepanjang lengkungan;
+      - menyimpan semua kata di peta dalam tabel kecil, dan mengganti bahasanya dengan satu kata;
+      - membuat legenda yang mengikuti aturan yang sama dengan petanya;
+      - menggambar gratikul, skala batang, dan bola dunia kecil yang menunjukkan letak petanya;
+      - menampilkan dasar laut sebagai lapisan kertas, dengan bayangan yang lembut;
+      - menulis file dalam ukuran untuk dicetak.
+  - n: 3
+    en: "b74f72f90613"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch17`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch17). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "2db9476efa84"
+    id: |-
+      **Rencana untuk lembarnya.** Kedua peta memiliki ukuran yang sama. Lembarnya mencakup 87,2 sampai 147,2 derajat Bujur Timur dan 23,4 derajat Lintang Selatan sampai 19 Lintang Utara, dan bingkai petanya di dalamnya dari 90 sampai 145 dan dari -18 sampai 14. Semua yang di luar bingkai adalah margin, untuk judul dan legenda. Jadi, posisi badai dan posisi judul memakai koordinat yang sama, dalam derajat.
+  - n: 6
+    en: "2e4c979627f4"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). Folder ini berisi salinan latar belakang peta ini, yaitu relief daratan dan dasar laut. Tiga perintah membuat gambarnya, yang keempat memberinya **bingkai**, dan yang terakhir mengecilkannya:
+  - n: 9
+    en: "0912b76a94cf"
+    id: |-
+      Bingkainya dibuat dengan memotong daerah yang lebih besar daripada gambarnya. `--window` menerima kolom dan baris pertama, serta lebar dan tinggi daerahnya. Daerah ini mulai 60 sel di luar gambar, dan 120 sel lebih lebar dan lebih tinggi darinya. `--allow-bbox-outside-source` mengizinkan hal ini, dan sel yang tidak ada menjadi 0, yaitu hitam. Peringatan dari GDAL adalah tentang hal ini.
+
+      **Periksa sebelum lanjut.** Ini sebuah gambar, dan belum menjadi peta. Belum ada nama, skala, legenda, dan sumber, dan tidak ada yang menunjukkan tempat mana yang penting. Sisa bab ini menambahkannya satu demi satu.
+  - n: 10
+    en: "8938465ef7a1"
+    id: |-
+      ## 1. Latar belakang
+
+      [ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model) adalah relief seluruh Bumi, di daratan dan di bawah air (ledger L58). File di servernya mencakup seluruh dunia. `-projwin` hanya mengunduh bagian yang diperlukan:
+  - n: 13
+    en: "c4004d48ef7f"
+    id: |-
+      Warna dan bayangannya adalah dua gambar dari relief yang sama. `blend` menggabungkannya: dengan `hsv-value`, rona berasal dari warnanya, dan terangnya berasal dari bayangannya. `--opacity 45` memakai kurang dari setengah bayangannya, karena latar belakangnya tidak boleh lebih kuat daripada data di atasnya.
+
+      **Jika server NOAA tidak dapat dijangkau,** pakai salinan di folder bab ini, yang resolusinya setengah. Tulis `gdal_translate offline_relief.tif relief.tif` sebagai pengganti baris pertama. Dengan cara yang sama, `ogr2ogr -overwrite map.gpkg offline_data.gpkg.zip` dapat menggantikan tiga baris pertama di bagian 2. Bab 1 menjelaskan lebih banyak tentang bekerja dengan file lokal, di [bagian 9](01-other-side-of-the-earth.ipynb#the-same-line-with-your-own-copy).
+  - n: 14
+    en: "6882d41bd0b5"
+    id: |-
+      ## 2. Badai dan gempa
+
+      Kedua datanya berasal dari bab-bab sebelumnya: badai dari [Bab 5](05-storm-tracks-from-points.ipynb), dengan satu garis untuk setiap langkah, dan gempa dari [Bab 4](04-earthquakes-by-depth.ipynb), dari kotak yang lebih besar. Baris ketiga menambahkan daratannya:
+  - n: 16
+    en: "66fe6e230af3"
+    id: |-
+      Sekarang ubah datanya menjadi **tanda**. Sebuah tanda adalah bentuk dengan nomor kelas `v`, dan file warnanya akan memberikan warna kepada setiap kelas. Urutan barisnya adalah urutan penggambarannya:
+  - n: 19
+    en: "e857491eb16c"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `order by depth desc` | gempa yang dalam lebih dulu, sehingga yang dangkal terletak di atasnya |
+      | `pow(1.7,mag-5)` | setiap tingkat magnitudo membuat titiknya 1,7 kali lebih lebar. Energinya bertambah jauh lebih cepat daripada itu (Bab 4), dan titik dengan perbandingan yang sebenarnya akan menutupi petanya |
+      | `--add-alpha` | `night.txt` memiliki kolom kelima: 0 tidak terlihat dan 255 tidak tembus pandang. Kelas 0, kertas yang kosong, tidak terlihat |
+      | `blend` tanpa `--operator` | menempatkan gambar kedua di atas yang pertama, dan latar belakangnya terlihat di tempat gambar kedua transparan |
+
+      Bab-bab lain berakhir dengan gambar seperti ini. Tanpa judul dan legenda, pembaca tidak dapat yakin apa yang ditampilkannya.
+  - n: 20
+    en: "c2b7357cc820"
+    id: |-
+      ## 3. Font adalah sebuah layer
+
+      File `letters.gpkg.zip` berisi dua font. Setiap huruf adalah satu poligon, dan dibuat dari file font oleh program kecil milik tutorial ini, [`tools/font_to_layer.py`](https://github.com/osgeoid/gdal-oneliners/blob/main/tools/font_to_layer.py), yang tidak perlu Anda jalankan. Lihat beberapa di antaranya:
+  - n: 22
+    en: "5e1287a95902"
+    id: |-
+      | Kolom | Artinya |
+      |---|---|
+      | `font` | `title`, `text`, atau `bold` |
+      | `code` | nomor karakternya dalam Unicode. SQL memiliki fungsi untuk ini: `unicode('N')` adalah 78 |
+      | `advance` | seberapa jauh ke kanan huruf berikutnya mulai. Huruf `i` memerlukan ruang lebih sedikit daripada `N` |
+      | bentuknya | garis dasarnya di 0, dan ukuran hurufnya 1. Huruf `g` mencapai ke bawah garis dasar |
+
+      Untuk menulis sebuah kata, ambil hurufnya satu demi satu, lalu geser masing-masing ke kanan sebesar **jumlah lebar huruf sebelumnya**. Ini adalah jumlah kumulatif dari Bab 5:
+  - n: 25
+    en: "8d850b9359e4"
+    id: |-
+      Kotak-kotak itu adalah lebar hurufnya, dan garis jingga adalah garis dasarnya. Baca kuerinya dari kiri: `c` menghitung dari 1 sampai panjang katanya, `substr` mengambil huruf dengan nomor itu, `join` menemukan poligonnya, dan `sum(advance) over (order by i)-advance` memberikan tempat mulainya.
+
+      *Nusantara* adalah nama Indonesia untuk seluruh kepulauannya (ledger L62). Kata ini memiliki sembilan huruf, dan baris yang sama dapat menulis judul atau catatan kaki.
+  - n: 26
+    en: "9a1ded5c3a19"
+    id: |-
+      ## 4. Semua kata dalam satu tabel
+
+      Kata-kata untuk kedua lembar ada di `words.csv`. Setiap baris memiliki font, ukuran, tempat, kelas untuk warnanya, dan teksnya dalam dua bahasa:
+  - n: 28
+    en: "cdc391a8f446"
+    id: |-
+      | Kolom | Artinya |
+      |---|---|
+      | `size` | dalam derajat, seperti semua yang ada di lembar ini. Judulnya setinggi 2,1 derajat |
+      | `anchor` | 0 menulis ke kanan dari tempatnya, 1 ke kiri, dan 0,5 ke kedua sisi |
+      | `halo` | 1 menempatkan bayangan gelap di belakang huruf, untuk kata yang terletak di atas petanya sendiri |
+
+      File-file lainnya juga pendek: `key1.csv` dan `key2.csv` adalah legendanya, `way.csv` berisi huruf untuk utara, selatan, dan timur, dan `lead.csv` berisi tiga garis pendek dari catatan ke tempatnya.
+
+      Sekarang kumpulkan semua teks untuk lembar pertama, dalam bahasa Inggris. Kata-katanya berasal dari tabel, teks legendanya dari legenda, dan **koordinatnya dihitung**:
+  - n: 30
+    en: "012b966b0c90"
+    id: |-
+      Tanda derajat ada di file `way.csv`, bukan di barisnya. Shell dapat mengubah karakter yang tidak ada dalam abjad bahasa Inggris, dan di dalam file karakter itu tidak berubah.
+
+      Baris berikutnya adalah yang terpenting di bab ini. Baris itu melakukan untuk semua teks apa yang dilakukan bagian 3 untuk satu kata:
+  - n: 32
+    en: "01ddf35d3c4b"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `c(n,i)` | satu baris untuk setiap huruf: nomor `i` dari teks `n` |
+      | `p` | menemukan poligonnya, dan menjumlahkan lebar hurufnya. `anchor*sum(...)` menggeser seluruh teks ke kiri, jika teksnya harus berakhir atau berpusat di tempatnya |
+      | `atm_transform(g, atm_create(a,b,c,d,x,y))` | fungsi umum untuk menggeser dan mengubah sebuah bentuk. Di sini fungsi ini memperbesar huruf sebesar `size` dan menempatkannya di `x` dan `y`. Bagian 9 juga akan memutarnya |
+      | `23 v, st_buffer(geom,0.13)` | halonya: huruf yang sama, sedikit lebih tebal, dalam warna gelap yang setengah transparan. Huruf ini digambar lebih dulu, sehingga terletak di belakang |
+      | `materialized` | menyimpan hasil sebuah langkah. Tanpa ini, SQLite mungkin menghitung bentuk yang sama beberapa kali |
+  - n: 33
+    en: "b3b5e2f2e631"
+    id: |-
+      ## 5. Bingkai, gratikul, skala, dan bola dunia
+
+      Keempatnya tidak memerlukan data baru tentang daerah ini. SQL menghitungnya:
+  - n: 35
+    en: "08e31e0a3119"
+    id: |-
+      - **Gratikul** adalah garis setiap 10 derajat bujur dan setiap 5 derajat lintang. Garis ini digambar di bawah datanya.
+      - **Bingkai** adalah poligon seluruh lembar dengan sebuah lubang. `st_difference` menghapus daerah petanya dari lembar itu, dan sisanya menutupi semua yang terletak di luar peta. Jadi, lintasan badai tidak perlu dipotong.
+      - **Skala batang** memiliki empat bagian sepanjang 250 km. Satu derajat di khatulistiwa panjangnya 111,3195 km (ledger L59). Lebih jauh ke utara atau selatan, satu derajat dari barat ke timur lebih pendek, dan karena itu sebuah teks di batangnya menyebutkan di mana skalanya benar.
+      - **Bola dunia** adalah peta pertama dari Bab 1, sebuah pandangan ortografik. Bola ini dihitung dalam meter, lalu `scalecoords` mengecilkannya, dan `st_translate` menggesernya ke sudut. Bingkai petanya ditampilkan di atasnya, dalam proyeksi yang sama.
+  - n: 36
+    en: "0bac738e2668"
+    id: |-
+      ## 6. Legenda dengan aturan yang sama dengan petanya
+
+      Legenda yang digambar secara manual dapat berbeda dari petanya. Ini terjadi ketika sebuah warna atau batas diubah di satu tempat, dan tidak di tempat lain. Jadi, jangan menggambarnya secara manual. File `key1.csv` berisi **contoh**: badai dengan 80 knot, gempa pada 200 km. `case` yang sama dan rumus yang sama untuk ukurannya dipakai untuk contoh-contoh itu dan untuk datanya:
+  - n: 38
+    en: "71f3706e2ecb"
+    id: |-
+      Kelas-kelas anginnya berasal dari skala Saffir-Simpson (ledger L42), dan kelas-kelas kedalamannya dari USGS (ledger L31). Ketiga garis dari catatan ke tempatnya juga ada di layer ini.
+  - n: 39
+    en: "9a79d5117809"
+    id: |-
+      ## 7. Lembar pertama
+
+      Sekarang semua layernya siap. Satu baris mengurutkannya, dari belakang ke depan, dan baris kedua menempatkannya di atas latar belakang:
+  - n: 42
+    en: "7c949e319a3a"
+    id: |-
+      **Periksa sebelum lanjut.** Peta ini menampilkan dua bahaya. Badai memerlukan jarak dari khatulistiwa (ledger L44), sehingga ada jalur tanpa badai. Gempa ada di jalur ini, di sepanjang busur kepulauan. Sebagian besar Indonesia hanya memiliki satu dari kedua bahaya itu. Di Filipina, ada keduanya. Catatan-catatannya memberikan contoh:
+
+      - gempa 26 Desember 2004, yang terkuat di lembar ini;
+      - Vamei, badai yang mendekat sampai 1,5 derajat dari khatulistiwa;
+      - gempa-gempa dalam di bawah Laut Jawa, yang ditampilkan Bab 4 dalam sebuah penampang.
+
+      Apakah angka di catatan itu benar? Angkanya ditulis secara manual di `words.csv`, jadi periksa terhadap datanya:
+  - n: 44
+    en: "8f3706d1fca2"
+    id: |-
+      **Lembar yang sama dalam bahasa Indonesia** memerlukan kolom lain dari tabelnya, `id` sebagai pengganti `en`. Huruf-hurufnya dibuat lagi, dan bagian lain dari lembarnya tetap:
+  - n: 47
+    en: "e05f9fb8bb40"
+    id: |-
+      Judul, legenda, catatan, sumber, dan huruf koordinatnya telah berubah, dan panjang barisnya sama seperti sebelumnya. `BT`, `LU`, dan `LS` adalah huruf Indonesia untuk timur, utara, dan selatan.
+  - n: 48
+    en: "aaf283b39964"
+    id: |-
+      ## 8. Lembar kedua dengan gaya lapisan kertas
+
+      Lembar pertama gelap dan memiliki banyak data. Lembar kedua terang, dan hanya memiliki satu data. Lembar ini menampilkan dasar laut sebagai **tumpukan lapisan kertas**. Setiap lapisan berakhir di garis dengan kedalaman yang sama, dan memiliki bayangan lembut di atas lapisan di bawahnya.
+
+      Mula-mula, dua versi reliefnya: versi yang rinci untuk garis pantai, dan versi yang sangat halus untuk tepi lapisannya. Lalu beri nomor pada lapisannya:
+  - n: 50
+    en: "6e3e3309fbf8"
+    id: |-
+      **Menghaluskan dengan dua kali perubahan ukuran.** `resize` ke 300 kolom dengan `average` menghilangkan rinciannya, dan `resize` kembali dengan `cubicspline` memberikan lengkungan yang halus. `materialize` di antara keduanya diperlukan. Tanpa itu, GDAL menggabungkan kedua langkah menjadi satu, gambar kecilnya tidak pernah dibuat, dan tidak ada yang dihaluskan sama sekali (ledger L60).
+
+      **Perhitungannya** menghitung jumlah syarat. Tempat yang lebih dalam dari 5000 m tidak memenuhi satu pun dari enam syarat dan menjadi tingkat 0. Tempat pada 2500 m memenuhi tiga di antaranya, dan menjadi tingkat 3. Daratan adalah tingkat 7.
+
+      **Bayangannya** dibuat dalam dua langkah. Geser seluruh tumpukan sedikit ke kanan bawah, lalu kaburkan. Di tempat tumpukan yang digeser lebih tinggi daripada yang asli, ada lapisan yang lebih tinggi di kiri atas, dan bayangannya ada di sini:
+  - n: 53
+    en: "ba2970ee3ae3"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `edit --bbox` | tidak mengubah gambarnya, hanya koordinatnya: 0,2 derajat lebih ke timur dan selatan |
+      | `clip --like level.tif` | memotong gambar yang digeser menurut sel gambar aslinya, sehingga keduanya dapat dibandingkan |
+      | `min(1,max(0,M-L))` | 0 di tempat yang tidak memiliki lapisan lebih tinggi, dan 1 dalam bayangan penuh. Pengaburannya memberikan nilai di antaranya |
+      | `shadow.txt` | satu warna gelap di kedua ujungnya, dan hanya kolom kelima yang berubah, dari tidak terlihat sampai setengah tembus pandang |
+
+      Di sini bayangan relief tidak dipakai. Kesan kedalamannya hanya berasal dari warna dan bayangannya, seperti pada model kertas.
+  - n: 54
+    en: "273138d81d9d"
+    id: |-
+      ## 9. Nama di sepanjang lengkungan
+
+      Di banyak peta, nama sebuah laut mengikuti bentuk lautnya. `curve.csv` berisi tiga titik untuk setiap nama: awal, tengah, dan akhir. Baris pertama menggambar busur halus melaluinya:
+  - n: 56
+    en: "12cc7fe50142"
+    id: |-
+      Baris terakhir adalah yang terpanjang dalam tutorial ini, dan hanya memiliki empat bagian baru:
+
+      | Bagian | Artinya |
+      |---|---|
+      | `st_line_interpolate_point(bow,m)` | tempat sebuah huruf: pecahan `m` dari busurnya. Bab 6 memakainya untuk menemukan posisi sebuah bus |
+      | `atan2(...)` | arah busur di tempat ini, dari titik tepat sebelumnya ke titik tepat setelahnya |
+      | `min(size,len/w)` | nama yang lebih panjang daripada busurnya menjadi lebih kecil, sampai muat. Ini penting ketika bahasanya berganti |
+      | enam angka di `atm_create` | ukuran, putaran, dan kemiringan dalam satu langkah. `k` adalah kemiringannya: 0,2 untuk perairan, dan 0 untuk daratan. Nama perairan dengan huruf miring adalah kebiasaan yang umum pada peta (ledger L62) |
+
+      Di antara huruf-hurufnya ada `gap` tambahan, sehingga sebuah nama dapat tersebar di atas lautnya.
+
+      **Pemilihan nama.** Perairan di utara Kepulauan Natuna di sini bernama *Laut Natuna Utara*, dalam bahasa Inggris *North Natuna Sea*, seperti di peta resmi Indonesia sejak 2017 (ledger L65). Negara lain memakai nama lain. Setiap orang yang membuat peta harus memilih, dan dengan sebuah tabel, pilihannya mudah ditemukan dan diubah.
+  - n: 57
+    en: "301bebfc2bfe"
+    id: |-
+      ## 10. Lembar kedua
+
+      Bingkai, gratikul, skala, dan bola dunianya sudah ada di dalam file. Semuanya hanya memerlukan warna lain, dan warna itu ada di `ink.txt`. Legendanya adalah sederet kotak, dengan nomor yang sama seperti lapisan kertasnya:
+  - n: 60
+    en: "c04e83f4e008"
+    id: |-
+      **Periksa sebelum lanjut.** Daerah pucat di antara Sumatra, Jawa, dan Kalimantan dalamnya kurang dari 200 m. Di timur Kalimantan dasar lautnya menjadi lebih dalam dalam banyak tingkat, dan di balik pulau-pulau berikutnya terletak Laut Banda, dengan tingkat 0 di sudut timurnya. Di selatan Sumatra dan Jawa, tingkat-tingkatnya berdekatan dan mengikuti pulau-pulaunya turun sampai ke palung. Bab 4 menampilkan tempat yang sama dalam sebuah penampang.
+
+      Tepi lapisannya dihaluskan. Punggungan atau lubang yang lebih sempit dari sekitar 20 km mungkin tidak tampak. Untuk navigasi, pakai peta laut.
+  - n: 61
+    en: "aae230410876"
+    id: |-
+      ## 11. File untuk dicetak
+
+      Gambar-gambar di atas memiliki 1800 kolom, untuk layar. Untuk mencetak, 300 titik per inci adalah pilihan yang umum. Latar belakang kertasnya sudah ada dengan 5400 kolom. Buat juga huruf dan garisnya untuk ukuran itu, lalu tulis resolusinya ke dalam file:
+  - n: 63
+    en: "f6194c421f41"
+    id: |-
+      Sisi panjang kertas A3 adalah 420 mm, atau 16,5 inci. 5400 kolom pada 16,5 inci adalah 327 titik per inci, dan `RESOLUTIONUNIT=2` berarti inci. Lembarnya direncanakan dengan perbandingan sisi seperti kertas A, sehingga cocok dengan selisih kurang dari satu milimeter.
+
+      Ini sebagian dari file besar itu, dalam ukuran penuhnya:
+  - n: 66
+    en: "f37f4e9ac38a"
+    id: |-
+      ## Coba sendiri
+
+      - **Lembar kedua dalam bahasa Indonesia.** Tulis `id txt` sebagai pengganti `en txt` di baris yang membuat `bow`, lalu buat lagi kata-kata lembar 2 dengan `id`, seperti di bagian 7. Semua namanya ada di dalam file.
+      - **Judul Anda sendiri.** Ganti baris pertama `words.csv`, lalu jalankan baris-baris mulai dari `words.csv`. Pakai hanya huruf yang dimiliki font-nya.
+      - **Laut Anda sendiri.** Pilih bingkai lain, misalnya Laut Tengah. Angka 90, -18, 145, dan 14 ada di bagian 5, dan nama-namanya di `curve.csv`.
+      - **Skala batang untuk 45 derajat Lintang Utara.** Satu derajat bujur di sana panjangnya sekitar 78,8 km. Angka mana di bagian 5 yang berubah?
+      - **Lembar ketiga.** Masukkan bus dari Bab 6 atau bintang dari Bab 3 ke dalam bingkai ini.
+  - n: 67
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 69
+    en: "db8154b381f7"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | Sebuah huruf tidak ada | Font-nya tidak memiliki huruf itu | Periksa layer `letter`, atau pakai huruf lain |
+      | Karakter aneh sebagai pengganti tanda derajat atau huruf beraksen | Shell telah mengubah teksnya | Simpan di file CSV, dengan pengodean UTF-8 |
+      | Tepi lapisan kertasnya kasar, atau tidak ada yang tampak halus | `materialize` di antara kedua langkah `resize` tidak ada | Bagian 8 (ledger L60) |
+      | `Input extents are inconsistent` | Dua raster untuk `calc` tidak memiliki sel yang sama | `clip --like` dengan raster yang lain |
+      | `database is locked` | Program lain, atau baris yang dihentikan sebelum selesai, masih membuka file itu | Tutup, lalu jalankan lagi barisnya |
+      | Baris pertama berhenti dengan galat | Koneksi ke server terputus | Salinan di folder bab ini, di akhir bagian 1 |
+  - n: 70
+    en: "cac8230865f9"
+    id: |-
+      ## Akhir tutorial
+
+      Tutorial ini dimulai dengan pertanyaan sederhana: tempat mana yang ada di sisi lain Bumi? Berikut pertanyaan-pertanyaan dari bagian-bagiannya, dan hasil utamanya:
+
+      | Pertanyaan | Hasil utama |
+      |---|---|
+      | **Di mana?** | sebuah tempat adalah dua angka, dan pasangan angka lain juga dapat digambar sebagai tempat: sebuah bintang, kedalaman, satu menit |
+      | **Kapan, dan ke mana berikutnya?** | tabel titik menjadi garis ketika setiap baris dibandingkan dengan baris sebelumnya |
+      | **Milik siapa, dan seberapa jauh?** | dua tetangga memiliki satu batas bersama, dan jarak dapat dihitung untuk setiap sel sebuah permukaan |
+      | **Setinggi apa, dan seberapa banyak?** | raster dapat dibaca sebagai tabel, dan kemiringan serta bayangan dapat dihitung dari angka apa pun, tidak hanya dari ketinggian |
+      | **Apa yang berubah?** | dua citra dari tempat yang sama menunjukkan perubahan, tetapi awan dan musim harus dihilangkan lebih dulu |
+      | **Apa yang sebaiknya dilakukan?** | sebuah peta dapat mendukung keputusan jika pertanyaannya jelas dan ketidakpastiannya diketahui |
+      | **Bagaimana pekerjaannya diulang?** | sebaris teks dapat disimpan, dikirim, dibaca, dan dijalankan lagi |
+
+      Tutorial ini berakhir dengan dua lembar peta, dibuat dengan dua alat yang sama, `gdal` dan `ogr2ogr`, di sebuah shell. Baris-barisnya menjadi lebih panjang, tetapi prinsipnya sama seperti di Bab 0: setiap langkah membaca data dan menulis data. Semua yang dapat dimasukkan ke dalam tabel dapat digambar di peta, bahkan sebuah judul.
+
+      Sekarang pakai baris-baris ini untuk pertanyaan Anda sendiri dan untuk tempat yang Anda kenal dengan baik. Mulailah dengan satu perintah dan satu file.
+
+      Jika Anda membuat peta dengannya, kami ingin melihatnya: [osgeo.id](https://osgeo.id/).
+
+      Data: [ETOPO 2022](https://doi.org/10.25921/fd45-gt74) dari National Centers for Environmental Information, NOAA; IBTrACS, [doi:10.25921/82ty-9e16](https://doi.org/10.25921/82ty-9e16); ANSS Comprehensive Earthquake Catalog dari [US Geological Survey](https://earthquake.usgs.gov/earthquakes/search/); dan [Natural Earth](https://www.naturalearthdata.com/), di domain publik. Semuanya dibaca pada 3 Desember 2026. Huruf-hurufnya dibuat dari font Miriam Libre oleh Michal Sahar dan satu keluarga font lain oleh Eduardo Tunni, keduanya dengan SIL Open Font License (ledger L61). Teks lisensinya ada di samping filenya.

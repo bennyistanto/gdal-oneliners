@@ -1,0 +1,319 @@
+# Bab 6, edisi Bahasa Indonesia. Build: python tools/i18n.py build 6
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch06.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 6
+source: en/06-graphs-and-maps-from-a-timetable.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"The streets of Jakarta drawn by its bus routes on black. Many thin violet lines fill the city, and a few orange ones run through the centre and along the ring roads.\"": "#| fig-alt: \"Jalan-jalan Jakarta yang digambar dari rute busnya dengan latar hitam. Banyak garis ungu tipis memenuhi kota, dan beberapa garis jingga melewati pusat kota dan mengikuti jalan lingkar.\""
+  "#| fig-alt: \"A route map of Jakarta on a dark background. Thick lines in red, yellow, green, pink, teal, orange and violet cross in the middle. Thin blue lines fill the areas between them, and thin pale yellow lines run out to the west, south and east.\"": "#| fig-alt: \"Peta rute Jakarta dengan latar gelap. Garis-garis tebal berwarna merah, kuning, hijau, merah muda, hijau kebiruan, jingga, dan ungu bersilangan di tengah. Garis-garis biru tipis memenuhi daerah di antaranya, dan garis-garis tipis kuning pucat menuju ke barat, selatan, dan timur.\""
+  "#| fig-alt: \"Many thin diagonal strokes on a dark background: orange ones rise to the right, blue ones fall to the right. A light grid lies on top, with five vertical lines and four horizontal ones. One thick white stroke starts at the lower end of the middle vertical line and climbs to the upper horizontal line, a little to the right of the next vertical line.\"": "#| fig-alt: \"Banyak garis diagonal tipis dengan latar gelap: yang jingga naik ke kanan, yang biru turun ke kanan. Di atasnya ada kisi berwarna terang, dengan lima garis tegak dan empat garis mendatar. Satu garis putih yang tebal mulai di ujung bawah garis tegak yang tengah dan naik sampai garis mendatar teratas, sedikit di sebelah kanan garis tegak berikutnya.\""
+  "#| fig-alt: \"A dense pattern of coloured lines. Horizontal bands of teal, red, yellow, blue, violet, orange and green are crossed by thousands of fine slanted lines that repeat in a regular rhythm.\"": "#| fig-alt: \"Pola garis-garis berwarna yang rapat. Pita-pita mendatar berwarna hijau kebiruan, merah, kuning, biru, ungu, jingga, dan hijau dilintasi ribuan garis miring halus yang berulang dengan jarak teratur.\""
+  "#| fig-alt: \"A dark map of Jakarta drawn only by thousands of small dots with short fading tails. Pale orange dots follow each other closely along the main corridors. Pale blue dots fill the streets between them.\"": "#| fig-alt: \"Peta Jakarta yang gelap, hanya terdiri dari ribuan titik kecil dengan garis pendek yang memudar di belakangnya. Titik-titik jingga pucat berurutan rapat di sepanjang koridor utama. Titik-titik biru pucat memenuhi jalan-jalan di antaranya.\""
+  "#| fig-alt: \"The bus network in dark grey, with bright coloured lines on top. They start at a pale point in the south-east of the city. They run north, north-west, west, south and east, and turn from pale yellow through orange and red to violet with distance.\"": "#| fig-alt: \"Jaringan bus dalam warna abu-abu tua, dengan garis-garis terang berwarna di atasnya. Garis-garis itu mulai dari sebuah titik pucat di tenggara kota, menuju utara, barat laut, barat, selatan, dan timur, dan warnanya berubah menurut jarak dari kuning pucat melalui jingga dan merah menjadi ungu.\""
+  "#| fig-alt: \"A view from an angle. On the ground lies a grey network of lines. Above it, fourteen coloured lines with dots rise from one end to the other, and thin vertical lines connect each dot to its place on the ground. A teal line climbs highest.\"": "#| fig-alt: \"Pandangan dari sudut miring. Di permukaan tanah ada jaringan garis abu-abu. Di atasnya, empat belas garis berwarna dengan titik-titik naik dari satu ujung ke ujung lain, dan garis-garis tegak yang tipis menghubungkan setiap titik dengan letaknya di tanah. Sebuah garis hijau kebiruan mencapai tempat tertinggi.\""
+  "#| fig-alt: \"A map of merged circles. A large blue-grey area covers most of Jakarta, with holes and irregular edges. On top of it, orange chains of circles follow the bus corridors, with a small dark point in each station.\"": "#| fig-alt: \"Peta lingkaran yang digabungkan. Daerah biru keabu-abuan yang luas menutupi sebagian besar Jakarta, dengan lubang-lubang dan tepi yang tidak teratur. Di atasnya, rangkaian lingkaran jingga mengikuti koridor bus, dengan titik gelap kecil di setiap stasiun.\""
+  "# Every bus on the road must be on exactly one piece of its trip": "# Setiap bus yang sedang berjalan harus berada di tepat satu ruas perjalanannya"
+cells:
+  - n: 0
+    en: "a10d4659fdf5"
+    id: |-
+      ---
+      title: "Bab 6: Grafik dan peta dari jadwal bus"
+      glance:
+        story: "Bagian II, Lintasan. Lintasan badai diukur setelah badai itu bergerak. Bus memiliki jadwal, sehingga posisinya dapat dihitung untuk setiap menit"
+        build: "Peta bus dengan warna resminya, grafik perjalanan kereta untuk satu koridor dan untuk semuanya, posisi setiap bus di Jakarta pada pukul 08:15, dan gambar empat belas koridor dengan waktu sebagai ketinggian"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Bab 5 menjelaskan `lag` dan `over`"
+        time: "Perintah-perintahnya memerlukan sekitar dua menit saat diuji, termasuk unduhan sebesar 2,5 MB"
+        level: "Menengah; beberapa tabel digabungkan"
+      ---
+  - n: 1
+    en: "ff45c6c296e0"
+    id: |-
+      # Bab 6: Grafik dan peta dari jadwal bus
+
+      Jadwal adalah tabel berisi tempat dan waktu. Peta menampilkan tempat tanpa waktunya. Jadwal di sebuah halte menampilkan waktu, tetapi hanya untuk satu tempat. Bab ini membuat gambar yang menampilkan keduanya.
+
+      Datanya adalah jadwal **TransJakarta**, sistem bus Jakarta. Datanya berupa file teks yang tidak berisi posisi bus mana pun pada pukul 08:15. Beberapa baris SQL menghitungnya.
+  - n: 2
+    en: "e64769fd8832"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - membaca *feed* angkutan umum (GTFS) langsung dari web, dengan satu titik untuk setiap halte dan satu garis untuk setiap perjalanan;
+      - membuat file warna dari datanya sendiri;
+      - mengubah "setiap 6 menit dari pukul 5 sampai 22" menjadi keberangkatan satu per satu, dengan kueri rekursif;
+      - menggambar grafik perjalanan kereta, dengan waktu ke kanan dan tempat ke atas;
+      - menghitung letak setiap kendaraan pada menit tertentu, dan menggambar lintasannya selama beberapa menit terakhir;
+      - menggambar waktu sebagai ketinggian, dalam sebuah gambar dan dalam file untuk Google Earth;
+      - menggabungkan lingkaran yang bertumpang tindih, sehingga tidak ada lahan yang dihitung dua kali.
+  - n: 3
+    en: "8595a61cc7db"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch06`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch06). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "bdfcc2bee344"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). Bab ini memiliki satu sumber data, dan sumber itu harus diambil dari web. Perusahaan bus dan kereta menerbitkan jadwalnya dalam bentuk yang seragam, General Transit Feed Specification (GTFS). Sebuah *feed* adalah zip berisi file teks: halte, rute, perjalanan, waktu. GDAL memiliki driver untuknya. Baris pertama tampak panjang, tetapi isinya satu perintah, dengan satu masukan dan satu keluaran:
+  - n: 8
+    en: "4b5446740511"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `GTFS:` | menyebutkan driver-nya |
+      | `/vsizip//vsicurl/` | membaca file di dalam sebuah zip, di web |
+      | `-a_srs EPSG:4326` | mencatat bahwa koordinatnya dalam derajat. Layer-layernya datang tanpa informasi ini, dan baris-baris berikutnya memerlukannya |
+      | `CPL_VSIL_CURL_USE_HEAD NO` | GDAL biasanya meminta ukuran file lebih dulu. Server ini menjawab permintaan itu dengan galat (ledger L51) |
+      | `--burn 1 --add` | menggambar setiap rute dengan angka 1, dan **menjumlahkan** di tempat rute bertumpang tindih. Jadi, setiap sel menghitung rutenya |
+
+      **Periksa sebelum lanjut.** Gambar ini menampilkan jalan yang dilewati bus. Jalan yang terang dilewati paling banyak rute. Namun, rute bukan bus: gambarnya tidak menunjukkan apakah busnya datang setiap menit atau dua kali sehari. Itu ada di dalam jadwal, dan bab ini menggambar jadwalnya.
+  - n: 9
+    en: "5be55d0053b4"
+    id: |-
+      ## 1. Seluruh sistem bus dalam satu baris
+
+      Baris pertama di bagian pemanasan telah mengunduh seluruh sistem bus. Inilah isi filenya:
+  - n: 11
+    en: "c439b9a11798"
+    id: |-
+      Driver ini tidak hanya membaca. Driver mengubah `stops` menjadi titik dan `trips` menjadi garis dari halte ke halte, dan `shapes_geom` berisi lintasan di sepanjang jalan (ledger L52). Jenis rute apa saja yang ada di dalamnya?
+  - n: 13
+    en: "ad8e9ff29ad8"
+    id: |-
+      BRT adalah *bus rapid transit*, dengan jalur sendiri. Mikrotrans melayani permukiman, dan Transjabodetabek melayani kota-kota di sekitar Jakarta (ledger L53).
+
+      **Milik siapa data ini?** *Feed* ini berasal dari perusahaannya sendiri, dan sebuah katalog *feed* yang terbuka untuk umum mencantumkannya sebagai resmi. Namun, *feed* ini tidak menyebutkan lisensi, dan situs web perusahaannya menyatakan hak ciptanya dilindungi (ledger L53). Karena itu, repositori tutorial ini tidak menyimpan salinannya, dan setiap pembaca mengambil *feed* itu dari sumbernya. Perusahaan menggantinya dari waktu ke waktu. Angka-angka dalam bab ini berasal dari file tertanggal 20 November 2026, dan angka Anda dapat berbeda.
+  - n: 14
+    en: "e29820234277"
+    id: |-
+      ## 2. Warna resmi rute
+
+      Penumpang mengenali rute TransJakarta dari warnanya, dan *feed* ini memuatnya, dalam bentuk yang dipakai halaman web: `D62126` untuk koridor 1. File warna GDAL memerlukan tiga angka. Jadi, pakai sebuah kueri untuk menulis file warnanya:
+  - n: 16
+    en: "a3a92e757554"
+    id: |-
+      `substr` mengambil satu digit dari warnanya, dan `instr` menemukan letaknya dalam daftar `123456789ABCDEF`. Nol tidak ada dalam daftar itu, dan `instr` lalu memberikan 0, yang memang benar. Enam belas kali digit pertama ditambah digit kedua menghasilkan angka dari 0 sampai 255.
+
+      Kolom pertama adalah nomor rutenya. `fid+0` ditulis seperti ini karena `fid` saja tidak ikut masuk ke hasilnya (ledger L54). Tiga baris tambahan itu untuk latar belakang, dan untuk dua warna abu-abu yang akan diperlukan bagian 8.
+
+      Sekarang gambar setiap lintasan dengan nomor rutenya, lalu terapkan file warna itu:
+  - n: 19
+    en: "f963221aa635"
+    id: |-
+      **Periksa sebelum lanjut.** Garis-garis tebal adalah BRT, dan sebagian besar jaringan biru yang tipis adalah Mikrotrans. Garis kuning pucat menuju kota-kota di sekitarnya. Semua warnanya berasal dari *feed*. Jika perusahaan mengganti salah satunya, petanya berubah setelah unduhan berikutnya.
+  - n: 20
+    en: "36d9d769b73f"
+    id: |-
+      ## 3. Dari jadwal menjadi satu hari
+
+      Peta seperti ini tidak memerlukan jadwal. Gambar-gambar berikutnya memerlukannya, jadi lihat bagaimana *feed* ini menyimpan waktu:
+  - n: 22
+    en: "dc7b68818b40"
+    id: |-
+      Tidak ada daftar keberangkatan. *Feed* ini berisi sebuah **pola**, dan aturan untuk mengulanginya: `1-R07` berangkat setiap 360 detik, siang dan malam. `1K-R01` mengganti jarak waktunya beberapa kali dalam satu pagi.
+
+      Tidak semua perjalanan juga berlaku setiap hari. Tabel `calendar` menunjukkan kelompok mana yang berjalan pada hari apa:
+  - n: 24
+    en: "0aaaef93ef8c"
+    id: |-
+      Sekarang hitung satu hari penuh dari aturan-aturan itu: Rabu, 2 Desember 2026. Sebuah kueri **rekursif** mulai dari keberangkatan pertama setiap aturan, lalu menambahkan jarak waktunya berulang-ulang sampai aturan itu berakhir:
+  - n: 26
+    en: "2b179c2e3326"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `unixepoch(x)-unixepoch('00:00')` | waktu seperti `05:30:00` sebagai jumlah detik sejak tengah malam. Detik mudah dijumlahkan dan dibandingkan |
+      | bagian sebelum `union all` | keberangkatan pertama dari setiap aturan yang berlaku pada hari itu |
+      | bagian setelahnya | mengambil setiap keberangkatan yang sudah ditemukan dan menambahkan satu jarak waktu, selama aturannya berlaku |
+
+      Sekitar 700 aturan menjadi 65.000 keberangkatan. Satu tabel lagi diperlukan: untuk setiap halte dari sebuah pola, jumlah detik sejak bus meninggalkan halte pertamanya.
+  - n: 28
+    en: "f9000ba43b9c"
+    id: |-
+      Mulai dari sini, yang diperlukan hanya penjumlahan. Bus yang berangkat pada `t` berada di sebuah halte pada `t+s`.
+
+      **Seberapa dekat ini dengan hari yang sebenarnya?** Kolom `exact_times` bernilai 0. Dalam GTFS, ini berarti perusahaan berusaha mempertahankan jarak waktunya, bukan menit pada jam (ledger L55). Bab ini mengasumsikan bahwa bus pertama dari setiap pola berangkat tepat ketika aturannya mulai. Jadi, gambar-gambarnya menampilkan satu hari yang mungkin menurut jadwal, bukan letak bus yang sebenarnya.
+
+      **Apakah ada jam sibuk?** Hitung keberangkatan pada beberapa jam dalam sehari:
+  - n: 30
+    en: "dda7cdc7072d"
+    id: |-
+      **Periksa sebelum lanjut.** Angka untuk siang dan untuk malam sangat berbeda, tetapi sepanjang siang hampir tidak ada perubahan. Pada pukul 8 pagi, jadwalnya memiliki jumlah keberangkatan yang kurang lebih sama dengan pukul 2 siang.
+  - n: 31
+    en: "b566c04405b1"
+    id: |-
+      ## 4. Grafik perjalanan kereta
+
+      Pakai waktu pada sumbu x dan letak di sepanjang rute pada sumbu y. Setiap bus menjadi satu garis miring. Perusahaan kereta api sudah memakai gambar seperti ini pada abad ke-19. Salah satu yang terkenal menampilkan kereta antara Paris dan Lyon, dalam sebuah buku karya Étienne-Jules Marey. Marey menulis bahwa gagasan itu bukan miliknya sendiri, dan menyebutkan seseorang bernama Ibry sebagai penggagasnya (ledger L56).
+
+      Koridor 1 membentang dari Blok M di selatan sampai Kota di utara, sehingga lintang dapat dipakai sebagai sumbu y. Inilah pagi harinya, dari pukul 4 sampai 8:
+  - n: 34
+    en: "a65966a11d94"
+    id: |-
+      **Cara membacanya.** Mulai dari kisi berwarna abu-abu terang, lalu lihat garis-garis diagonalnya.
+
+      | Dalam gambar | Artinya |
+      |---|---|
+      | lima garis abu-abu yang **tegak** | pukul 4, 5, 6, 7, dan 8, dari kiri ke kanan |
+      | empat garis abu-abu yang **mendatar** | empat halte, dari bawah: Blok M, Dukuh Atas, Monumen Nasional, dan Kali Besar, yang terletak di dekat Kota |
+      | setiap garis **diagonal** | satu bus. Jingga menuju utara, yaitu ke atas, dan biru menuju selatan |
+      | garis **putih** yang tebal | satu bus, dipilih sebagai contoh |
+
+      Ikuti bus putih itu. Bus itu meninggalkan Blok M, garis mendatar terbawah, tepat pukul 6. Bus itu melintasi garis Dukuh Atas, lalu garis Monumen Nasional. Bus itu mencapai Kali Besar, garis teratas, sedikit setelah pukul 7. Dalam perjalanannya, garisnya memotong banyak garis biru. Setiap perpotongan itu adalah bus yang menuju arah sebaliknya.
+
+      **Periksa sebelum lanjut.**
+
+      - Tidak lama setelah pukul 5, garis-garis diagonalnya menjadi lebih rapat. Beberapa pola, seperti `1-R09`, hanya berjalan pada pagi hari.
+      - Gelombang-gelombang kecil mulai pada waktu yang sama, tepat di atas garis Monumen Nasional. Itu adalah bus yang keluar dari koridor ke arah barat, lewat Petojo, lalu kembali lagi. Di antaranya, perjalanannya ke utara sedikit mengarah ke selatan.
+      - Beberapa garis diagonal sangat berdekatan, lalu diikuti ruang kosong. Beberapa pola memakai jalan yang sama, masing-masing dengan jarak waktunya sendiri, dan kadang-kadang busnya tiba pada waktu yang hampir sama. Di sebuah halte, itu berarti tiga bus datang, lalu tidak ada.
+      - Antara Blok M dan Dukuh Atas, garis putihnya membelok dan menjadi kurang curam pada satu ruas. Apakah busnya lebih lambat di sana?
+
+      Dalam grafik perjalanan kereta, garis yang curam berarti bus yang cepat. Namun, grafik ini memakai penyederhanaan: sumbu y adalah lintang, bukan jarak di sepanjang jalan. Jadi, hitung kecepatannya sendiri, antara halte yang berurutan:
+  - n: 36
+    en: "1e8604e708ff"
+    id: |-
+      Kecepatannya hampir sama di mana-mana, sekitar 12 km/jam. Garisnya kurang curam karena jalannya berbelok ke timur laut di sana, sehingga lintang sebuah bus bertambah lebih sedikit untuk setiap kilometer.
+
+      Tabel ini juga menunjukkan sesuatu tentang jadwalnya. Tidak ada bus di kota yang berjalan dengan kecepatan sama dari halte ke halte. Waktu-waktu ini kemungkinan besar dihitung dari jaraknya, dan tidak diukur.
+  - n: 37
+    en: "fbe01e40623c"
+    id: |-
+      ## 5. Semua rute BRT dalam satu grafik
+
+      Apa hasilnya jika **semua** rute BRT dimasukkan ke dalam satu grafik seperti itu, masing-masing dengan warnanya sendiri? Banyak di antaranya tidak membentang dari utara ke selatan, sehingga gambarnya tidak cocok untuk perencanaan. Namun, gambar ini menampilkan struktur seluruh jaringan. Inilah tiga jam dari pukul 5 sampai 8:
+  - n: 40
+    en: "b6a1c9736bde"
+    id: |-
+      Setiap garis dalam gambar adalah satu bus. Rute dari barat ke timur hampir tidak mengubah lintangnya, dan menjadi pita mendatar. Rute dari utara ke selatan adalah garis-garis miring yang melintasi pita itu. Jarak antara dua garis yang bersebelahan adalah jarak waktu antara dua bus.
+
+      `group by d.fid` membuat satu garis untuk setiap keberangkatan, dan `order by t` di bagian luar meletakkan bus yang lebih akhir di atas bus yang lebih awal.
+  - n: 41
+    en: "35a07c0985f4"
+    id: |-
+      ## 6. Setiap bus pada pukul 08:15
+
+      Grafik tadi menampilkan satu rute pada semua waktu. Bagian ini menampilkan **semua rute pada satu waktu**. Pada pukul 08:15, atau 29.700 detik setelah tengah malam, setiap bus berada di antara dua halte. Layer `leg` dari bagian 4 berisi satu garis untuk setiap ruas seperti itu, dengan jumlah detik di kedua ujungnya. Bagian ruas yang sudah ditempuh bus adalah pecahan sederhana:
+  - n: 43
+    en: "d136561c8d38"
+    id: |-
+      **Apakah hasilnya benar?** Ada cara lain untuk menghitungnya. Jika sebuah perjalanan memerlukan 60 menit, dan satu bus berangkat setiap 6 menit, maka ada 10 bus di jalan pada setiap saat. Jadi, bagi lama setiap perjalanan dengan jarak waktunya, lalu jumlahkan. Cara ini tidak memerlukan posisi:
+  - n: 45
+    en: "cf3f768adb27"
+    id: |-
+      Kedua angka itu berselisih sepuluh kendaraan, atau 0,2 persen. `min` dan `max` di baris ini hanya menghitung waktu selama aturannya berlaku.
+
+      Sekarang gambarnya. Sebuah titik saja tidak menunjukkan ke mana busnya menuju, sehingga setiap titik juga mendapat lintasannya selama tiga menit terakhir, dengan warna yang lebih gelap untuk posisi yang lebih lama. `line_substring` memotong satu ruas dari sebuah garis, dari satu pecahan sampai pecahan yang lain:
+  - n: 48
+    en: "9be2f5eed89d"
+    id: |-
+      **Periksa sebelum lanjut.** Di gambar ini tidak ada peta jalan, hanya rute bus dalam warna abu-abu tua. Posisi bus menunjukkan jalan-jalan utama kota. Titik jingga adalah BRT, dan titik biru adalah semua layanan lain.
+
+      Di kanan dan di kiri, beberapa deretan titik biru melintasi daratan dalam garis lurus. Di antara dua halte, peta ini menggerakkan bus di sepanjang garis lurus dengan kecepatan tetap. Marey sudah mencatat bahwa gambar-gambar pada masanya juga demikian (ledger L56). Di jalan tol, jarak antarhalte beberapa kilometer, dan garis lurusnya keluar dari jalan.
+
+      Untuk melihat menit yang lain, ganti 29700, dan dua angka setelahnya. Untuk membuat film, buat satu gambar untuk setiap menit, lalu gabungkan dengan program video.
+  - n: 49
+    en: "ec7dc35b368f"
+    id: |-
+      ## 7. Ke mana Anda dapat pergi tanpa ganti bus?
+
+      Di mana tempat tersibuk dalam sistem ini? Gabungkan tabel hari itu dengan halte-haltenya:
+  - n: 51
+    en: "72d105dbc141"
+    id: |-
+      Di Cawang Sentral, sebuah bus berhenti hampir empat kali setiap menit, dihitung untuk siang dan malam. Seberapa jauh Anda dapat pergi dari sana **tanpa ganti bus**? Gabungkan `call` dengan `leg`. Yang pertama adalah tempat Anda naik, dan yang kedua adalah setiap ruas berikutnya dari perjalanan yang sama. Warnanya adalah waktu sejak Anda naik, dan perjalanan dari semua hari dalam seminggu termasuk di dalamnya:
+  - n: 54
+    en: "5ed38a2a31df"
+    id: |-
+      Warna yang paling pucat adalah seperempat jam pertama, dan setiap warna yang lebih gelap adalah seperempat jam berikutnya. Ungu yang paling gelap adalah semua yang lebih dari 90 menit. Ruas yang lambat digambar lebih dulu, sehingga jalan tercepat ada di atas.
+
+      Apakah halte tersibuk juga halte dengan tujuan terbanyak? Hitung halte yang dapat dicapai dengan satu kali naik:
+  - n: 56
+    en: "801954240ba8"
+    id: |-
+      **Periksa sebelum lanjut.** Tidak, dan selisihnya besar. Di halte-halte teratas dalam daftar ini, banyak rute dengan banyak halte kecil bertemu. Sebuah tempat dapat memiliki sangat banyak bus ke sedikit tempat, atau lebih sedikit bus ke sangat banyak tempat.
+  - n: 57
+    en: "bb66b7162ac2"
+    id: |-
+      ## 8. Waktu sebagai ketinggian
+
+      Sampai di sini, waktu dipakai sebagai sumbu, sebagai satu saat, atau sebagai warna. Waktu juga dapat menjadi **ketinggian**. Berangkatkan satu bus di setiap koridor dari empat belas koridor, semuanya pada saat yang sama, dan buat ketinggian setiap garis bertambah menurut waktu tempuhnya. Baris pertama memilih bus-busnya, dari perjalanan dengan jarak waktu terpendek di setiap koridor:
+  - n: 60
+    en: "62bf4b312463"
+    id: |-
+      `route_id+0=route_id` mempertahankan nomor yang tanpa huruf. Syarat ini benar untuk `10`, dan salah untuk varian seperti `10H`.
+
+      **Bagaimana gambar datar menampilkan dimensi ketiga?** Dengan dua rumus geometri dari sekolah:
+
+      - `x = 0.9*east - 0.45*north` memutar petanya, dan `y = 0.25*east + 0.5*north` membuatnya lebih pipih, seperti jika dilihat dari samping. Angka-angka di akhir hanya menggeser bagian tengah kota ke nol.
+      - Ketinggiannya ditambahkan pada `y`. Setiap detik menggeser garisnya sedikit ke atas.
+
+      Garis-garis abu-abu adalah rute di permukaan tanah, dan setiap garis tegak menghubungkan sebuah halte dengan saat ketika busnya berada di sana.
+
+      **Periksa sebelum lanjut.** Panjang sebuah garis tegak adalah waktu, dan ujung yang paling tinggi adalah milik perjalanan terlama:
+  - n: 62
+    en: "de3156010a76"
+    id: |-
+      **Hal yang sama di Google Earth.** Dengan ketinggian yang sebenarnya, Anda dapat memutar gambarnya dan melihatnya dari semua sisi. Satu meter mewakili satu detik:
+  - n: 64
+    en: "c8ab4ddba717"
+    id: |-
+      Driver ini memberi arti khusus pada beberapa nama kolom. `altitudeMode` menetapkan dari mana ketinggiannya diukur, di sini dari permukaan laut, `extrude` menggambar dinding dari garis itu sampai ke tanah, dan `OGR_STYLE` berisi warna resminya. Buka `rise.kml` di Google Earth dan miringkan tampilannya.
+  - n: 65
+    en: "319a749c4a62"
+    id: |-
+      ## 9. Siapa yang dapat berjalan kaki ke bus?
+
+      Baris untuk pekerjaan sehari-hari. Berapa luas lahan yang terletak dalam jarak 500 meter dari sebuah halte? Jarak ini adalah pilihan kami, dan diukur sebagai garis lurus. Buat lingkarannya dalam meter, lalu gabungkan:
+  - n: 67
+    en: "d45417ee30ed"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `st_transform(geom,32748)` | dari derajat ke meter. EPSG:32748 adalah UTM zona 48 selatan, yang mencakup Jakarta |
+      | `location_type` | 1 adalah stasiun, dan 0 adalah satu halte atau satu peron (ledger L55) |
+      | `st_buffer(...,500)` | lingkaran 500 meter di sekeliling setiap halte |
+      | `st_union` dengan `group by` | menggabungkan semua lingkaran dalam satu kelompok menjadi satu bentuk, sehingga lahan yang sama dihitung satu kali |
+
+      **Periksa sebelum lanjut.** Jika dijumlahkan, lingkaran di sekeliling semua halte memiliki sembilan kali luas lahan yang ditutupinya. Jadi, jumlah luas lingkaran adalah angka yang salah untuk pertanyaan ini. Gambar kedua bentuk itu:
+  - n: 70
+    en: "b710a90bf4e1"
+    id: |-
+      Jingga adalah lahan di dekat stasiun, dan biru keabu-abuan adalah lahan di dekat halte lainnya. Lubang-lubang gelap di dalam kota adalah bagian yang menarik. Sebagian mungkin tempat yang tidak dihuni, dan sebagian lagi mungkin kekurangan layanan. Data ini tidak menunjukkan yang mana.
+  - n: 71
+    en: "f1285278aaa1"
+    id: |-
+      ## Coba sendiri
+
+      - **Kota Anda sendiri.** [Mobility Database](https://mobilitydatabase.org/) memuat daftar *feed* dari banyak negara. Banyak di antaranya mencantumkan setiap keberangkatan, dan tidak memiliki `frequencies`. Dalam hal itu, `day` cukup berisi setiap perjalanan dengan waktu di halte pertamanya.
+      - **Hari Minggu.** Ganti tanggal dan harinya di bagian 3. Berapa keberangkatan yang tersisa?
+      - **Tengah malam.** Gambar peta dari bagian 6 untuk pukul 02:00, yaitu 7200 detik. Rute mana yang masih ada?
+      - **Halte Anda.** Pakai nama halte Anda di baris dari bagian 7.
+  - n: 72
+    en: "1d6896da1c0e"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini. Batas-batasnya longgar, karena *feed* ini berubah.
+  - n: 74
+    en: "8571f95d0bdd"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | `GTFS: required .txt files missing` dan kode jawaban 500 | Server tidak menjawab permintaan GDAL untuk ukuran file | `--config CPL_VSIL_CURL_USE_HEAD NO` (ledger L51) |
+      | `SRID set on geometry (99999) is invalid` | Koordinatnya tidak memiliki sistem yang ditetapkan | `-a_srs EPSG:4326` di baris pertama |
+      | `Failed to find field v` | `fid v` dalam kueri | `fid+0 v` (ledger L54) |
+      | `no such table: day` | Tanggalnya di luar kalender *feed*, atau harinya tidak cocok dengan tanggal itu. Tidak ada baris yang ditemukan, dan tidak ada tabel yang dibuat | Lihat tabel `calendar` |
+      | Perjalanan larut malam tidak ada | Beberapa *feed* meneruskan hitungan setelah tengah malam, misalnya `25:10:00`, dan `unixepoch` tidak menerima waktu seperti itu | `substr(x,1,2)*3600+substr(x,4,2)*60+substr(x,7,2)` |
+      | Baris pertama berhenti dengan galat | Koneksi ke server terputus | Unduh zip-nya dengan peramban, lalu tulis `GTFS:` dan nama filenya sebagai pengganti alamat |
+  - n: 75
+    en: "50cbb2ae9f6f"
+    id: |-
+      ## Selanjutnya
+
+      Bab ini menghitung tempat dari waktu, dan menggambar keduanya dalam satu gambar. Beberapa rute busnya melewati batas antara dua wilayah. Di [Bab 7: Menyederhanakan batas tanpa celah](07-simplifying-borders.ipynb), pokok bahasannya adalah poligon yang berbagi batas, dan cara mengubah bentuknya tanpa celah atau tumpang tindih di antaranya.
+
+      Jadwal: [PT Transportasi Jakarta](https://transjakarta.co.id/), *feed* GTFS dengan file tertanggal 20 November 2026, dibaca pada 3 Desember 2026. Gambar-gambarnya dihitung dari *feed* itu untuk tutorial ini, dan perusahaan tersebut tidak terlibat di dalamnya.

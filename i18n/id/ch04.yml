@@ -1,0 +1,311 @@
+# Bab 4, edisi Bahasa Indonesia. Build: python tools/i18n.py build 4
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch04.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 4
+source: en/04-earthquakes-by-depth.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"A map of earthquake numbers on black. A bright arc runs along Sumatra and Java and turns north through the Philippines. No coast is drawn.\"": "#| fig-alt: \"Peta jumlah gempa bumi dengan latar hitam. Sebuah busur terang membentang di sepanjang Sumatra dan Jawa, lalu berbelok ke utara melewati Filipina. Garis pantai tidak digambar.\""
+  "#| fig-alt: \"The same arc coloured by depth. The outer side is dark blue and shallow, and the inner side, north of Java and west of the southern Philippines, is yellow and deep.\"": "#| fig-alt: \"Busur yang sama, diwarnai menurut kedalaman. Sisi luarnya biru tua dan dangkal, sedangkan sisi dalamnya, di sebelah utara Jawa dan di sebelah barat Filipina selatan, kuning dan dalam.\""
+  "#| fig-alt: \"Map from the Andaman Islands to New Guinea on dark blue, with thousands of dots. South of Java and along the west coast of Sumatra the dots are yellow. Next to them, towards Asia, comes a band of red dots, and north of Java and Flores a band of violet ones.\"": "#| fig-alt: \"Peta dari Kepulauan Andaman sampai Pulau Papua dengan latar biru tua, dengan ribuan titik. Di selatan Jawa dan di sepanjang pantai barat Sumatra, titik-titiknya kuning. Di sebelahnya, ke arah Asia, ada pita titik merah, dan di utara Jawa dan Flores ada pita titik ungu.\""
+  "#| fig-alt: \"Dots on dark blue, seen from the side. Yellow dots near the top are followed by red dots that go down towards the right, then an empty space, then a cluster of violet dots at the lower right. Two perfectly straight horizontal rows of yellow dots cross the top.\"": "#| fig-alt: \"Titik-titik dengan latar biru tua, dilihat dari samping. Titik kuning di dekat bagian atas diikuti titik merah yang menurun ke kanan, lalu ruang kosong, lalu gugusan titik ungu di kanan bawah. Dua baris mendatar titik kuning yang lurus sempurna melintasi bagian atas.\""
+  "#| fig-alt: \"The same side view, cleaner. A white bar at the top marks Java. Yellow dots start at the left, red dots go down under the white bar to 250 km, then nothing until about 450 km. Below that, violet dots form two steep clusters to the right of the island, down to 650 km. Grey dots mark the two straight rows.\"": "#| fig-alt: \"Tampak samping yang sama, lebih rapi. Batang putih di bagian atas menandai Jawa. Titik kuning dimulai di kiri, titik merah menurun di bawah batang putih sampai 250 km, lalu tidak ada apa-apa sampai sekitar 450 km. Di bawahnya, titik ungu membentuk dua gugusan curam di sebelah kanan pulau, sampai 650 km. Titik abu-abu menandai kedua baris lurus.\""
+  "#| fig-alt: \"Side view across Sumatra at the same scale as Java. Yellow dots start at the left, in the ocean, and red dots continue down under the white bar of Sumatra to about 260 km. Below that the picture is empty.\"": "#| fig-alt: \"Tampak samping melintasi Sumatra dengan skala yang sama seperti Jawa. Titik kuning dimulai di kiri, di samudra, dan titik merah berlanjut turun di bawah batang putih Sumatra sampai sekitar 260 km. Di bawah itu gambarnya kosong.\""
+  "#| fig-alt: \"A wide side view from southern Sumatra on the left to the Banda Sea on the right. Yellow and red dots run along the top. Violet dots lie at the bottom from West Java eastwards. At the right end they curve upwards in a smooth arc and join a dense red cluster near the surface.\"": "#| fig-alt: \"Tampak samping yang lebar dari Sumatra bagian selatan di kiri sampai Laut Banda di kanan. Titik kuning dan merah berderet di bagian atas. Titik ungu terletak di bagian bawah, mulai dari Jawa Barat ke arah timur. Di ujung kanan, titik-titik itu melengkung ke atas dalam busur yang halus dan bertemu dengan gugusan merah yang rapat di dekat permukaan.\""
+  "#| fig-alt: \"Time runs from left to right and latitude from bottom to top. The left third is almost empty. Then a white dot appears with a vertical column of yellow dots above it, and there are fewer dots further to the right. A dense cluster follows a month later, and further right a second white dot with a shorter column.\"": "#| fig-alt: \"Waktu berjalan dari kiri ke kanan, dan lintang dari bawah ke atas. Sepertiga bagian kiri hampir kosong. Lalu sebuah titik putih muncul dengan kolom tegak titik-titik kuning di atasnya, dan titiknya makin sedikit ke arah kanan. Gugusan yang rapat menyusul sebulan kemudian, dan lebih jauh ke kanan ada titik putih kedua dengan kolom yang lebih pendek.\""
+  "#| fig-alt: \"Grid of coloured squares with thin coastlines. The brightest squares lie in the Molucca Sea between Sulawesi and Halmahera, along the east of the Philippines, in the Banda Sea, and at the left edge near the Nicobar Islands.\"": "#| fig-alt: \"Grid kotak-kotak berwarna dengan garis pantai tipis. Kotak paling terang terletak di Laut Maluku di antara Sulawesi dan Halmahera, di sepanjang timur Filipina, di Laut Banda, dan di tepi kiri di dekat Kepulauan Nikobar.\""
+  "#| fig-alt: \"The same region with circles. One huge white circle covers the sea and the land at the north end of Sumatra. Yellow circles lie on it, off Bengkulu and north of Papua. All the other earthquakes are small red circles or barely visible specks.\"": "#| fig-alt: \"Wilayah yang sama dengan lingkaran. Satu lingkaran putih yang sangat besar menutupi laut dan daratan di ujung utara Sumatra. Lingkaran kuning terletak di atasnya, di lepas pantai Bengkulu, dan di utara Papua. Semua gempa lainnya berupa lingkaran merah kecil atau bintik yang hampir tidak terlihat.\""
+  "# The grid of section 9 counts every earthquake exactly once": "# Grid di bagian 9 menghitung setiap gempa bumi tepat satu kali"
+cells:
+  - n: 0
+    en: "1902103c3dcf"
+    id: |-
+      ---
+      title: "Bab 4: Gempa bumi menurut kedalaman"
+      glance:
+        story: "Bagian I, Tempat. Di bab-bab sebelumnya, kedua sumbu peta adalah sudut. Sumbu peta juga dapat berupa besaran lain. Bab ini memakai kedalaman gempa bumi sebagai salah satu sumbunya, dan menunjukkan apa yang ada di bawah permukaan"
+        build: "Tampak samping lempeng di bawah Jawa, Sumatra, dan Laut Banda, setahun setelah gempa 2004 dengan waktu sebagai salah satu sumbunya, dan peta dengan lingkaran yang luasnya menunjukkan energi"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell"
+        time: "Perintah-perintahnya memerlukan sekitar satu menit saat diuji, termasuk unduhan sebesar 11 MB"
+        level: "Pemula; kueri yang lebih panjang dijelaskan bagian demi bagian"
+      ---
+  - n: 1
+    en: "3efee641e5e2"
+    id: |-
+      # Bab 4: Gempa bumi menurut kedalaman
+
+      Di sebagian besar peta, sumbu x mengarah ke timur dan sumbu y ke utara. Ini hanya kesepakatan, dan GDAL dapat menggambar dua angka apa pun. Dengan **kedalaman** pada sumbu y, peta gempa bumi menjadi tampak samping, yang menunjukkan lempeng yang menunjam di bawah Jawa. Dengan **waktu** pada sumbu x, gambarnya menunjukkan berapa banyak gempa yang terjadi setelah sebuah gempa besar, dan selama berapa lama.
+
+      Bab ini memakai katalog gempa bumi dari US Geological Survey (USGS), yang terus diperbarui. Bab ini tidak memakai peta geologi: setiap bentuk dalam gambarnya hanya terdiri dari gempa bumi.
+  - n: 2
+    en: "5f4901392d13"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - membaca jawaban sebuah layanan web seperti membaca file, dan hanya mengambil yang diperlukan;
+      - memilih dua besaran apa pun sebagai sumbu sebuah gambar;
+      - menemukan nilai dalam sebuah dataset yang diasumsikan dan tidak diukur;
+      - memutar peta ke sudut mana pun dengan proyeksi, sehingga garis yang miring menjadi tegak;
+      - menggambar diagram batang di terminal dengan SQL;
+      - membedakan jumlah kejadian dan total energinya.
+  - n: 3
+    en: "bfc5b4202803"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch04`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch04). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "45f5df9be877"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). Folder ini berisi salinan data gempa bumi dari bagian 1, sebagai GeoPackage di dalam sebuah zip. GDAL membaca file di dalam zip itu jika Anda menulis `/vsizip/` di depan namanya:
+  - n: 8
+    en: "4b401cacc597"
+    id: |-
+      `grid count` menghitung gempa bumi dalam jarak satu derajat dari setiap sel. Garis pantai tidak digambar, tetapi letak Sumatra, Jawa, dan Filipina terlihat.
+
+      Jika satu kata diganti, hasilnya peta yang berbeda. `grid average` mengambil rata-rata sebuah kolom, di sini **kedalaman**:
+  - n: 11
+    en: "05a79497b4ae"
+    id: |-
+      **Periksa sebelum lanjut.** Sisi luar busur itu dangkal, dan sisi dalamnya dalam: tempat-tempat yang kuning terletak lebih dari 500 km di bawah permukaan. Di antara keduanya, kedalamannya bertambah sedikit demi sedikit, sehingga gempa-gempa itu membentuk permukaan yang miring. Peta dari atas tidak menampilkan bentuknya dengan baik. Bab ini menggambar gempa yang sama dari samping.
+  - n: 12
+    en: "ea606149387a"
+    id: |-
+      ## 1. Alamat web sebagai sumber data
+
+      USGS memiliki layanan web untuk kueri tentang gempa bumi (ledger L29). Kuerinya menjadi bagian dari alamat web, dan jawabannya berupa GeoJSON, yang dapat dibaca GDAL secara langsung. Jadi, Anda dapat menulis alamat ini di tempat yang biasanya diisi dengan nama file:
+  - n: 14
+    en: "5d5f1ed7d556"
+    id: |-
+      Baris pertama meminta setiap gempa bumi dengan magnitudo 5 atau lebih dari 1990 sampai 2025, dalam kotak dari Kepulauan Andaman sampai Pulau Papua. Baris kedua meminta kotak yang lebih kecil di sekitar Jawa, dengan magnitudo mulai dari 4,5. Baris ketiga menambahkan daratan, dari Natural Earth, seperti di Bab 1.
+
+      | Bagian | Artinya |
+      |---|---|
+      | `"https://...&..."` | tanda kutipnya diperlukan, karena `&` memiliki arti khusus di setiap shell |
+      | `endtime=2026-01-01` | membuat jawabannya kurang lebih sama kapan pun baris ini dijalankan. Tanpa bagian ini, daftarnya akan bertambah panjang |
+      | `minmagnitude` dan kotaknya | server memberikan paling banyak 20.000 kejadian untuk satu kueri (ledger L29), sehingga sebuah kueri memerlukan batas |
+      | `time/1000` | katalog menyatakan waktu dalam milidetik sejak 1970, dalam UTC (ledger L30). SQLite memerlukan detik |
+      | `st_z(geometry) depth` | **titik-titiknya memiliki koordinat ketiga:** kedalaman dalam kilometer, dihitung ke bawah. Bagian ini menyalinnya ke sebuah kolom |
+      | `-dim XY` | lalu menghapusnya dari titik-titik itu, sehingga baris-baris berikutnya lebih sederhana |
+
+      **Jika server USGS tidak dapat dihubungi,** pakai salinan di folder bab ini, yang dibuat pada 3 Desember 2026. Baris ini menggantikan dua baris pertama: `ogr2ogr -overwrite quakes.gpkg usgs.gpkg.zip`
+
+      Periksa hasilnya:
+  - n: 16
+    en: "4d5a6cd3a11a"
+    id: |-
+      Katalog ini dikoreksi dari waktu ke waktu, juga untuk tahun-tahun yang lalu, sehingga jumlah yang Anda peroleh dapat sedikit berbeda dari yang tercetak di sini.
+  - n: 17
+    en: "9b29df6b95d0"
+    id: |-
+      ## 2. Gempa bumi di peta biasa
+
+      Peta ini menampilkan gempa bumi dari atas, dengan warna untuk kedalamannya. Batas-batasnya mengikuti USGS: dangkal sampai 70 km, menengah sampai 300 km, dan dalam di bawah itu (ledger L31).
+  - n: 20
+    en: "99fd298668d7"
+    id: |-
+      Ini pipeline dari Bab 3. Simbolnya berupa *buffer*, dan gambar yang besar diperkecil agar tepinya halus.
+
+      **Periksa sebelum lanjut.** Kuning berarti dangkal, merah menengah, dan ungu dalam. Dari Samudra Hindia melintasi Jawa ke arah Kalimantan, titik-titiknya mula-mula kuning, lalu merah di bawah pulau, kemudian ungu di laut di sebelah utara. Lebih jauh ke timur, titik ungu juga terletak di utara titik kuning. Kedalamannya mengikuti pola yang jelas, dan peta dari atas tidak dapat menampilkannya dengan baik.
+  - n: 21
+    en: "44fe79b22144"
+    id: |-
+      ## 3. Jawa dari samping
+
+      Gambar berikut menampilkan Jawa dari timur, dengan arah pandang ke barat, sehingga utara ada di kanan. Sumbu x adalah jarak dari selatan ke utara, dan sumbu y adalah kedalaman. Untuk itu cukup satu perubahan dalam kuerinya: posisi sebuah titik bukan lagi letaknya di Bumi, melainkan titik yang dibuat dari **lintang dan kedalaman**.
+
+      `makepoint(st_y(geom)*111.2, -depth)`
+
+      Satu derajat lintang kira-kira 111,2 km (keliling bola dengan jari-jari 6.371 km, dibagi 360). Karena tanda minus itu, gempa yang dalam berada di bawah. Kedua sumbu kini dalam kilometer dengan skala yang sama, sehingga sudut-sudut dalam gambar benar.
+  - n: 24
+    en: "edfb012a1cb4"
+    id: |-
+      `edit --crs none` adalah hal baru. Koordinatnya bukan lagi derajat, dan langkah ini menghapus sistem koordinatnya, sehingga GDAL tidak memperlakukannya sebagai derajat.
+
+      **Periksa sebelum lanjut.** Gempa-gempa itu membentuk lereng yang menurun dari kiri ke kanan, dari samudra di selatan sampai ke bawah pulau dan seterusnya. Ada dua hal lain yang tidak lazim. Ada ruang kosong yang besar di lereng itu, dan di dekat bagian atas ada dua garis titik yang lurus sempurna. Garis selurus itu tidak alami, sehingga bagian berikutnya memeriksanya lebih dulu.
+  - n: 25
+    en: "65e78ed6cf1f"
+    id: |-
+      ## 4. Apa kedua garis lurus itu?
+
+      Hitung kejadian yang kedalamannya persis sama:
+  - n: 27
+    en: "b13fa6896cc6"
+    id: |-
+      Ratusan gempa bumi memiliki kedalaman 10, 33, atau 35 km, dan setelah itu hampir tidak ada nilai yang sering berulang. USGS menjelaskannya: jika datanya tidak cukup untuk menghitung kedalaman, program menetapkannya pada nilai tertentu. Teks itu menyebutkan 33 km untuk gempa dangkal, dan 5 atau 10 km di beberapa wilayah (ledger L30). Nilai 35 tidak ada dalam teks itu. Kapan ketiga nilai tersebut dipakai?
+  - n: 29
+    en: "9efcdc651589"
+    id: |-
+      **Periksa sebelum lanjut.** Di bawah Jawa, nilai 33 berakhir pada November 2003, bulan ketika nilai 10 dimulai, dan 35 menyusul dua tahun kemudian. Sebuah lempeng tidak berubah dalam satu bulan, tetapi sebuah prosedur bisa berubah. Jadi, 35 mungkin juga nilai yang ditetapkan, dan bab ini memperlakukannya demikian.
+
+      Dengan demikian, empat dari sepuluh kedalaman ini kemungkinan besar berarti "dangkal, tidak diketahui dengan baik". **Nilai yang diasumsikan tampak persis seperti nilai yang diukur** dalam sebuah tabel, dan gambar dapat menunjukkan perbedaannya. Untuk kolom pengukuran apa pun, ada baiknya menghitung nilai yang paling sering muncul lebih dulu.
+
+      Inilah gambarnya lagi, dengan kejadian-kejadian itu berwarna abu-abu di belakang yang lain. Gambar ini juga dilengkapi garis setiap 100 km, dan batang putih di permukaan laut untuk Jawa:
+  - n: 32
+    en: "655f1226f7a3"
+    id: |-
+      Kuerinya terdiri dari empat bagian, yang digabungkan dengan `union all`. Bagian yang lebih belakang digambar di atas bagian yang lebih dulu:
+
+      1. `k` adalah daftar kedalaman, yaitu 0, 100, 200, dan seterusnya sampai 600. Masing-masing menjadi garis tipis.
+      2. `cut` adalah daratan di sepanjang satu meridian, 110,5 derajat bujur timur, yang melewati Salatiga di Jawa Tengah. Ujung selatan dan utaranya menjadi ujung-ujung batang putih.
+      3. Titik abu-abu ada di urutan pertama, karena `order by depth in (10,33,35) desc` mengurutkannya ke awal.
+      4. Titik-titik lain menyusul, yang kecil sebelum yang besar.
+
+      **Periksa sebelum lanjut.** Titik-titik itu menunjukkan Lempeng Australia, yang menunjam di bawah Jawa. Menurut USGS, lempeng ini bergerak ke utara-timur laut di bawah Lempeng Sunda dengan kecepatan sekitar 6 cm per tahun. Lempeng ini terletak 100 sampai 200 km di bawah Jawa, dan mencapai 600 km di sebelah utara pulau itu (ledger L33). Gambar ini menunjukkan hal yang sama, dan hanya dibuat dari titik-titik dalam sebuah tabel.
+  - n: 33
+    en: "b61526b142f1"
+    id: |-
+      ## 5. Berapa banyak gempa di setiap kedalaman?
+
+      Diagram batang sederhana dapat dibuat dari teks. `zeroblob(n)` membuat `n` byte kosong, `hex` menulis masing-masing sebagai `00`, dan `replace` mengganti setiap `00` dengan `#`. Satu `#` mewakili paling banyak sepuluh gempa bumi:
+  - n: 35
+    en: "fe5fdaed9013"
+    id: |-
+      **Periksa sebelum lanjut.** Dalam 36 tahun tidak ada satu pun gempa bumi dengan magnitudo 4,5 atau lebih di antara 300 dan 450 km, dan di bawah itu gempa ada lagi. Daftar kedalamannya berasal dari kueri, bukan dari data. Itulah sebabnya kelas-kelas yang kosong ada dalam tabel. `group by` biasa tidak akan menampilkannya, dan celah itu tidak akan terlihat dalam diagram.
+
+      Apa arti celah itu? **Gempa bumi saja tidak dapat menunjukkannya.** Lempeng bisa saja ada di sana tanpa gempa. Sebuah penelitian tahun 1996, yang memakai kecepatan gelombang gempa, menjelaskan celah yang sama di antara 350 dan 500 km, dan menemukan bahwa lempengnya mungkin berlanjut melewati celah itu, barangkali lebih tipis. Sebuah penelitian tahun 2010 menafsirkan celah di bawah Jawa Timur sebagai lubang di lempeng (ledger L34).
+  - n: 36
+    en: "c599ad897e73"
+    id: |-
+      ## 6. Sumatra: penampang yang miring
+
+      Jawa membentang hampir tepat dari barat ke timur, sehingga lintang cocok sebagai sumbu x. Pantai Sumatra membentang dari barat laut ke tenggara, dan pandangan di sepanjang pantai ini memerlukan peta yang diputar.
+
+      Anda dapat menghitung putarannya dengan sinus dan kosinus, tetapi sebuah proyeksi dapat melakukannya. Proyeksi Mercator miring, `+proj=omerc`, memakai garis yang miring sebagai pengganti khatulistiwa (ledger L35):
+
+      | Bagian | Artinya |
+      |---|---|
+      | `+lat_0=-0.95 +lonc=100.35` | pusat peta, di sini Padang |
+      | `+alpha=-45` | arah garis yang melewatinya: 45 derajat ke kiri dari utara, kira-kira searah pantai |
+      | `+gamma=0` | putar hasilnya sehingga garis ini tegak |
+      | `+units=km` | kilometer, seperti untuk kedalaman |
+
+      Seperti di Bab 3, mula-mula uji dengan hasil yang sudah diketahui. Titik yang terletak satu derajat di timur dan satu derajat di utara Padang seharusnya memiliki x yang besar, dan y yang mendekati 0:
+  - n: 38
+    en: "e64c62f4f6f8"
+    id: |-
+      Memang demikian. Jadi, x kini adalah jarak dari pantai ke arah daratan, dan y adalah jarak di sepanjang pantai. Gambar berikut dibuat seperti sebelumnya, dengan dua perubahan: layernya diputar lebih dulu, dan `abs(st_y(geom))<300` mempertahankan jalur yang mencapai 300 km ke setiap sisi Padang.
+  - n: 41
+    en: "83a35c81e766"
+    id: |-
+      **Periksa sebelum lanjut.** Skala dan rentang kedalamannya sama seperti untuk Jawa, sehingga Anda dapat membandingkan kedua gambar secara langsung. Di sini lerengnya berakhir pada sekitar 260 km, dan tidak ada titik ungu. Penelitian tahun 1996 melaporkan hal yang sama: tidak ada gempa yang lebih dalam dari 300 km di bawah Sumatra (ledger L34). Apakah ini juga berlaku untuk seluruh pulau, dan sampai sekarang?
+  - n: 43
+    en: "0bdb8a35f5aa"
+    id: |-
+      Ada satu, dan gempa itu besar. Gempa itu terjadi delapan tahun setelah penelitian tersebut, di dekat Jambi, dan di luar jalur dalam gambar. Satu gempa bukan pola, tetapi menunjukkan bahwa gempa dalam mungkin terjadi di sana.
+  - n: 44
+    en: "cc08c6805076"
+    id: |-
+      ## 7. Seluruh busur, dilihat dari selatan
+
+      Gambar ini menampilkan pandangan dari selatan ke utara. Sumbu x adalah bujur, dengan sekitar 110 km untuk setiap derajat, karena wilayah ini dekat dengan khatulistiwa. Sumbu y lagi-lagi kedalaman. Jalur ini lebar dan datar, sehingga kedalamannya digambar dua kali lebih besar:
+  - n: 47
+    en: "0b2687dc78b3"
+    id: |-
+      **Periksa sebelum lanjut.** Di kiri, di selatan Sumatra, tidak ada gempa dalam. Mulai dari Jawa Barat ke arah timur, titik ungu muncul pada 500 sampai 650 km, dengan celah dari bagian 5 di atasnya. Makin ke tengah gambar, makin banyak gempa di dalam celah itu. Di ujung kanan, di bawah Laut Banda, titik-titik yang dalam **membentuk lengkungan yang naik sampai ke permukaan**. Lengkungan yang sama juga ada di peta pertama, yaitu di tempat pita merah dan kuning melengkung mengelilingi Laut Banda. Tampak samping ini menunjukkan kedalamannya.
+  - n: 48
+    en: "a9aa148bf6f1"
+    id: |-
+      ## 8. Waktu pada sumbu x
+
+      Pada 26 Desember 2004, gempa bumi dengan magnitudo 9,1 dimulai di lepas pantai barat Sumatra bagian utara. Untuk melihat gempa-gempa setelahnya, pakai **waktu** pada sumbu x, dalam hari, dan lintang pada sumbu y. Setiap garis tegak adalah hari pertama sebuah bulan, dari Juli 2004 sampai Desember 2005, dan kedua titik putih adalah gempa dengan magnitudo 8 atau lebih:
+  - n: 51
+    en: "bd64cdce6ec9"
+    id: |-
+      `julianday()` menyatakan tanggal sebagai jumlah hari, seperti di Bab 3, dan angka ini menjadi koordinat x. `st_y(geom)*30` hanya meregangkan lintangnya agar gambarnya tidak terlalu pipih.
+
+      **Periksa sebelum lanjut.** Selama setengah tahun hampir tidak ada titik. Lalu, dalam beberapa jam, terjadi banyak gempa, dari titik putih ke arah **utara**. Seberapa jauh jangkauannya pada hari pertama?
+  - n: 53
+    en: "33af55f9b7be"
+    id: |-
+      Itu hanya jarak dari selatan ke utara. USGS menjelaskan zona gempa susulan yang panjangnya lebih dari 1.300 km, dan rekahan yang bergerak ke utara dari tempat gempa itu dimulai (ledger L36). Titik putih itu hanya **titik awalnya**. Ini kesalahan yang umum dalam membaca peta gempa bumi: titik sebuah gempa besar tidak menunjukkan seluruh wilayah yang patah.
+
+      Tiga bulan kemudian, titik putih kedua menyusul lebih jauh ke selatan, di lepas pantai Nias, dengan gempa susulannya sendiri.
+
+      **Berapa lama berlangsungnya?** Hitung dalam periode yang panjangnya selalu dua kali lipat: hari pertama, hari kedua, hari ke-3 dan ke-4, dan seterusnya.
+  - n: 55
+    en: "c8848a8bb66e"
+    id: |-
+      **Periksa sebelum lanjut.** Jumlah per hari turun dengan cepat, lalu makin lambat. Satu baris merupakan pengecualian: setelah hari ke-32 jumlahnya bertambah lagi. Kolom terakhir menunjukkan dari mana asalnya. Tiga perempatnya terletak di antara 7 dan 9 derajat lintang utara, dan dalam gambar gempa-gempa itu adalah gugusan rapat pada akhir Januari. Tabel dan gambarnya bersama-sama menjelaskan baris ini.
+  - n: 56
+    en: "f6563848b6dd"
+    id: |-
+      ## 9. Jumlah gempa bumi, dan energinya
+
+      Tempat mana yang paling banyak mengalami gempa bumi? Hitung jumlahnya pada grid setengah derajat. `gdal_rasterize -add` menambahkan sebuah angka ke sel untuk setiap titik di dalamnya, dan tidak menimpa selnya:
+  - n: 59
+    en: "c284c082c223"
+    id: |-
+      Baris ketiga menunjukkan kegunaan lain dari `gdal_rasterize`. Tanpa `-te` dan `-tr`, dan dengan file yang sudah ada sebagai tujuannya, perintah itu menggambar **ke dalam** file tersebut. Di sini yang digambar adalah garis pantai, berwarna abu-abu, ke dalam ketiga band gambar.
+
+      **Periksa sebelum lanjut.** Sel dengan gempa terbanyak terletak di Laut Maluku, di antara Sulawesi dan Halmahera. Sumatra bagian utara tidak berada di urutan teratas.
+
+      Sekarang pakai data yang sama untuk pertanyaan lain: di mana **energi** paling banyak dilepaskan? USGS memberikan rumus untuk energi gempa bumi dengan magnitudo M: log E = 5,24 + 1,44 M (ledger L37). Karena itu, magnitudo yang lebih besar satu angka berarti 10 pangkat 1,44, yaitu sekitar 28 kali energinya. Inilah bagian dari kejadian-kejadian terbesar:
+  - n: 61
+    en: "6f02f511e56b"
+    id: |-
+      **Periksa sebelum lanjut.** Satu gempa bumi memiliki hampir separuh dari seluruh energi selama 36 tahun, dan lima yang terbesar bersama-sama memiliki lebih dari dua pertiganya. Semua yang lain dalam tabel, lebih dari 11.000 gempa, memiliki sisanya. Rumus ini dibuat untuk satu jenis magnitudo, sedangkan katalognya memuat beberapa jenis, sehingga persentasenya hanya perkiraan.
+
+      Grid tidak cocok untuk angka-angka seperti ini, karena satu sel akan jauh lebih besar daripada yang lain sehingga perbedaan di antara sel lain tidak terlihat. Lingkaran dapat menampilkannya: **luas setiap lingkaran adalah energinya.** Luas bertambah menurut kuadrat jari-jari, sehingga jari-jarinya memerlukan setengah dari eksponen itu, yaitu 0,72:
+  - n: 64
+    en: "2d0311881fce"
+    id: |-
+      **Periksa sebelum lanjut.** Sel dengan gempa terbanyak hampir tidak terlihat dalam gambar ini. Kedua peta benar, dan keduanya berasal dari 11.000 baris yang sama. **Sebelum memetakan jumlah kejadian, tentukan apakah pertanyaannya memang tentang jumlahnya, atau tentang besar setiap kejadian.**
+
+      Lingkaran itu tidak menunjukkan wilayah yang berguncang atau patah. Lingkaran itu menunjukkan satu angka untuk setiap gempa, seperti batang dalam diagram batang.
+  - n: 65
+    en: "788896fbc93c"
+    id: |-
+      ## 10. Kota mana yang terdekat?
+
+      Inilah baris untuk pekerjaan sehari-hari. Natural Earth memiliki daftar tempat berpenduduk. Untuk setiap gempa terbesar, temukan tempat yang terdekat, dan ukur jaraknya pada elipsoid:
+  - n: 67
+    en: "17b4504ceb25"
+    id: |-
+      Kueri di dalam, `select fid from town order by st_distance(...) limit 1`, dijalankan satu kali untuk setiap gempa dan mengembalikan nomor kota yang terdekat. Kueri itu membandingkan derajat. Di dekat khatulistiwa, cara ini cukup teliti untuk memilih kota, tetapi tidak untuk menyatakan jarak. Karena itu, kilometernya berasal dari `st_length(..., 1)`, dengan 1 yang berarti "pada elipsoid", untuk garis di antara kedua titik.
+
+      **Apakah hasilnya benar?** Kolom terakhir adalah nama tempat dari USGS. Jika keduanya menyebutkan kota yang sama, seperti Maumere atau Palu, jaraknya cocok dengan selisih kurang dari satu kilometer. Di baris-baris lain yang memuat jarak, USGS menyebutkan tempat yang tidak ada dalam daftar kita dan lebih dekat. Hasilnya bergantung pada daftar tempat yang dipakai.
+
+      Baris berikutnya menjawab pertanyaan sebaliknya. Kota mana yang paling banyak mengalami gempa dangkal dalam jarak 100 km?
+  - n: 69
+    en: "703deca6b77f"
+    id: |-
+      Kedua pengujian dengan `abs` tidak mengubah hasilnya. Pengujian itu dengan cepat membuang pasangan yang berjauhan, sehingga jarak yang tepat, yang lebih lambat dihitung, hanya dihitung untuk sisanya. Satu derajat di sini sedikit lebih dari 100 km, sehingga tidak ada pasangan yang hilang.
+
+      Ini jumlah gempa bumi masa lalu dengan magnitudo 5 ke atas. Ini **bukan** ukuran bahaya, yang juga bergantung pada tanah, bangunan, dan gempa yang tidak terjadi dalam 36 tahun ini.
+  - n: 70
+    en: "4baf12cab664"
+    id: |-
+      ## Coba sendiri
+
+      - **Bulan ini.** Ambil baris pertama dari bagian 1 dan hapus `&starttime=1990-01-01&endtime=2026-01-01`. Tanpa keduanya, server mengembalikan data 30 hari terakhir (ledger L29).
+      - **Lempeng lain.** Di bagian 3, pakai kotak di sekitar Tonga, Jepang, atau Cile. Di Jepang dan Cile, pantainya tidak membentang dari barat ke timur, jadi pakai cara dari bagian 6 di sana.
+      - **Kedalaman menurut waktu.** Pakai waktu pada sumbu x dan **kedalaman** pada sumbu y, untuk layer `java`. Perubahan dari bagian 4 akan terlihat sebagai satu baris titik yang berakhir di tempat baris lain dimulai.
+      - **Energi pada grid.** Bagian 9 menambahkan 1 untuk setiap kejadian. Ganti `-burn 1 -l quakes` dengan `-a e` dan sebuah kueri yang memberi nama pada energinya: `-sql "select pow(10,1.44*(mag-5)) e, geom from quakes"`.
+  - n: 71
+    en: "425c5a3e7a78"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini. Batas-batasnya longgar, karena katalog ini dikoreksi dari waktu ke waktu.
+  - n: 73
+    en: "c370c26fed08"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | `'minmagnitude' is not recognized as an internal or external command`, atau barisnya tidak pernah selesai | Alamatnya tidak diapit tanda kutip, dan shell berhenti di `&` yang pertama | Apit seluruh alamat dengan tanda kutip ganda |
+      | `HTTP error code : 400` dari USGS | Hasilnya lebih dari 20.000 kejadian | Pakai `minmagnitude` yang lebih tinggi, kotak yang lebih kecil, atau waktu yang lebih pendek (ledger L29) |
+      | Tidak ada jawaban dari server | Server tidak tersedia, atau jaringan Anda memblokirnya | Pakai `usgs.gpkg.zip` seperti di bagian 1 |
+      | `Automatic computation of xscale at high latitudes may lead to incorrect results` | GDAL memperlakukan kilometer sebagai derajat | Tambahkan `edit --crs none` setelah `sql` |
+      | `unknown SRID: 4326` berkali-kali, dan barisnya memerlukan beberapa menit | `st_distance(a, b, 1)` pada titik-titik sebuah GeoPackage (ledger L38) | Pakai `st_length(makeline(a, b), 1)` |
+      | Titik-titiknya memiliki tepi dengan warna ketiga yang salah | Yang dirata-ratakan adalah nomor kelas, bukan warnanya | Letakkan `materialize` di antara `color-map` dan `resize` (ledger L28) |
+  - n: 74
+    en: "4f7d89419798"
+    id: |-
+      ## Selanjutnya
+
+      Ini akhir dari bagian pertama, tentang tempat. Sampai di sini, setiap titik dipakai sendiri-sendiri: sebuah kota, sebuah bintang, sebuah gempa bumi. Di [Bab 5: Lintasan badai dari titik](05-storm-tracks-from-points.ipynb), titik-titiknya saling berhubungan. Posisi siklon tropis disambung menjadi lintasan menurut urutan waktu, dan lintasan-lintasan itu dihitung dalam sebuah peta.
+
+      Data gempa bumi: U.S. Geological Survey, [ANSS Comprehensive Earthquake Catalog](https://earthquake.usgs.gov/data/comcat/), di domain publik (ledger L32). Daratan dan kota: [Natural Earth](https://www.naturalearthdata.com/), di domain publik.

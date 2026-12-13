@@ -1,0 +1,224 @@
+# Bab 10, edisi Bahasa Indonesia. Build: python tools/i18n.py build 10
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch10.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 10
+source: en/10-contour-lines-with-light-and-shade.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"A coloured and shaded relief of north-east Bali. A large old crater with a small volcano inside lies in the middle, and the cone of Agung with its round crater at the lower right.\"": "#| fig-alt: \"Relief Bali timur laut dengan warna dan bayangan. Sebuah kawah tua yang besar dengan gunung api kecil di dalamnya terletak di tengah, dan kerucut Agung dengan kawahnya yang bulat di kanan bawah.\""
+  "#| fig-alt: \"A contour map in brown lines on cream paper. A ring of close lines in the upper middle surrounds a flat area with a small cone in it. At the lower right, a large cone is drawn by many closed lines. The sea is pale blue at the upper right.\"": "#| fig-alt: \"Peta kontur dengan garis cokelat dan latar krem. Sebuah cincin garis yang rapat di tengah atas mengelilingi daerah datar dengan kerucut kecil di dalamnya. Di kanan bawah, sebuah kerucut besar digambar dengan banyak garis tertutup. Laut berwarna biru pucat di kanan atas.\""
+  "#| fig-alt: \"The same area as a relief that looks three-dimensional. White lines draw the north-western slopes and black lines the south-eastern ones. The old crater is a deep bowl with a small cone in it, and the large volcano at the lower right rises to a pale summit with a round crater.\"": "#| fig-alt: \"Daerah yang sama sebagai relief yang tampak tiga dimensi. Garis putih menggambar lereng barat laut dan garis hitam lereng tenggara. Kawah tuanya berupa cekungan yang dalam dengan kerucut kecil di dalamnya, dan gunung api besar di kanan bawah menjulang sampai puncak yang pucat dengan kawah bulat.\""
+  "#| fig-alt: \"The same map with black and white exchanged. Many people now see the large volcano as a deep pit, and the old crater as a raised plateau with a hollow in it.\"": "#| fig-alt: \"Peta yang sama dengan hitam dan putih yang dipertukarkan. Banyak orang kini melihat gunung api besar itu sebagai lubang yang dalam, dan kawah tua sebagai dataran tinggi dengan cekungan di dalamnya.\""
+  "#| fig-alt: \"The same area drawn with tens of thousands of short dark strokes on cream paper. They run from the summit of the large volcano in all directions. Thick short strokes mark the steep inner wall of the old crater, and the flat land is empty.\"": "#| fig-alt: \"Daerah yang sama, digambar dengan puluhan ribu goresan pendek yang gelap dan latar krem. Goresan-goresan itu mengarah dari puncak gunung api besar ke segala arah. Goresan pendek yang tebal menandai dinding dalam yang curam dari kawah tua, dan lahan yang datar kosong.\""
+  "#| fig-alt: \"The contour map of section 1 with red and blue dots. Red dots are on the large volcano, on the small cone, and along the rim of the old crater. A blue dot marks the crater of the large volcano, and another one the lake in the old crater, which is pale blue like the sea. More blue dots lie in the valleys of the south and west.\"": "#| fig-alt: \"Peta kontur dari bagian 1 dengan titik-titik merah dan biru. Titik merah ada di gunung api besar, di kerucut kecil, dan di sepanjang tepi kawah tua. Sebuah titik biru menandai kawah gunung api besar, dan titik lain menandai danau di kawah tua, yang berwarna biru pucat seperti laut. Titik-titik biru lainnya terletak di lembah-lembah di selatan dan barat.\""
+  "#| fig-alt: \"Java on black, drawn with bright lines from blue and violet to pale yellow. Dense pale lines surround Jakarta, Bandung, Semarang, Yogyakarta, Surakarta, Surabaya and Malang. Dark empty spots with a blue edge lie scattered over the island.\"": "#| fig-alt: \"Jawa dengan latar hitam, digambar dengan garis-garis terang dari biru dan ungu sampai kuning pucat. Garis-garis pucat yang rapat mengelilingi Jakarta, Bandung, Semarang, Yogyakarta, Surakarta, Surabaya, dan Malang. Bintik-bintik gelap yang kosong dengan tepi biru tersebar di seluruh pulau.\""
+  "# The rule that everything rests on: the higher side of a line is on its right, so a ring around Agung runs clockwise": "# Aturan yang menjadi dasar semuanya: sisi yang lebih tinggi ada di kanan garis, sehingga cincin di sekeliling Agung searah jarum jam"
+  "# The highest summit must be Agung, and it must have a crater beside it": "# Puncak tertinggi harus Agung, dan harus ada kawah di sebelahnya"
+cells:
+  - n: 0
+    en: "305814ffd6a6"
+    id: |-
+      ---
+      title: "Bab 10: Garis kontur dengan terang dan bayangan"
+      glance:
+        story: "Bagian IV, Permukaan. Di Bab 9, garis-garis dengan jarak yang sama menunjukkan ketinggian. Di bab ini, setiap garis memiliki satu ketinggian, dan arahnya menunjukkan di sisi mana permukaannya lebih tinggi"
+        build: "Gunung-gunung api Bali yang digambar dengan garis kontur yang terang di satu sisi dan gelap di sisi lain, dan dengan goresan seperti di peta militer lama; peta puncak dan cekungan; dan garis kontur untuk jumlah penduduk"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Bab 9 menjelaskan raster sebagai tabel"
+        time: "Perintah-perintahnya memerlukan sekitar dua menit saat diuji, termasuk unduhan sebesar 9 MB, atau tanpa unduhan dengan salinan di folder"
+        level: "Menengah; sedikit geometri menentukan warna setiap garis"
+      ---
+  - n: 1
+    en: "335028f3b0a1"
+    id: |-
+      # Bab 10: Garis kontur dengan terang dan bayangan
+
+      Garis kontur menghubungkan tempat-tempat dengan ketinggian yang sama. Ini cara yang paling tepat untuk menggambar gunung, tetapi banyak pembaca sulit melihat bentuk permukaannya dari garis kontur.
+
+      Garis kontur memiliki lebih dari sekadar ketinggian. Garis itu juga memiliki **arah**, dan lereng di sebelahnya menghadap ke utara, ke selatan, atau ke arah lain. Di bab ini, arahnya menentukan bagaimana setiap ruas garis digambar. Hasilnya adalah relief tanpa bayangan sama sekali, yang hanya terdiri dari garis. Setelah itu, bab ini memakai garis-garis itu untuk menemukan puncak dan kawah, mengukur sebuah danau, dan menggambar angka yang bukan ketinggian.
+  - n: 2
+    en: "d0abf15e3cb9"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - membuat garis kontur dan pita ketinggian dari sebuah relief, dan menghaluskannya lebih dulu;
+      - mengetahui dari sebuah garis sisi mana yang lebih tinggi;
+      - menggambar kontur yang terang dan gelap menurut arah cahaya, dan mengganti arah itu;
+      - menggambar relief dengan goresan yang mengarah ke bawah lereng, seperti di peta militer lama;
+      - menemukan puncak dan cekungan dari garis-garisnya yang paling dalam;
+      - mengukur sebuah danau dari garis tepinya;
+      - menggambar angka dengan rentang yang sangat besar, dengan satu garis untuk setiap kelipatan dua.
+  - n: 3
+    en: "9f728f9b9340"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch10`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch10). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "a252979a8844"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). Folder ini berisi relief dua gunung api di Bali, dalam meter. Bayangan, warna, lalu keduanya sekaligus:
+  - n: 8
+    en: "ab3b3045fcca"
+    id: |-
+      **Periksa sebelum lanjut.** Gambar ini menunjukkan dengan jelas apa yang tinggi dan apa yang curam. Namun, berapa ketinggian tepi kawahnya? Gambar ini tidak berisi angka itu. Garis kontur berisi angkanya, dan juga hanya memerlukan satu perintah:
+  - n: 10
+    en: "0ad5681659f9"
+    id: |-
+      Bayangan menampilkan bentuk tanpa angka. Garis kontur menampilkan angka, tetapi bentuknya sulit dilihat. Bab ini membuat garis yang menampilkan keduanya.
+  - n: 11
+    en: "21296a687f63"
+    id: |-
+      ## 1. Garis dengan ketinggian yang sama
+
+      Tempatnya adalah Bali timur laut, dengan dua gunung api: Batur di dalam kawah tuanya yang sangat besar, dan Agung, gunung tertinggi di pulau itu. Reliefnya adalah model Copernicus (ledger L80):
+  - n: 13
+    en: "6ba668b5a00e"
+    id: |-
+      | Baris | Fungsinya |
+      |---|---|
+      | 1 | mengambil jendelanya dan memproyeksikannya ke meter, dalam sel 25 m. **Tanpa koneksi,** pakai `offline_bali.tif` sebagai `bali.tif` |
+      | 2 | sedikit menghaluskannya: diperkecil dengan rata-rata, lalu diperbesar lagi dengan kurva yang halus, seperti di [Bab 17](17-complete-map-sheet.ipynb#a-second-sheet-in-the-style-of-paper-layers) |
+      | 3 | satu garis setiap 50 m, dengan ketinggiannya di kolom `h` |
+      | 4, 5 | dengan `--polygonize`, area di **antara** tingkat-tingkat itu. `MIN` dan `MAX` mewakili nilai terendah dan tertinggi |
+      | 6, 7 | danaunya, dari satu garis. Bagian 6 menjelaskannya |
+
+      Baris kedua penting. Model ini memuat setiap pohon dan setiap rumah, dan tanpa penghalusan, garis konturnya memiliki banyak lekukan kecil. Gambar peta yang biasa, dengan garis yang lebih tebal setiap 250 m:
+  - n: 16
+    en: "963ef21f7bdd"
+    id: |-
+      Peta ini berisi semua ketinggian, tetapi perlu waktu untuk mengenali bentuk permukaannya.
+  - n: 17
+    en: "edea5905a79a"
+    id: |-
+      ## 2. Cahaya dari barat laut
+
+      Manual GDAL menjelaskan aturan yang dipakai bagian ini: garis kontur ditulis sehingga **sisi yang lebih tinggi ada di kanan** (ledger L82). Jika garisnya diikuti menurut arahnya, gunung ada di kanan, dan lerengnya turun ke kiri. Jadi, arah setiap ruas kecil menunjukkan ke mana lerengnya menghadap.
+
+      Mula-mula, potong garis-garisnya menjadi ruas terkecil, masing-masing dengan dua titik:
+  - n: 19
+    en: "85c6b099a231"
+    id: |-
+      Sekarang tetapkan cahaya dari barat laut, sudut kiri atas, seperti pada sebagian besar peta dengan bayangan (ledger L83). Untuk setiap ruas, satu angka menyatakan seberapa jauh lerengnya menghadap cahaya: 1 berarti tepat menghadap, -1 tepat membelakangi, dan 0 menyamping. Dengan arah ruas sebagai `dx` dan `dy`, dan arah cahaya sebagai `a`, angkanya adalah
+
+      `(cos(a)*dx - sin(a)*dy) / length`
+
+      Pakai angka ini untuk **terangnya** garis dan juga **lebarnya**. Lereng yang menghadap cahaya mendapat garis putih yang lebar, lereng yang membelakanginya garis gelap yang lebar, dan semua yang lain garis abu-abu tipis. Pita-pita ketinggian ada di bawahnya dalam warna pucat:
+  - n: 22
+    en: "40322316fc23"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `st_x(st_endpoint(geom))-st_x(st_startpoint(geom))` | `dx`, seberapa jauh ruas itu mengarah ke timur. Bagian lainnya adalah `dy`, ke utara |
+      | `315` | arah cahaya seperti pada kompas: utara 0, timur 90, dan barat laut 315 |
+      | `20+min(7,cast((c+1)*4 as integer))` | delapan tingkat abu-abu, dari 20 (gelap) sampai 27 (putih) |
+      | `2+14*abs(c)` | lebarnya: 2 m untuk lereng yang menyamping, dan sampai 16 m untuk yang lain |
+
+      **Periksa sebelum lanjut.** Di gambar ini tidak ada bayangan. Semua bagian yang terang dan gelap adalah garis kontur, dan ketinggiannya tetap dapat dibaca darinya. Cara ini disebut **illuminated contours** (kontur yang disinari). Kartografer Jepang Kitiro Tanaka menerbitkannya pada 1950 (ledger L84).
+  - n: 23
+    en: "459f276e302e"
+    id: |-
+      ## 3. Cahaya dari sisi sebaliknya
+
+      Arahnya adalah sebuah angka, jadi ganti angka itu. Tetapkan cahaya dari sudut sebaliknya, pada 135 derajat, yaitu tenggara. Tidak ada hal lain yang berubah:
+  - n: 26
+    en: "d8ecf87c7691"
+    id: |-
+      **Periksa sebelum lanjut.** Apa yang Anda lihat di kanan bawah? Bagi banyak orang, gunung apinya kini tampak seperti lubang, dan kawah tuanya seperti bukit. Setiap garis benar, tetapi gunungnya tampak terbalik.
+
+      Orang mengharapkan cahaya dari atas. Jika cahayanya datang dari bawah, banyak orang melihat bentuknya terbalik, sehingga cahayanya tetap tampak datang dari atas. Inilah alasan peta disinari dari kiri atas, meskipun di belahan bumi utara matahari tidak pernah berada di sana (ledger L83). Di Bali, di selatan khatulistiwa, hal itu bisa terjadi: pada sore hari bulan Juni, matahari ada di barat laut. Jika Anda melihat citra satelit dengan sungai yang tampak mengalir di punggung bukit, putar citranya 180 derajat.
+  - n: 27
+    en: "05206e0cef69"
+    id: |-
+      ## 4. Goresan yang mengarah ke bawah lereng
+
+      Sebelum garis kontur umum dipakai, para pengukir menggambar gunung dengan **hachure**: goresan pendek ke arah lereng yang paling curam, dan lebih tebal di tempat yang lebih curam. Pada 1799, Johann Georg Lehmann memberinya aturan yang tepat (ledger L85).
+
+      Tiga hal diperlukan: titik awal, arah, dan kemiringannya. Titik awalnya terletak di garis kontur, satu setiap 90 m. Dua hal lainnya berasal dari relief:
+  - n: 29
+    en: "28c459a799a2"
+    id: |-
+      `slope` adalah kemiringan dalam derajat. `aspect` adalah arah menurunnya permukaan, seperti pada kompas. Kedua raster itu menjadi tabel, dan penggabungan menurut baris dan kolom membacanya di setiap titik awal. Ini cara dari [Bab 9](09-relief-with-profile-lines.ipynb#the-heights-around-a-volcano).
+
+      `46/tan(slope)` adalah panjangnya. Garis kontur berikutnya terletak 50 m lebih rendah, dan di lereng dengan kemiringan ini jaraknya `50/tan(slope)` meter. Goresannya berakhir tepat sebelum garis itu. Di tempat yang hampir datar, di bawah 6 derajat, tidak ada goresan, dan kertasnya tetap putih:
+  - n: 32
+    en: "db98ed3a5764"
+    id: |-
+      **Periksa sebelum lanjut.** Di sini tidak ada garis dengan ketinggian yang sama yang digambar, tetapi letaknya tetap terlihat, karena goresannya mulai di garis-garis itu. Dinding dalam yang curam dari kawah tua hampir hitam. Lava yang datar di sekitar Batur kosong, demikian juga danaunya.
+
+      Cara ini juga memiliki kelemahan. Gambar ini menunjukkan dengan jelas apa yang curam. Namun, apakah bentuk bulat di kanan bawah sebuah gunung atau sebuah lubang? Goresannya sama untuk keduanya.
+  - n: 33
+    en: "544ea244ebc7"
+    id: |-
+      ## 5. Puncak dan cekungan
+
+      Puncak memiliki sifat yang dapat ditemukan sebuah program: garis kontur tertutup tanpa garis lain di dalamnya. Kawah memiliki sifat yang sama. Arah garisnya membedakan keduanya. Di sekeliling puncak, garisnya **searah jarum jam**, dengan sisi yang lebih tinggi di kanannya. Di sekeliling cekungan, arahnya sebaliknya:
+  - n: 37
+    en: "8cc562ac3ee5"
+    id: |-
+      **Periksa sebelum lanjut.** Merah adalah puncak, dan biru adalah cekungan. Kawah Agung tampak sebagai titik biru di antara dua titik merah. Tepi kawah tua memiliki sederet puncak. Titik biru di tengah adalah danaunya.
+
+      Lalu, titik-titik biru di lembah-lembah selatan? Kami tidak menemukan tanda adanya kawah di sana. Penyebab yang mungkin adalah bahwa relief ini merupakan model **permukaan**, dengan pohon dan jembatan. Di tempat keduanya melintasi lembah yang sempit, datanya memiliki penghalang, dan di belakangnya ada cekungan yang sebenarnya tidak ada. Sebelum menghitung aliran air di sebuah relief, cekungan seperti ini harus diisi.
+  - n: 38
+    en: "6a01e143a386"
+    id: |-
+      ## 6. Tepi danau adalah garis kontur
+
+      Permukaan danau itu datar. Jadi, tepinya adalah garis kontur, dan bagian 1 menggambar tepat garis ini: baca ketinggian airnya dari relief asli, gambar satu garis yang letaknya satu meter di atasnya (`--levels 1031.5`), lalu ambil garis tertutup di sekeliling sebuah titik di dalam danau. Garis itu memberikan luas danau dan panjang tepinya:
+  - n: 40
+    en: "3cdc4aa908ad"
+    id: |-
+      **Apakah hasilnya benar?** Untuk Danau Batur, sebuah ensiklopedia mencantumkan permukaan pada 1.031 m dan luas 15,9 km2 (ledger L86). Garis kami memberikan 1.030,5 m dan 16,1 km2. Garis itu terletak satu meter lebih tinggi daripada airnya, sehingga luasnya pasti sedikit lebih besar. Garis itu juga tidak searah jarum jam: danaunya adalah cekungan.
+
+      Berapa luas lahan pada setiap ketinggian? Luas pita-pita dari bagian 1 menunjukkannya:
+  - n: 42
+    en: "2b599d7f9c4d"
+    id: |-
+      Dua pertiga dari lahan ini terletak di antara 500 dan 1.250 m, dan hanya 17 km2 di atas 2.000 m. Puncak sebuah gunung yang tinggi hanya mencakup area yang kecil.
+  - n: 43
+    en: "0fc705363181"
+    id: |-
+      ## 7. Satu garis untuk setiap kelipatan dua
+
+      Garis kontur tidak hanya untuk ketinggian. Garis kontur dapat dibuat dari raster apa pun. Ambil data penduduk Jawa dari Bab 9 (`people.tif`, ledger L79). Di sini, satu garis setiap 50 tidak akan berguna: beberapa sel berisi sangat sedikit orang, dan sel lain lebih dari 16.000. Untuk angka dengan rentang seperti itu, buat nilai setiap garis **dua kali** nilai garis sebelumnya:
+  - n: 46
+    en: "f85347a1cdf1"
+    id: |-
+      `--exp-base 2` membuat tingkat 1, 2, 4, 8, dan seterusnya. Lebar satu sel sekitar 900 m, sehingga angkanya sedikit lebih besar per kilometer persegi.
+
+      **Periksa sebelum lanjut.** Peta ini dibaca seperti peta gunung. Di tempat banyak garis berdekatan, jumlah penduduk naik dengan cepat: di tepi kota-kota, dan di pantai. Ada juga bintik-bintik gelap dengan tepi biru, tempat angkanya turun sampai nol. Bandingkan dengan relief dari Bab 9: dari 19 bintik kosong yang lebih luas dari 25 km2, 18 berisi **gunung** yang lebih tinggi dari 1.200 m (ledger L87). Banyak orang tinggal di sekeliling gunung, dan tidak ada yang tinggal di bagian atasnya.
+  - n: 47
+    en: "012ccffa80cc"
+    id: |-
+      ## Coba sendiri
+
+      - **Cahaya dari barat.** Tetapkan cahaya dari 270 derajat. Lembah mana yang muncul, dan mana yang hilang?
+      - **Garis yang lebih halus.** Buat satu garis setiap 25 m di bagian 1, dan jadikan lebar di bagian 2 setengahnya.
+      - **Gunung Anda sendiri.** Ganti tile, jendela, dan zona UTM-nya. Kedua angka sudut di bagian 4 berasal dari jendela itu.
+      - **Goresan yang lebih tebal.** Ganti lebarnya di bagian 4, sehingga lereng 45 derajat memenuhi kertasnya. Jarak antargoresan adalah 90 m.
+      - **Basis lain.** `--exp-base 3` menggambar lebih sedikit garis. Rincian apa yang hilang?
+  - n: 48
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 50
+    en: "50750910c3cb"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | Terang dan gelap tertukar | Program lain telah membalikkan arah garisnya | Buat lagi dengan `gdal raster contour`, atau ganti tanda angkanya |
+      | `--polygonize` dengan satu tingkat tidak menghasilkan apa pun | Opsi ini membuat area di **antara** tingkat, dan satu tingkat tidak memiliki tingkat kedua | `MIN` dan `MAX` di kedua ujung daftar |
+      | Garisnya memiliki banyak lekukan kecil | Pohon dan rumah di dalam relief | Haluskan, seperti di baris 2 dari bagian 1 |
+      | Goresannya mengarah ke arah yang salah | `aspect` dan jendelanya tidak sesuai satu sama lain | Pakai sudut dan ukuran sel yang sama di kedua penggabungan |
+      | Deretan cekungan di sepanjang pantai | Laut bernilai 0 dengan gelombang yang sangat kecil dalam datanya | `h>0` |
+  - n: 51
+    en: "a92124c2f909"
+    id: |-
+      ## Selanjutnya
+
+      Di bab ini, arah lereng menentukan bagaimana sebuah garis digambar. [Bab 11: Perintah medan untuk data lain](11-terrain-commands-for-other-data.ipynb) memakai perintah untuk gunung, yaitu kemiringan, arah lereng, dan bayangan, untuk data yang tidak berhubungan dengan gunung.
+
+      Relief: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Penduduk: [WorldPop](https://www.worldpop.org/), perkiraan untuk 2025, rilis R2025A v1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

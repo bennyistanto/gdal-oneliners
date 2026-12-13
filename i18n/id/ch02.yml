@@ -1,0 +1,333 @@
+# Bab 2, edisi Bahasa Indonesia. Build: python tools/i18n.py build 2
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch02.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 2
+source: en/02-choosing-a-map-projection.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "# The torn map has a shape that is as wide as the world, and the repaired one does not": "# Peta yang robek memiliki bentuk selebar dunia, dan peta yang sudah diperbaiki tidak"
+  "#| fig-alt: \"The whole Earth as a rectangle: blue seas with their ridges, green and brown land, and white ice. America is on the left and Australia on the right.\"": "#| fig-alt: \"Seluruh Bumi sebagai persegi panjang: laut biru dengan punggungan-punggungannya, daratan hijau dan cokelat, dan es putih. Amerika di kiri dan Australia di kanan.\""
+  "#| fig-alt: \"The whole world on a black background, in the shape of a heart, with Asia in the upper middle, Indonesia and Australia below it, Africa on the left, North America at the top right, and Antarctica at the bottom.\"": "#| fig-alt: \"Seluruh dunia dalam bentuk hati dengan latar hitam. Asia di tengah atas, Indonesia dan Australia di bawahnya, Afrika di kiri, Amerika Utara di kanan atas, dan Antarktika di ujung bawah.\""
+  "#| fig-alt: \"The Earth as a ball on black, seen from above Indonesia. The floor of the Indian Ocean has long ridges, Australia lies at the bottom, and Asia bends away at the top.\"": "#| fig-alt: \"Bumi sebagai bola dengan latar hitam, dilihat dari atas Indonesia. Dasar Samudra Hindia memiliki punggungan-punggungan panjang, Australia berada di bawah, dan Asia melengkung menjauh di atas.\""
+  "#| fig-alt: \"The world in the Mercator projection with yellow rings. All rings are round, but those in the far north and south are twice as wide as those at the equator. Greenland is so large that it reaches out of the picture.\"": "#| fig-alt: \"Dunia dalam proyeksi Mercator dengan cincin-cincin kuning. Semua cincin bundar, tetapi cincin di ujung utara dan selatan dua kali lebih lebar daripada yang di khatulistiwa. Greenland begitu besar sehingga melewati tepi gambar.\""
+  "#| fig-alt: \"The world as an ellipse with the same yellow rings. They all cover the same area, but towards the edges and the poles they lean over and become slanted ovals.\"": "#| fig-alt: \"Dunia sebagai elips dengan cincin kuning yang sama. Semuanya mencakup luas yang sama, tetapi ke arah tepi dan kutub cincin-cincin itu miring dan menjadi oval yang condong.\""
+  "#| fig-alt: \"The Indian Ocean in the Mercator projection. Fourteen red lines run from yellow dots in Indonesia to a white dot in Arabia, and all of them bend a little to the north.\"": "#| fig-alt: \"Samudra Hindia dalam proyeksi Mercator. Empat belas garis merah membentang dari titik-titik kuning di Indonesia ke sebuah titik putih di Arab, dan semuanya sedikit melengkung ke utara.\""
+  "#| fig-alt: \"The same region in the gnomonic projection. Asia and the ocean floor are stretched towards the corners, and the fourteen red lines are perfectly straight.\"": "#| fig-alt: \"Wilayah yang sama dalam proyeksi gnomonik. Asia dan dasar samudra meregang ke arah sudut-sudut gambar, dan keempat belas garis merah lurus sempurna.\""
+  "#| fig-alt: \"A map of the world in white on black with errors. A huge white band runs across the whole width at the height of South America, and thinner white stripes cross the north.\"": "#| fig-alt: \"Peta dunia putih di atas hitam dengan kesalahan. Sebuah pita putih yang sangat besar melintang selebar peta setinggi Amerika Selatan, dan garis-garis putih yang lebih tipis melintasi bagian utara.\""
+  "#| fig-alt: \"The repaired map. Indonesia and Australia are in the middle, the Pacific is one open space to the right, the Americas are at the right edge, and the eastern part of South America is at the left edge.\"": "#| fig-alt: \"Peta yang sudah diperbaiki. Indonesia dan Australia di tengah, Samudra Pasifik menjadi satu ruang terbuka di kanan, benua Amerika di tepi kanan, dan bagian timur Amerika Selatan di tepi kiri.\""
+  "#| fig-alt: \"The world on black, cut into pieces. Three wide parts are connected at the equator, with the Indian Ocean, the Pacific and the Atlantic in their middles, and the cuts run through the land.\"": "#| fig-alt: \"Dunia dengan latar hitam, terpotong menjadi beberapa bagian. Tiga bagian lebar tersambung di khatulistiwa, dengan Samudra Hindia, Samudra Pasifik, dan Samudra Atlantik di tengahnya, dan potongannya melintasi daratan.\""
+  "#| fig-alt: \"A net of triangles on black. Africa, Europe, Asia, North and South America and Antarctica form one long chain from the top left to the right, Australia lies at the bottom left near Indonesia, and the oceans are at the sides.\"": "#| fig-alt: \"Jaring-jaring segitiga dengan latar hitam. Afrika, Eropa, Asia, Amerika Utara dan Selatan, serta Antarktika membentuk satu rantai panjang dari kiri atas ke kanan, Australia di kiri bawah dekat Indonesia, dan samudra-samudra berada di sisinya.\""
+  "#| fig-alt: \"A square map in which all the oceans form one connected blue body of water, with Antarctica near the centre. Asia and the Americas lie around the edge like a frame, and are stretched beyond recognition.\"": "#| fig-alt: \"Peta persegi yang menyatukan semua samudra menjadi satu hamparan air biru, dengan Antarktika di dekat pusatnya. Asia dan benua Amerika berada di sekeliling tepinya seperti bingkai, dan meregang sampai tidak dapat dikenali.\""
+cells:
+  - n: 0
+    en: "bb3e0022e614"
+    id: |-
+      ---
+      title: "Bab 2: Memilih proyeksi peta"
+      glance:
+        story: "Bagian I, Tempat. Di Bab 1, Indonesia menutupi sebagian besar Eropa. Di peta web, Indonesia tampak lebih kecil. Bab ini menunjukkan sebabnya, dan seberapa besar berbagai proyeksi mengubah ukuran dan bentuk"
+        build: "Peta Bumi dalam sepuluh proyeksi, pengukuran seberapa besar proyeksi itu mengubah luas dan bentuk, dan uji proyeksi mana yang cocok untuk Indonesia"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell"
+        time: "Perintah-perintahnya selesai dalam kurang dari satu menit saat diuji. Tidak ada yang perlu diunduh"
+        level: "Pemula sampai menengah; sebagian besar baris hanya berbeda satu kata"
+      ---
+  - n: 1
+    en: "8419af1b41c6"
+    id: |-
+      # Bab 2: Memilih proyeksi peta
+
+      Bumi itu bulat, dan peta itu datar. Permukaan yang bulat tidak dapat dibuat datar tanpa meregangkan sebagian darinya. Karena itu, setiap peta dunia yang datar memiliki kesalahan pada ukuran, pada bentuk, atau pada keduanya.
+
+      Di [Bab 1](01-other-side-of-the-earth.ipynb), Indonesia membentang di sebagian besar Eropa. Di peta pada ponsel Anda, Indonesia tampak lebih kecil dari itu. Penyebabnya adalah **proyeksi**: perhitungan yang mengubah bujur dan lintang menjadi posisi di peta datar. Proyeksi menentukan di mana peta dipotong, dan di mana peta diregangkan.
+
+      Di GDAL, proyeksi ditulis sebagai satu teks pendek setelah `-t_srs`. Bab ini mengganti teks itu beberapa kali, membandingkan petanya, dan mengukur kesalahannya. Pada akhir bab, Anda dapat memilih proyeksi untuk peta Anda sendiri.
+  - n: 2
+    en: "3036eded5470"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - mengganti proyeksi sebuah peta dengan mengganti satu kata;
+      - menggambar lingkaran berukuran sama di bola dunia, dan memakainya untuk melihat serta mengukur kesalahan sebuah proyeksi;
+      - menggambar jalur terpendek antara dua tempat, dan memilih proyeksi yang menampilkannya sebagai garis lurus;
+      - menempatkan negara Anda sendiri di tengah peta dunia, dan memperbaiki bentuk yang melewati tepi peta;
+      - memilih proyeksi untuk sebuah pekerjaan berdasarkan kesalahannya yang terukur, dan menemukan zona UTM suatu tempat;
+      - mengenali datum lama, yang menggeser posisi lebih dari seratus meter.
+  - n: 3
+    en: "20162f7deb4c"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch02`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch02). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "b8d44d49cbb5"
+    id: |-
+      ## Pemanasan
+
+      `world.tif` berisi ketinggian daratan dan kedalaman laut, dengan satu sel setiap 0,15 derajat. Beri ketinggian itu warna:
+  - n: 8
+    en: "288c4587cb1e"
+    id: |-
+      Petanya berbentuk persegi panjang, dengan lebar dua kali tingginya. Ini cara paling sederhana untuk menggambar dunia: bujur ke kanan, dan lintang ke atas. Sekarang perintah yang sudah Anda kenal dari Bab 0, `gdalwarp`. `-t_srs` menetapkan proyeksi hasilnya:
+  - n: 11
+    en: "f96af07a51e9"
+    id: |-
+      **Angkanya sama, dan kini petanya berbentuk hati.** Tidak ada bagian Bumi yang hilang. Petanya dipotong sepanjang satu meridian yang melintasi Amerika, dan meridian itu menjadi tepi luarnya.
+
+      | Bagian | Artinya |
+      |---|---|
+      | `+proj=bonne` | nama proyeksinya. PROJ, pustaka yang dipakai GDAL, memiliki lebih dari seratus proyeksi, dan `proj -l` menampilkan daftarnya |
+      | `+lat_1=90` | pengaturan untuk proyeksi ini. Dengan 90, Kutub Utara berada di lekukan bagian atas |
+      | `+lon_0=118` | bujur yang menjadi bagian tengah: Indonesia |
+      | `-ts 900 0` | lebar gambarnya 900 piksel. Angka 0 berarti: hitung tingginya |
+      | `-et 0` | hitung setiap piksel dengan tepat, tanpa interpolasi di antara piksel |
+      | `-wo SAMPLE_STEPS=ALL` | periksa semua posisi saat GDAL mencari bagian Bumi yang diperlukan. Tanpa opsi ini, gambarnya berlubang |
+
+      **Coba sekarang.** Ganti `+proj=bonne +lat_1=90` dengan `+proj=sinu`, `+proj=robin`, atau `+proj=ortho`, lalu bandingkan gambarnya. Bagian-bagian berikutnya memakai perintah yang sama dengan proyeksi lain, dan mengukur hasilnya.
+  - n: 12
+    en: "a704c1bf833f"
+    id: |-
+      ## 1. Setiap peta dunia yang datar memiliki potongan
+
+      Pertama-tama, buat gambar Bumi yang lebih baik. Empat baris pendek memperbesarnya, mewarnainya, menghitung bayangannya, lalu menggabungkan warna dan bayangan:
+  - n: 14
+    en: "ddc2bb4a4503"
+    id: |-
+      `+proj=ortho` menampilkan Bumi seperti yang terlihat dari tempat yang sangat jauh:
+  - n: 17
+    en: "5f7f7f4311aa"
+    id: |-
+      Gambar ini hanya menampilkan setengah Bumi. Di dekat pinggirnya, semuanya dimampatkan: bandingkan Australia dan Tiongkok dengan peta persegi panjang di pemanasan.
+
+      Permukaan bola tidak memiliki tepi. **Peta datar seluruh dunia selalu memiliki tepi**, jadi permukaannya harus dipotong di suatu tempat. Pada peta berbentuk hati, potongannya melintasi Amerika. Pada peta persegi panjang, potongannya melintasi Samudra Pasifik, dari kutub ke kutub.
+  - n: 18
+    en: "a1789cfc9232"
+    id: |-
+      ## 2. Lima puluh lima lingkaran berukuran sama
+
+      Untuk melihat di mana sebuah peta diregangkan, gambarlah di bola dunia bentuk-bentuk yang ukurannya sama di mana-mana. Inilah 55 lingkaran, masing-masing dengan jari-jari 700 km:
+  - n: 20
+    en: "1a397463a8dd"
+    id: |-
+      `st_project(point, distance, direction)` menghitung titik yang berjarak 700 km dari titik pusat ke satu arah, di permukaan Bumi yang melengkung. Kueri itu melakukannya untuk satu arah setiap 5 derajat, dan `makeline` menghubungkan titik-titiknya.
+
+      Tabel itu membuktikan ukurannya. `st_area(geom,1)` mengukur di permukaan Bumi yang melengkung, dan luas setiap lingkaran sekitar 1,54 juta kilometer persegi, baik di khatulistiwa maupun di utara.
+
+      Sekarang gambar lingkaran-lingkaran itu di peta sebagai cincin kuning, lalu hitung dua proyeksinya:
+  - n: 24
+    en: "a8469ff316c0"
+    id: |-
+      **Periksa sebelum lanjut.** Kedua proyeksi itu memiliki kesalahan yang berbeda.
+
+      - **Mercator** (1569) mempertahankan bentuk wilayah kecil. Cincinnya bundar di mana-mana. Ukurannya salah: makin jauh dari khatulistiwa, makin besar semuanya digambar.
+      - **Mollweide** mempertahankan ukuran. Semua cincin mencakup luas yang sama. Bentuknya salah: jauh dari tengah peta, cincin-cincin itu menjadi oval yang miring.
+
+      Tidak ada peta datar yang dapat mempertahankan keduanya di semua tempat. Hanya bola dunia yang mempertahankan semua bentuk **dan** semua ukuran.
+  - n: 25
+    en: "e107414a4d67"
+    id: |-
+      ## 3. Seberapa besar kesalahannya?
+
+      Kesalahan itu dapat diukur. Ambil cincin-cincin di kolom tengah, proyeksikan, lalu hitung luas dan bentuknya. Ada tiga baris, dan bedanya hanya satu kata:
+  - n: 27
+    en: "c12e32faf306"
+    id: |-
+      `area_percent` bernilai 100 jika ukurannya benar. `width_by_height` bernilai 1 jika cincinnya masih bundar.
+
+      | | Ukuran pada 60 derajat | Bentuk pada 60 derajat | Yang dipertahankan |
+      |---|---|---|---|
+      | Mercator | 4 kali terlalu besar | bundar | bentuk |
+      | Mollweide | benar | sepertiga terlalu lebar | ukuran |
+      | `EPSG:4087`, persegi panjang sederhana dari pemanasan | dua kali terlalu besar | lebarnya dua kali tingginya | tidak keduanya |
+
+      Persegi panjang sederhana itu tidak mempertahankan ukuran maupun bentuk. Peta itu tetap berguna, karena bujur dan lintang sebuah sel dapat dihitung langsung dari kolom dan barisnya.
+
+      Peta web di ponsel dan peramban memakai salah satu bentuk Mercator dengan nomor `EPSG:3857`. Pakai garis pantai untuk menghitung luas enam pulau, di Bumi dan di peta seperti itu:
+  - n: 29
+    en: "23b4158616e6"
+    id: |-
+      **Periksa sebelum lanjut.** Di peta web, Britania Raya satu setengah kali lebih besar daripada Sumatra. Di Bumi, Sumatra hampir dua kali lebih besar daripada Britania Raya. Islandia digambar empat kali lebih besar daripada Jawa, padahal sebenarnya lebih kecil.
+
+      Ini menjawab pertanyaan dari Bab 1. Peta web memperbesar negara-negara yang jauh di utara. Indonesia terletak di khatulistiwa dan digambar hampir dalam ukuran sebenarnya, sehingga tampak kecil di samping negara-negara itu. (Garis pantai di sini sangat sederhana, sehingga luasnya hanya perkiraan. Pengaruhnya pada kolom terakhir kecil, karena kedua luas itu dihitung dari garis pantai yang sama.)
+  - n: 30
+    en: "9f3e576c1a59"
+    id: |-
+      ## 4. Jalur terpendek ke Makkah
+
+      Ke arah mana Makkah dari Indonesia? Dan apakah garis lurus di peta adalah jalur terpendek? File `cities.csv` berisi 14 kota. Kueri ini menghitung jalur terpendek di permukaan Bumi yang melengkung untuk setiap kota, dalam 200 langkah:
+  - n: 32
+    en: "d8c63fa36cc9"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `st_azimuth(p,m)` | arah dari satu titik ke titik lain, di sini di permukaan Bumi yang melengkung. 0 adalah utara, 90 timur, 270 barat |
+      | `st_distance(p,m,1)` | jarak di permukaan Bumi yang melengkung, dalam meter |
+      | `distance*i/200` | jarak setiap langkah dari titik awal |
+      | `ruler` | arah garis lurus yang ditarik di peta web. `st_transform(p,3857)` memberikan posisi di peta itu |
+
+      Arahnya berbeda untuk setiap kota, antara 290 dan 295 derajat. Itu sedikit ke utara dari arah barat. Garis lurus di peta web memiliki sudut yang lebih kecil, satu derajat di Kupang dan hampir delapan derajat di Manado. Untuk tempat yang jauh dari khatulistiwa, selisihnya bisa jauh lebih besar, dan contohnya ada di bagian latihan.
+
+      Gambar garis-garis itu di peta, lalu hitung dua proyeksinya, seperti sebelumnya:
+  - n: 36
+    en: "0b379fa04817"
+    id: |-
+      **Periksa sebelum lanjut.** Di peta pertama, jalur terpendek tampak melengkung. Di peta kedua, garis yang sama tampak lurus.
+
+      Proyeksi kedua disebut **gnomonik**. Proyeksi ini menampilkan setiap jalur terpendek sebagai garis lurus (panduan PROJ menyebutnya "approximately", kira-kira, karena Bumi tidak persis berbentuk bola). Kekurangannya ada dua: yang dapat ditampilkan kurang dari setengah Bumi, dan pembesarannya bertambah tanpa batas ke arah tepi. Karena itu, proyeksi ini tidak cocok untuk membandingkan ukuran negara. Pakailah untuk mencari jalur terpendek.
+
+      Di peta Mercator, garis lurus adalah jalur dengan **arah kompas yang tetap**. Kapal dapat mengikutinya tanpa mengubah arah kompas, tetapi jalurnya sedikit lebih panjang daripada jalur terpendek. Karena itulah proyeksi ini berguna untuk navigasi di laut.
+
+      Periksa arahnya dengan cara kedua. Di proyeksi `aeqd`, semua arah dan jarak dari titik pusatnya benar. Tetapkan Jakarta sebagai pusat, dan hitung posisi Makkah:
+  - n: 38
+    en: "55332d88ed70"
+    id: |-
+      Makkah berada 7.176 km ke barat dan 3.349 km ke utara. Dengan teorema Pythagoras, jaraknya 7.919 km, dan sudutnya 295,0 derajat. Kueri sebelumnya memberikan hasil yang sama.
+  - n: 39
+    en: "97fdfa514ab1"
+    id: |-
+      ## 5. Letakkan Indonesia di tengah
+
+      Di sebagian besar peta dunia, Eropa dan Afrika berada di tengah, dan Indonesia di dekat tepi kanan. Itu hanya kebiasaan. `+lon_0=118` mengubahnya. `+proj=eqearth` adalah proyeksi dari tahun 2018 yang mempertahankan ukuran. Proyeksikan garis pantai, dan gambar sebagai bentuk putih:
+  - n: 42
+    en: "06a09c5e17cb"
+    id: |-
+      **Ini kesalahan yang umum.** Kesalahan ini sering terjadi jika bagian tengah peta dipindahkan. Penyebabnya sebagai berikut.
+
+      Peta baru itu dipotong di sisi lain Bumi, pada 118 - 180 = **62 derajat BB**. Garis ini melintasi Amerika Selatan. Tetapi poligon Amerika Selatan tidak ikut dipotong. Sebagian titiknya berada di tepi kiri peta dan sebagian lagi di tepi kanan, dan sisi di antara titik-titik itu melintasi seluruh peta.
+
+      Jadi, potong poligonnya lebih dulu, baru proyeksikan. Ambil bagian di sebelah barat garis itu dan bagian di sebelah timurnya:
+  - n: 45
+    en: "b430e794f3ed"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `buildmbr(-180,-90,-62.001,90,4326)` | kotak dari 180 derajat BB sampai tepat sebelum potongan. Celah yang sangat kecil memisahkan kedua sisinya |
+      | `st_makevalid` | memperbaiki poligon yang memotong dirinya sendiri. Tanpa ini, pemotongannya bisa gagal |
+      | `segmentize --max-length 1` | menambahkan titik di setiap derajat. Tepi yang baru adalah garis sepanjang 180 derajat dengan dua titik. Garis seperti itu tetap lurus, padahal tepi petanya melengkung |
+
+      **Periksa sebelum lanjut.** Samudra Pasifik kini utuh. Jalur dari Indonesia ke Amerika melintasi Samudra Pasifik tampak pendek di peta ini. Di peta dengan Eropa di tengah, Samudra Pasifik terpotong menjadi dua.
+
+      Raster tidak memiliki masalah ini, karena tidak memiliki poligon yang sisinya dapat melintasi peta. Karena itulah `gdalwarp` tidak memerlukan potongan.
+  - n: 46
+    en: "b188aabbd840"
+    id: |-
+      ## 6. Lebih banyak potongan, kesalahan lebih kecil
+
+      Sejauh ini, dunia hanya dipotong di satu tempat. Dengan lebih banyak potongan, setiap bagian menjadi lebih kecil dan tidak terlalu diregangkan. Untuk peta samudra, potongannya melintasi daratan:
+  - n: 49
+    en: "b2eabd5a7610"
+    id: |-
+      J. P. Goode menerbitkan proyeksi ini pada 1925. Semua ukurannya dipertahankan, seperti Mollweide, dan bentuknya jauh lebih baik. Kekurangannya, daratannya terpotong: Australia dan benua Amerika terbagi menjadi beberapa bagian, dan Indonesia hanya tersambung oleh jalur sempit di antara dua bagian.
+
+      Untuk proyeksi berikutnya, permukaan Bumi diproyeksikan ke 20 segitiga, lalu segitiga-segitiga itu dibentangkan menjadi datar. Buckminster Fuller memulai gagasan ini pada 1943. Potongannya sebagian besar melintasi laut. (`SOURCE_EXTRA=100` membaca 100 piksel lebih banyak di setiap sisi. Tanpa opsi ini, Kutub Selatan berlubang.)
+  - n: 52
+    en: "a78543137dcf"
+    id: |-
+      **Periksa sebelum lanjut.** Mulailah dari Indonesia. Asia tersambung dengan Eropa dan Afrika di satu sisi, dan dengan benua Amerika di sisi lain, dengan hanya Selat Bering yang sempit di antaranya. Di peta ini, daratan hampir menjadi satu wilayah yang tersambung. Pulau-pulau Indonesia terletak di antara Asia dan Australia.
+
+      Anda dapat membuat bola dunia kecil dari peta ini. Cetaklah, gunting mengikuti garis luarnya, lipat pada sisi-sisi segitiganya, lalu rekatkan. Bola dunia itu memiliki 20 bidang. (Beberapa segitiga dipotong menjadi dua, agar sepotong daratan tetap utuh. Satukan kedua bagiannya dengan selotip.)
+  - n: 53
+    en: "ebc7f3039c81"
+    id: |-
+      ## 7. Semua samudra dalam satu bagian
+
+      Proyeksi berikutnya kebalikan dari yang terakhir. Potongannya melintasi **daratan**, dan airnya tetap tersambung. Proyeksi ini dinamai menurut Athelstan Spilhaus, seorang ilmuwan kelautan:
+  - n: 56
+    en: "73e1820affab"
+    id: |-
+      **Periksa sebelum lanjut.** Antarktika berada di dekat bagian tengah, dan di sekelilingnya Samudra Atlantik, Samudra Hindia, dan Samudra Pasifik membentuk satu wilayah air yang tersambung.
+
+      Indonesia terletak di antara Samudra Pasifik dan Samudra Hindia, di sebelah utara Australia. Air hangat dari Samudra Pasifik mengalir melalui selat-selatnya ke Samudra Hindia, dan inilah satu-satunya hubungan seperti itu di daerah tropis. Di peta lain, hal ini lebih sulit dilihat. **Jadi, proyeksi juga menentukan hubungan mana yang mudah dilihat.**
+
+      (Daratan di dekat tepi diperbesar tanpa batas, dan di kedua sudut yang hitam PROJ tidak dapat menghitung posisi. Peta ini tidak cocok untuk Tiongkok atau Argentina.)
+  - n: 57
+    en: "e4a0afa7dfcd"
+    id: |-
+      ## 8. Proyeksi mana untuk Indonesia?
+
+      Sebagian besar peta menampilkan kota, pulau, atau negara, bukan seluruh dunia. Untuk menemukan proyeksi yang cocok bagi Indonesia, ujilah beberapa proyeksi dengan cara di bagian 3. Kali ini lingkarannya lebih kecil, dengan jari-jari 20 km, dan ada satu lingkaran setiap dua derajat di seluruh Indonesia:
+  - n: 59
+    en: "7174e00b0931"
+    id: |-
+      `least` dan `most` adalah lingkaran terkecil dan terbesar, dalam persen dari ukuran sebenarnya. `narrowest` dan `widest` adalah lebar dibagi tinggi untuk lingkaran tersempit dan terlebar, dan 1 berarti bundar.
+
+      | Proyeksi | Ukuran di Indonesia | Bentuk | Pakailah untuk |
+      |---|---|---|---|
+      | `EPSG:3857`, peta web | sampai 4,4 persen terlalu besar | baik | peta latar di peramban, bukan untuk pengukuran |
+      | `EPSG:32748`, UTM zona 48 selatan | benar di sekitar Jakarta, **53 persen terlalu besar di Papua** | benar | kota atau kabupaten di zona ini |
+      | `+proj=cea`, proyeksi sama luas pada silinder | benar di mana-mana | paling banyak 4 persen terlalu lebar | luas, kepadatan, statistik seluruh negara |
+      | `+proj=laea` dengan titik pusat di Indonesia | benar di mana-mana | paling banyak 4 persen terlalu sempit | sama seperti di atasnya, dan peta umum |
+
+      Ada dua hasil yang penting.
+
+      **Kesalahan peta web kecil di Indonesia,** karena negara ini terletak di sepanjang khatulistiwa. Peta web Norwegia membuat luasnya 3 sampai 9 kali terlalu besar, sedangkan peta web Indonesia paling banyak 4 persen.
+
+      **Satu zona UTM tidak cocok untuk seluruh negara sebesar ini.** Lebar satu zona 6 derajat, dan Indonesia membentang dari zona 46 sampai zona 54. Di dalam zonanya, kesalahan UTM sangat kecil. Jauh di luar zona itu, kesalahannya besar, dan tidak ada peringatan. Untuk menemukan zona suatu tempat, bagilah bujurnya dengan 6 derajat:
+  - n: 61
+    en: "2b442024b0d2"
+    id: |-
+      **Tentukan dulu apa yang harus benar, baru pilih proyeksinya.**
+
+      | Yang harus benar | Pilih | Contohnya |
+      |---|---|---|
+      | Luas: hutan, sawah, penduduk per km² | proyeksi **sama luas** | `cea`, `laea`, `eqearth`, `moll` |
+      | Sudut dan bentuk wilayah kecil, jarak pendek | proyeksi **konform** | zona UTM tempat itu |
+      | Jarak dan arah dari **satu** tempat | `aeqd`, dengan tempat itu sebagai pusat | menara radio, bandara, episentrum gempa |
+      | Jalur terpendek sebagai garis lurus | `gnom` | penerbangan, jalur ke Makkah |
+      | Sebuah angka, tanpa gambar | **tidak ada**. Ukurlah di permukaan Bumi yang melengkung | `st_area(geom,1)`, `st_distance(a,b,1)` |
+
+      Baris terakhir sering dilupakan. Jika Anda hanya memerlukan sebuah angka, Anda tidak memerlukan proyeksi.
+  - n: 62
+    en: "ab0145a87085"
+    id: |-
+      ## 9. Datum lama menggeser posisi 168 meter
+
+      Bujur dan lintang saja tidak menentukan sebuah tempat. Keduanya juga memerlukan **datum**. Monumen Nasional di Jakarta, Monas, berada pada 106,8272 BT dan 6,1754 LS. Misalkan Anda membaca angka yang sama dari peta lama dengan datum **Batavia**. Di mana titik itu di peta masa kini?
+  - n: 64
+    en: "9a3d4bf7a726"
+    id: |-
+      Titik itu bergeser **168 meter**, terutama ke timur.
+
+      Bujur dan lintang adalah sudut, dan keduanya diukur pada elipsoid, yaitu model sederhana dari bentuk Bumi. **Datum** menyatakan elipsoid mana yang dipakai, dan bagaimana elipsoid itu ditempatkan. Sebelum ada satelit, setiap wilayah memilih elipsoid yang paling cocok untuk wilayah itu, dan mengikatnya pada sebuah titik di sana. Batavia adalah nama lama Jakarta, dan bujur observatoriumnya adalah salah satu angka yang mendefinisikan datum ini. Datum global masa kini memakai elipsoid yang berpusat di pusat Bumi. Nama-nama lain dalam tabel adalah datum Indonesia yang lebih baru: ID74 berselisih 27 m, dan untuk dua yang terbaru selisihnya terlalu kecil untuk berpengaruh pada peta.
+
+      PROJ dapat melakukan konversi antardatum, dan melaporkan seberapa teliti setiap konversi:
+  - n: 66
+    en: "970e4932ed62"
+    id: |-
+      **Periksa sebelum lanjut.** Ada beberapa konversi, masing-masing dengan ketelitian dan wilayahnya. Yang pertama dibuat untuk Bali, Jawa, dan Sumatra bagian barat, dengan ketelitian sekitar 6 m. Yang terakhir disebut ***ballpark***, yang berarti perkiraan kasar. PROJ memakainya jika tidak memiliki parameter untuk konversi itu, dan angkanya dibiarkan apa adanya.
+
+      Jadi, jika sebuah layer bergeser sekitar 50 sampai 300 meter dari layer lain, selalu ke arah yang sama, penyebabnya mungkin datum yang salah atau tidak dicatat, bukan survei yang buruk. Tetapkan datum yang benar dengan `-s_srs` atau `gdal raster edit --crs`, dan kedua layer akan cocok. Koleksi di [Bab 0](00-one-command-one-file.ipynb) memuat kasus ini.
+  - n: 67
+    en: "3de805218e4b"
+    id: |-
+      ## Coba sendiri
+
+      - **Titik pusat lain.** Ganti `+lon_0` di pemanasan dengan bujur tempat Anda. Pada bujur mana potongannya paling sedikit melintasi daratan?
+      - **Jarak yang jauh.** Di bagian 4, ambil New York (-74.0, 40.7) sebagai pengganti 14 kota itu. Jalur terpendek ke Makkah berawal ke arah timur laut, sedangkan garis lurus di peta web menunjuk sedikit ke selatan dari arah timur. Mengapa?
+      - **Proyeksi lain.** Coba `+proj=peirce_q`, `+proj=healpix`, atau `+proj=isea` di bagian 6. Peta mana yang dapat disusun berulang tanpa celah?
+      - **Selatan di atas.** Utara di bagian atas peta hanyalah kebiasaan. `+proj=eqearth +lon_0=118 +axis=wsu` meletakkan selatan di atas.
+      - **Pulau Anda sendiri.** Buat lingkaran-lingkaran dari bagian 8 hanya untuk pulau Anda, dan temukan proyeksi dengan kesalahan terkecil.
+  - n: 68
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 70
+    en: "25b7a0bcddd1"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | Pita lebar melintasi seluruh peta | Ada bentuk yang melewati garis potong peta baru | Potong dulu di garis itu, baru proyeksikan, seperti di bagian 5 |
+      | Lubang atau sudut yang hilang pada proyeksi dengan beberapa potongan | `gdalwarp` memperkirakan bagian Bumi yang diperlukannya, dan sebagian terlewat | `-et 0 -wo SAMPLE_STEPS=ALL` |
+      | `reproject` menampilkan galat tentang datum atau sumber yang tidak dikenal | Teks seperti `+proj=merc` tidak memuat datum | Tambahkan `+datum=WGS84` |
+      | Gambar yang luar biasa tinggi | Di peta Mercator, letak kutub di jarak tak terhingga | Tentukan jendelanya dengan `-te` |
+      | `No transform operation found`, atau `inf` | Proyeksi itu tidak dapat menampilkan tempat tersebut, misalnya sisi lain Bumi dengan `gnom` | Titik pusat lain, atau proyeksi lain |
+      | Dua layer berselisih 50 sampai 300 m | Dua datum | Cari tahu datum lamanya, dan tetapkan sebagai sumber |
+  - n: 71
+    en: "e768cdd3132f"
+    id: |-
+      ## Selanjutnya
+
+      Kini Anda dapat memilih proyeksi dan mengukur kesalahannya. Alat yang sama dapat dipakai untuk langit, karena posisi bintang juga dinyatakan dengan dua sudut. [Bab 3: Peta langit malam](03-maps-of-the-night-sky.ipynb) membuat peta bintang.
+
+      Relief: C. Amante and B. W. Eakins, ETOPO1 1 Arc-Minute Global Relief Model, NOAA Technical Memorandum NESDIS NGDC-24, 2009, [doi:10.7289/V5C8276M](https://doi.org/10.7289/V5C8276M). Garis pantai: [Natural Earth](https://www.naturalearthdata.com/), di domain publik. Proyeksi: [PROJ](https://proj.org/en/stable/operations/projections/index.html).

@@ -1,0 +1,315 @@
+# Bab 5, edisi Bahasa Indonesia. Build: python tools/i18n.py build 5
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch05.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 5
+source: en/05-storm-tracks-from-points.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"The storms of 2023 as bright bands on black, in two belts north and south of an empty equator. The hottest colours are in the east Pacific and the Atlantic, the west Pacific and the southern Indian Ocean.\"": "#| fig-alt: \"Badai tahun 2023 sebagai pita-pita terang dengan latar hitam, dalam dua jalur di utara dan selatan khatulistiwa yang kosong. Warna untuk angin terkuat ada di Pasifik timur dan Atlantik, Pasifik barat, dan Samudra Hindia selatan.\""
+  "#| fig-alt: \"World map with pale yellow storm tracks. Hundreds of straight horizontal lines run across the whole map from the left edge to the right edge, over Africa, Asia and America.\"": "#| fig-alt: \"Peta dunia dengan lintasan badai berwarna kuning pucat. Ratusan garis lurus mendatar melintasi seluruh peta dari tepi kiri ke tepi kanan, di atas Afrika, Asia, dan Amerika.\""
+  "#| fig-alt: \"World map centred on the Pacific with nearly 300,000 short coloured lines. A dense orange and pale yellow cloud lies east of the Philippines, others off Mexico and in the North Atlantic. South of the equator a belt runs from Madagascar past Australia into the Pacific. The equator itself is an empty strip, and so is most of the sea around South America.\"": "#| fig-alt: \"Peta dunia yang berpusat di Pasifik dengan hampir 300.000 garis pendek berwarna. Kumpulan rapat garis jingga dan kuning pucat terletak di sebelah timur Filipina, dan kumpulan lain di lepas pantai Meksiko dan di Atlantik Utara. Di selatan khatulistiwa, sebuah jalur membentang dari Madagaskar melewati Australia sampai ke Pasifik. Khatulistiwa sendiri berupa jalur kosong, demikian juga sebagian besar laut di sekitar Amerika Selatan.\""
+  "#| fig-alt: \"The same world map in shades of grey. The brightest areas are still the sea east of the Philippines and the sea off Mexico, and the weak parts of the tracks are dark.\"": "#| fig-alt: \"Peta dunia yang sama dalam tingkat keabuan. Daerah yang paling terang tetap laut di sebelah timur Filipina dan laut di lepas pantai Meksiko, dan bagian lintasan yang lemah tampak gelap.\""
+  "#| fig-alt: \"Indonesia in light grey on a dark map, with storm tracks above and below it. A dense weave of blue, pink, orange and pale yellow lines fills the upper right, over the Philippines, and the lower part, off Australia. Between them the tracks leave a wide empty band in which the islands lie. One short line reaches Singapore.\"": "#| fig-alt: \"Indonesia berwarna abu-abu muda di peta yang gelap, dengan lintasan badai di atas dan di bawahnya. Garis-garis biru, merah muda, jingga, dan kuning pucat yang rapat memenuhi kanan atas, di atas Filipina, dan bagian bawah, di lepas pantai Australia. Di antara keduanya ada jalur lebar yang kosong, tempat kepulauan itu terletak. Satu garis pendek mencapai Singapura.\""
+  "#| fig-alt: \"A density map on a dark background, centred on the Pacific. The brightest spot lies off the west coast of Mexico, and a larger bright area stretches from the South China Sea past the Philippines into the Pacific. The belts of the Southern Hemisphere are fainter, and the equator is dark.\"": "#| fig-alt: \"Peta kerapatan dengan latar gelap, berpusat di Pasifik. Titik paling terang terletak di lepas pantai barat Meksiko, dan daerah terang yang lebih luas membentang dari Laut Cina Selatan melewati Filipina sampai ke Pasifik. Jalur-jalur di belahan bumi selatan lebih redup, dan khatulistiwa gelap.\""
+  "#| fig-alt: \"The months run from left to right and latitude from bottom to top, with a line at the equator. Above the equator a bright arch rises from May, is brightest from August to October, and falls towards December. Below the equator a second bright area runs from December to April. A dark strip along the equator separates them.\"": "#| fig-alt: \"Bulan berurutan dari kiri ke kanan dan lintang dari bawah ke atas, dengan sebuah garis di khatulistiwa. Di atas khatulistiwa, sebuah busur terang naik mulai Mei, paling terang dari Agustus sampai Oktober, lalu turun menjelang Desember. Di bawah khatulistiwa, daerah terang kedua membentang dari Desember sampai April. Jalur gelap di sepanjang khatulistiwa memisahkan keduanya.\""
+  "#| fig-alt: \"Thousands of curves start from one point in the middle. The yellow ones, of the Northern Hemisphere, go left and upwards, and many bend over to the right. The blue ones, of the Southern Hemisphere, go down, to the left and to the right.\"": "#| fig-alt: \"Ribuan kurva mulai dari satu titik di tengah. Yang kuning, dari belahan bumi utara, mengarah ke kiri dan ke atas, dan banyak yang berbelok ke kanan. Yang biru, dari belahan bumi selatan, mengarah ke bawah, ke kiri, dan ke kanan.\""
+  "# The tracks must be as long as the sum of their steps: the points were joined in the right order": "# Panjang lintasan harus sama dengan jumlah langkah-langkahnya: titik-titiknya disambung dalam urutan yang benar"
+cells:
+  - n: 0
+    en: "873932b9c1fa"
+    id: |-
+      ---
+      title: "Bab 5: Lintasan badai dari titik"
+      glance:
+        story: "Bagian II, Lintasan. Sampai di sini, setiap titik dipakai sendiri-sendiri: sebuah kota, sebuah bintang, sebuah gempa bumi. Titik-titik sebuah badai saling berhubungan, dan urutan waktunya penting"
+        build: "Peta dunia berisi siklon tropis selama 44 tahun, peta lintasannya di sekitar Indonesia, gambar badai menurut hari dalam setahun dan lintang, dan semua badai yang digeser ke titik awal yang sama"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Ruang kosong sekitar 250 MB"
+        time: "Perintah-perintahnya memerlukan kurang dari dua menit saat diuji, termasuk unduhan sebesar 22 MB"
+        level: "Menengah; window function dalam SQL diperkenalkan langkah demi langkah"
+      ---
+  - n: 1
+    en: "f764fcdfac66"
+    id: |-
+      # Bab 5: Lintasan badai dari titik
+
+      Siklon tropis disimpan sebagai daftar titik, satu titik setiap tiga jam. Sebuah baris tabel hanya berisi tempat dan waktunya sendiri. Lintasan, kecepatan, dan umur badai diperoleh dengan membandingkan baris-baris itu, dan peta yang hanya berisi titik tidak menampilkan satu pun darinya.
+
+      SQL memiliki cara untuk ini: **window function** memberi sebuah baris nilai dari baris-baris sebelumnya. Dengan cara ini, tabel titik menjadi tabel lintasan. Bab ini melakukannya untuk setiap badai yang tercatat selama 44 tahun, lalu menggambarnya dengan lima cara yang berbeda.
+  - n: 2
+    en: "0dfa2716fa67"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - menyambung titik menjadi garis dalam urutan yang benar, satu garis untuk setiap badai;
+      - mengenali garis yang melintasi garis tanggal, dan memperbaikinya dengan dua cara;
+      - memakai nilai dari baris-baris sebelumnya dalam sebuah baris, dengan `lag`, `sum`, dan `over`;
+      - menjumlahkan ribuan bentuk yang bertumpang tindih menjadi satu raster;
+      - menggeser bentuk ke titik awal yang sama untuk membandingkan polanya;
+      - menguji apakah warna sebuah peta mempertahankan urutan datanya;
+      - menguji sebuah hasil terhadap rekor dunia yang telah diterbitkan.
+  - n: 3
+    en: "9a05fcc96a6f"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch05`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch05). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "385661c92992"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). File `season.csv` berisi semua posisi badai pada tahun 2023, sebagian kecil dari arsip di bagian 1 (ledger L41). Setiap baris berisi nama badai, waktu, angin `kt` dalam knot, dan posisinya:
+  - n: 8
+    en: "b6295afae1e9"
+    id: |-
+      `make-point` mengubah baris-baris tabel menjadi titik, dan `--dst-crs` menetapkan sistem koordinatnya: angka-angkanya adalah bujur dan lintang. `grid maximum` memberi setiap sel angin terkuat dalam jarak dua derajat.
+
+      Gambar itu tampak seperti menampilkan lintasan badai, tetapi di dalamnya tidak ada garis. Titik-titiknya hanya berdekatan. Pilih satu badai, lalu lihat baris-baris pertamanya:
+  - n: 10
+    en: "dad31cf09b6a"
+    id: |-
+      **Periksa sebelum lanjut.** Setiap baris memiliki tempat dan waktu, dan tidak ada isinya yang menunjukkan baris mana yang berikutnya. Itulah pokok bahasan bab ini. (Freddy muncul lagi di bagian 9, karena badai ini mencatat sebuah rekor.)
+  - n: 11
+    en: "1f85ab2594ba"
+    id: |-
+      ## 1. Semua badai sejak 1980
+
+      [IBTrACS](https://www.ncei.noaa.gov/products/international-best-track-archive) adalah arsip yang dikelola NOAA. Arsip ini menggabungkan catatan dari dinas cuaca di seluruh dunia, dan boleh dipakai serta disebarkan tanpa batasan (ledger L41). Titik-titik sejak 1980 berupa shapefile dalam sebuah zip sebesar 20 MB. Baris pertama membacanya dari web dan hanya mengambil yang diperlukan bab ini:
+  - n: 13
+    en: "00dce921aca7"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `sid` | pengenal sebuah badai. Nama badai dipakai lagi pada tahun-tahun berikutnya, sehingga nama tidak dapat menjadi pengenal |
+      | `usa_wind kt` | angin berkelanjutan tertinggi dalam knot, menurut badan-badan Amerika Serikat, dirata-ratakan selama satu menit (ledger L42). Satu knot adalah 1,852 km/jam |
+      | `track_type='main'` | tidak menyertakan lintasan samping yang pendek, dan badai terbaru yang catatannya masih sementara (ledger L42) |
+      | `iso_time<'2024'` | 44 tahun penuh. Data yang lebih baru masih diperiksa |
+      | `'IBTrACS.since1980...'` | nama layernya mengandung titik, sehingga memerlukan tanda kutip. SQLite menerima tanda kutip tunggal, sehingga tanda kutip ganda dapat dipakai untuk shell |
+
+      **Mengapa anginnya dari satu badan saja?** Sebagian besar dinas merata-ratakan angin selama sepuluh menit, dan angka-angkanya tidak dapat begitu saja dikonversi dari yang satu ke yang lain (ledger L42). Satu kolom dengan satu metode lebih baik daripada campuran. Namun, kolom ini memiliki nilai yang kosong:
+  - n: 15
+    en: "8bebf607f11e"
+    id: |-
+      Ini Seroja, yang terbentuk di dekat Timor pada April 2021. Posisi-posisi pertamanya tidak memiliki angin, lalu ada satu nilai setiap tiga jam. Sebagian besar badan melapor setiap enam jam, dan arsip ini menghitung posisi di antaranya (ledger L42).
+
+      **Periksa sebelum lanjut.** Satu baris saja tidak menunjukkan dari mana badai itu datang. Baris ke-8 baru bermakna jika dibaca bersama baris ke-7.
+  - n: 16
+    en: "922847754b07"
+    id: |-
+      ## 2. Satu garis untuk setiap badai
+
+      `makeline` menyambung titik menjadi garis, dan `group by sid` membuat satu garis untuk setiap badai. Titik-titiknya harus masuk menurut urutan waktu, sehingga sebuah subkueri mengurutkannya lebih dulu:
+  - n: 19
+    en: "40ba01a62cdf"
+    id: |-
+      `having count(*)>1` membuang beberapa badai yang hanya memiliki satu posisi, yang tidak dapat menjadi garis.
+
+      **Periksa sebelum lanjut.** Lintasannya ada, dan ada juga ratusan garis lurus yang melintasi seluruh peta. Badai yang melewati 180 derajat memiliki satu titik di 179 dan titik berikutnya di -179. Langkah yang sebenarnya sepanjang dua derajat, sedangkan garisnya menempuh 358 derajat ke arah sebaliknya.
+
+      Untuk menemukan langkah tempat hal ini terjadi, sebuah baris memerlukan nilai dari baris sebelumnya. Inilah `lag`:
+  - n: 21
+    en: "718cb012f72f"
+    id: |-
+      Baca dari dalam ke luar:
+
+      - `lag(st_x(geom))` adalah bujur dari baris sebelumnya;
+      - `over (...)` menetapkan arti "sebelumnya". `partition by sid` memperlakukan setiap badai secara terpisah, dan `order by utc` mengurutkan menurut waktu;
+      - jadi `step` adalah perubahan bujur dalam tiga jam. Tidak ada badai yang bergerak 180 derajat dalam waktu itu, sehingga langkah yang lebih besar adalah kesalahan di garis tanggal.
+  - n: 22
+    en: "7471bbda36f3"
+    id: |-
+      ## 3. Memotong garis, atau melanjutkan bujur
+
+      Ada dua perbaikan yang baik, untuk dua tujuan.
+
+      **Potong garis di 180 derajat** jika hasilnya akan diberikan kepada orang lain atau dipakai di peta web. `-wrapdateline` melakukannya untuk rasi bintang di Bab 3, dan bekerja juga di sini:
+  - n: 24
+    en: "76f1ec7ee2ea"
+    id: |-
+      **Lanjutkan bujur melewati 180** jika Anda ingin terus menghitung: 179, 181, 183. Badai seperti itu sama sekali tidak terputus. Baris berikutnya memulai setiap badai di antara 25 dan 385 derajat, lalu menjumlahkan langkah-langkah yang sebenarnya:
+  - n: 26
+    en: "ddb412b16521"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `mod(step+540,360)-180` | membawa setiap langkah ke rentang dari -180 sampai 180. Langkah -358 menjadi 2 |
+      | `coalesce(a, b)` | mengambil `b` jika `a` kosong. Baris pertama sebuah badai tidak memiliki baris sebelumnya, sehingga yang diambil adalah bujurnya sendiri, dihitung mulai dari 25 |
+      | `sum(dx) over (...)` | jumlah kumulatif: titik awal ditambah semua langkah sampai di situ. Dengan `order by`, sebuah window mencakup baris pertama sampai baris yang sedang dihitung |
+
+      Mengapa 25? Tepi kiri dan kanan peta akan berada di bujur ini, yang melewati Afrika, tempat yang sangat jarang dilewati badai. Pasifik tetap utuh.
+
+      **Apakah hasilnya benar?** Kedua perbaikan seharusnya memberikan panjang lintasan yang sama, dan keduanya seharusnya jauh lebih pendek daripada versi yang salah:
+  - n: 28
+    en: "fbc6d39fd424"
+    id: |-
+      **Periksa sebelum lanjut.** Sekitar setengah dari panjang di peta pertama adalah kesalahan. Kedua perbaikan itu cocok, selain pembulatan koordinat dalam GeoJSON, dan jumlah badai yang dipotong sama dengan jumlah yang ditemukan `lag`.
+  - n: 29
+    en: "aa43a3ae1ff3"
+    id: |-
+      ## 4. Setiap langkah dengan anginnya sendiri
+
+      Satu garis untuk setiap badai hanya memiliki satu warna. Untuk menunjukkan bagaimana angin sebuah badai menguat dan melemah, buat satu garis untuk **setiap langkah**, dari titik sebelumnya ke titik ini, dengan angin di ujungnya:
+  - n: 32
+    en: "f2f8825601d7"
+    id: |-
+      `lag` juga bekerja untuk geometri: `before` adalah titik sebelumnya. Daratan digambar dua kali, yang kedua digeser 360 derajat, karena peta ini membentang dari 25 sampai 385.
+
+      Warnanya mengikuti skala Saffir-Simpson yang dipakai arsip ini (ledger L42):
+
+      | Warna | Angin dalam knot | Nama |
+      |---|---|---|
+      | biru keabu-abuan tua | di bawah 34, atau tidak dicantumkan | depresi |
+      | biru | 34 sampai 63 | badai tropis |
+      | merah muda | 64 sampai 95 | kategori 1 dan 2 |
+      | jingga | 96 sampai 136 | kategori 3 dan 4 |
+      | kuning pucat | 137 ke atas | kategori 5 |
+
+      **Mengapa bukan merah untuk yang terkuat?** Angin adalah besaran, sehingga warnanya memiliki urutan, dan orang lebih mudah mengenali urutan dari terang-gelapnya warna daripada dari ronanya (ledger L49). Karena itu, di peta yang gelap, badai terkuat harus memiliki warna yang **paling terang**. Merah lebih gelap daripada kuning, dan garis merah akan sulit terlihat di latar yang gelap. GDAL dapat mengujinya. Baris ini mengubah gambarnya menjadi tingkat keabuan, dengan bobot untuk merah, hijau, dan biru yang mendekati terang yang dilihat mata:
+  - n: 35
+    en: "c2228d877746"
+    id: |-
+      Bagian yang kuat tetap yang terang. Peta yang lulus uji ini juga dapat dibaca dalam cetakan hitam putih, dan oleh pembaca yang tidak dapat membedakan merah dan hijau.
+
+      **Periksa sebelum lanjut.** Dua hal di gambar ini berasal dari pencatatan, bukan dari cuaca.
+
+      - Jauh di utara Pasifik, banyak lintasan berhenti di satu garis lurus. Garis itu adalah meridian 180. Dokumentasinya memperingatkan adanya perbedaan besar di sana, karena badan yang bertanggung jawab berganti (ledger L43).
+      - Beberapa lintasan berakhir dengan ruas yang persis mendatar. Ruas itu ada dalam datanya: beberapa laporan memakai lintang yang sama sampai akhir (ledger L43).
+
+      Hal yang ketiga berasal dari cuaca. Di sepanjang khatulistiwa ada jalur kosong, dan Indonesia terletak di dalamnya.
+  - n: 36
+    en: "77c77b35b838"
+    id: |-
+      ## 5. Lintasan badai di sekitar Indonesia
+
+      Ambil garis luar Indonesia, seperti di Bab 1, lalu gambar langkah-langkah yang sama dengan skala yang lebih besar:
+  - n: 39
+    en: "144105cec5c0"
+    id: |-
+      **Periksa sebelum lanjut.** Sangat sedikit badai yang mencapai kepulauan ini. Siklon memerlukan rotasi Bumi untuk mulai berputar, melalui gaya Coriolis, dan di dekat khatulistiwa gaya itu terlalu kecil. Hong Kong Observatory menyebutkan 5 derajat sebagai batas yang di dalamnya siklon hampir tidak pernah terbentuk (ledger L44).
+
+      Ada pengecualian. Badai mana yang paling dekat dengan khatulistiwa?
+  - n: 41
+    en: "cfefe6550df1"
+    id: |-
+      Yang kedua adalah Vamei, garis tunggal di dekat Singapura dalam gambar. Vamei tercatat sebagai yang pertama terbentuk sedekat itu dengan khatulistiwa (ledger L44). Badai tanpa nama di baris pertama terjadi setelahnya, di Samudra Hindia.
+
+      Kueri ini memakai kemampuan khusus SQLite. Dengan `min()` dan sebuah `group by`, kolom-kolom lain, di sini `utc`, `kt`, dan bujurnya, diambil dari baris yang berisi nilai minimum. Sebagian besar basis data lain tidak menerima kueri seperti itu.
+
+      Lalu, badai mana yang datang sampai sekitar satu derajat dari daratan Indonesia, dengan kekuatan badai?
+  - n: 43
+    en: "a6c12a5fed3b"
+    id: |-
+      **Periksa sebelum lanjut.** Empat belas dalam 44 tahun, dan sepuluh di antaranya pada bulan April. Semuanya kecuali Vamei datang ke tenggara, antara Sumba dan Papua. Setiap baris menunjukkan saat badai itu paling dekat. Jaraknya kasar: dihitung dari derajat, dan sampai ke garis pantai yang disederhanakan.
+
+      **Daftar ini juga terlalu pendek.** Cempaka, di lepas pantai selatan Jawa pada November 2017, tidak ada. Arsip ini memiliki lintasannya, tetapi kolom yang dipakai di sini sama sekali tidak berisi anginnya, sehingga `kt>=34` membuangnya tanpa pesan. Syarat pada kolom yang memiliki nilai kosong juga membuang baris yang nilainya kosong. Badai juga dapat menimbulkan kerusakan besar dengan hujannya dari jauh, dan daftar ini tidak berisi apa pun tentang hujan.
+  - n: 44
+    en: "68c1c98c8e95"
+    id: |-
+      ## 6. Berapa banyak badai yang lewat di sini?
+
+      Di tempat banyak garis bertumpuk, peta garis tidak dapat dibaca. Hitunglah garis-garis itu. Setiap badai mendapat **jalur yang lebar** di sepanjang lintasannya, satu derajat ke setiap sisi, dan GDAL menghitung berapa banyak jalur yang menutupi setiap tempat:
+  - n: 47
+    en: "294f22bcaaf0"
+    id: |-
+      `gdal_rasterize -add` adalah perintah dari Bab 4, kini dengan area, bukan titik. Dalam `brush.txt` pun, terangnya warna naik secara merata mengikuti angkanya, sehingga selisih angka yang sama tampak sebagai selisih yang sama di gambar (ledger L49). Badai yang lintasannya melingkar tetap dihitung satu kali, karena *buffer*-nya satu bentuk. Jadi, angka di sebuah sel adalah jumlah badai yang pusatnya lewat dalam jarak satu derajat, selama 44 tahun, di antara badai yang pernah mencapai kekuatan badai.
+
+      **`edit --nodata none ! materialize`** ditulis sebelum `resize` karena ada alasannya. Nilai nol dalam raster ditandai sebagai "tanpa data", dan `resize` tidak akan mencampur nilai dengan sel-sel itu. Akibatnya, tepinya menjadi kotak-kotak (ledger L45).
+
+      Baca raster di tiga tempat, di sini Manila, Kupang, dan Jakarta:
+  - n: 49
+    en: "77008ac8e584"
+    id: |-
+      **Periksa sebelum lanjut.** Lebih dari satu badai per tahun untuk Manila, satu setiap empat tahun untuk Kupang, dan tidak ada untuk Jakarta. Angka tertinggi di seluruh peta tidak berada di Asia atau Karibia. Letaknya di lepas pantai barat Meksiko, di sekitar 16 derajat LU dan 108 derajat BB, dengan 145 badai.
+  - n: 50
+    en: "e32d74d4b120"
+    id: |-
+      ## 7. Badai menurut hari dalam setahun
+
+      Bab 4 memakai waktu pada sumbu x. Di sini, sumbu x adalah **hari dalam setahun**, sehingga ke-44 tahun itu digambar bertumpuk. Sumbu y adalah lintang:
+  - n: 53
+    en: "52e78bde07af"
+    id: |-
+      Lebar sel gridnya tiga hari dan tingginya satu derajat, dan satu titik ditambahkan untuk setiap tiga jam dari setiap badai. Baris ketiga menggambar khatulistiwa dan tanggal satu setiap bulan ke dalam gambar yang sudah jadi.
+
+      **Periksa sebelum lanjut.** Musim badai di kedua belahan bumi terjadi pada waktu yang berbeda. Musim di utara dimulai pada Mei dan mencapai puncaknya pada Agustus dan September, sedangkan musim di selatan berlangsung dari Desember sampai April. Di utara, badai tidak pernah berhenti sepenuhnya. Jalur gelap di sepanjang khatulistiwa juga tampak lagi, di gambar yang tidak berisi peta.
+  - n: 54
+    en: "dcd64a91edb8"
+    id: |-
+      ## 8. Semua badai dari satu titik
+
+      Setiap badai mulai di tempat yang berbeda, sehingga bentuk lintasannya sulit dibandingkan. Jadi, geser lintasannya. `st_translate` menggeser setiap lintasan sebesar titik pertamanya sendiri, dan ke-3.807 badai mulai di tempat yang sama, di tengah gambar:
+  - n: 57
+    en: "75ef13ed36c5"
+    id: |-
+      **Periksa sebelum lanjut.** Badai berwarna kuning mulai di utara khatulistiwa, dan yang biru di selatannya. Keduanya mula-mula bergerak ke kiri, ke arah barat. Lalu keduanya berbelok menjauhi khatulistiwa, ke atas atau ke bawah, dan banyak yang berbalik ke arah timur. Di gambar ini tidak ada garis pantai, negara, atau tanggal, hanya bentuk gerakannya, dan bentuk itu hampir sama untuk taifun dan untuk hurikan di Atlantik.
+
+      Berapa banyak badai yang mengikuti aturan itu?
+  - n: 59
+    en: "e3949c681c64"
+    id: |-
+      Hampir semuanya berakhir lebih jauh dari khatulistiwa daripada saat mulai, dan tidak satu pun yang melintasinya. Belokan ke timur kurang berlaku umum: sebagian besar badai di utara, dan sekitar setengah dari badai di selatan, tetap berakhir lebih ke barat daripada saat mulai.
+  - n: 60
+    en: "99cb09594b87"
+    id: |-
+      ## 9. Jarak terjauh dan umur terpanjang
+
+      Lintasan dapat diukur. Angka 1 terakhir dalam `st_length(..., 1)` memberikan panjang dalam meter di elipsoid. World Meteorological Organization (WMO) hanya menghitung waktu dengan kekuatan badai, sehingga baris ini mengambil setiap badai dari posisi pertama sampai posisi terakhirnya dengan 34 knot atau lebih:
+  - n: 62
+    en: "939f7efcc4f8"
+    id: |-
+      `over (partition by sid)` tanpa `order by` memakai **seluruh** badai. Setiap baris mendapat waktu pertama dan waktu terakhir saat badainya kuat, dan `where` di luarnya memakai kedua waktu itu.
+
+      **Apakah hasilnya benar?** Pada 2024, sebuah komite WMO menetapkan kedua rekor ini (ledger L46):
+
+      | | Bab ini | WMO |
+      |---|---|---|
+      | John, 1994, jarak terjauh | 13.214 km dalam 29,5 hari | 13.159 km dalam 29,75 hari |
+      | Freddy, 2023, umur terpanjang | 12.726 km dalam 34,8 hari | 12.785 km dalam 36,0 hari |
+
+      Selisih jaraknya kurang dari setengah persen. Selisih harinya sedikit lebih besar. WMO hanya menerima pengamatan dengan kekuatan badai, sedangkan baris ini juga menyertakan masa yang lebih lemah di antaranya, dan komite itu memakai catatan dari beberapa badan. Urutannya sama: John menempuh jarak lebih jauh, dan Freddy bertahan lebih lama.
+  - n: 63
+    en: "5e8b89e6d9d0"
+    id: |-
+      ## 10. Satu file untuk setiap samudra
+
+      Baris untuk pekerjaan sehari-hari. Seorang rekan memerlukan satu samudra, bukan seluruh dunia. `partition` membagi sebuah layer menurut nilai sebuah kolom, dan membuat sendiri folder-foldernya:
+  - n: 65
+    en: "6feeb0632ce6"
+    id: |-
+      Hasilnya satu file untuk setiap nilai, misalnya `basins/fix/basin=SI/part_0000000001.gpkg` untuk Samudra Hindia Selatan. Cara memberi nama folder seperti ini disebut `hive`. Dengan `--scheme flat`, semua file masuk ke satu folder.
+
+      Jumlah badai di kolom terakhir lebih besar daripada total di bagian 1. Badai yang berpindah ke samudra lain memiliki posisi di keduanya.
+  - n: 66
+    en: "d6f37c4c488a"
+    id: |-
+      ## Coba sendiri
+
+      - **Satu tahun.** Gambar peta dari bagian 4 untuk satu tahun saja, dengan `where utc>='2021' and utc<'2022'` setelah `from step`.
+      - **Warna menurut samudra.** Warnai gambar dari bagian 8 menurut samudra. Layer `fix` memiliki kolom `basin`, dan baris-baris di bagian 3 dapat menyalinnya.
+      - **Jalur yang lebih sempit.** Ganti angka 1 dalam `st_buffer(geom,1,6)` dengan 0.5, lalu baca lagi nilai untuk Manila. Apakah angkanya menjadi setengahnya?
+      - **Badai saat ini.** Ganti `since1980` dengan `ACTIVE` di kedua tempat pada baris pertama, dan hapus `where`.
+  - n: 67
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 69
+    en: "d0411420d82d"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | `incomplete input` | `order by` di dalam kurung `makeline(...)`. GDAL 3.12.3 memotong kuerinya di situ (ledger L47) | Urutkan dalam subkueri, seperti di bagian 2 |
+      | Garis yang bolak-balik | Titik-titiknya disambung dalam urutan yang salah | Kueri di dalamnya memerlukan `order by sid, utc` |
+      | Garis mendatar melintasi peta | Langkah lebih dari 180 derajat | Bagian 3 |
+      | Sebuah badai tidak ada | Anginnya kosong, dan `kt>=34` tidak menyertakan nilai kosong | `where kt>=34 or kt is null` |
+      | Baris pertama berhenti dengan galat | Koneksi ke server terputus | Unduh zip-nya dengan peramban, lalu tulis `/vsizip/` dan nama filenya sebagai pengganti alamat |
+      | Kotak-kotak di tepi peta yang halus | `resize` memperlakukan nilai nol sebagai tanpa data | `edit --nodata none ! materialize` sebelum `resize` (ledger L45) |
+  - n: 70
+    en: "846dac47cbe5"
+    id: |-
+      ## Selanjutnya
+
+      Di bab ini, setiap baris memakai nilai dari baris sebelumnya, dan titik menjadi lintasan. Di [Bab 6: Grafik dan peta dari jadwal bus](06-graphs-and-maps-from-a-timetable.ipynb), titik-titiknya adalah halte bus, waktunya berasal dari jadwal, dan satu gambar menampilkan lalu lintas selama sehari penuh.
+
+      Data badai: NOAA's International Best Track Archive for Climate Stewardship (IBTrACS) data, diakses pada 3 Desember 2026, [doi:10.25921/82ty-9e16](https://doi.org/10.25921/82ty-9e16), dan Knapp dkk. (2010), [doi:10.1175/2009BAMS2755.1](https://doi.org/10.1175/2009BAMS2755.1). Daratan dan negara: [Natural Earth](https://www.naturalearthdata.com/), di domain publik.

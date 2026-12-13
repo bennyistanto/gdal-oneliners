@@ -1,0 +1,255 @@
+# Bab 11, edisi Bahasa Indonesia. Build: python tools/i18n.py build 11
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch11.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 11
+source: en/11-terrain-commands-for-other-data.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"A square batik cloth. On a dark blue ground there are many brown animals: a horse, tigers, birds, monkeys, a peacock and insects, all full of small patterns. A wavy border runs around them.\"": "#| fig-alt: \"Sehelai kain batik berbentuk persegi. Dengan latar biru tua, ada banyak hewan berwarna cokelat: seekor kuda, harimau, burung, monyet, seekor merak, dan serangga, semuanya penuh dengan pola kecil. Bingkai bergelombang mengelilinginya.\""
+  "#| fig-alt: \"The same cloth as a relief in grey stone. The animals are raised, with every line of their patterns, and even the threads of the cloth can be seen on the flat ground.\"": "#| fig-alt: \"Kain yang sama sebagai relief dari batu abu-abu. Hewan-hewannya timbul, dengan setiap garis polanya, dan bahkan benang kainnya terlihat di latar yang datar.\""
+  "#| fig-alt: \"The animals drawn with thin dark lines on white paper, as if with a pencil. At the right edge of the cloth, a line of handwriting can be seen.\"": "#| fig-alt: \"Hewan-hewan itu digambar dengan garis gelap tipis di kertas putih, seperti dengan pensil. Di tepi kanan kain, satu baris tulisan tangan terlihat.\""
+  "#| fig-alt: \"Sulawesi in grey, with the form of a roof. Sharp ridges run along the middle of each peninsula, and smooth faces go down to the coast on both sides, bright where they face north-west and dark where they face south-east.\"": "#| fig-alt: \"Sulawesi dalam warna abu-abu, dengan bentuk seperti atap. Punggung yang tajam membentang di tengah setiap semenanjung, dan sisi-sisi yang halus menurun ke pantai di kiri dan kanannya, terang di tempat yang menghadap ke barat laut dan gelap di tempat yang menghadap ke tenggara.\""
+  "#| fig-alt: \"Sulawesi in soft colours on black. Land that is nearest to a northern coast is olive, to an eastern one green, to a southern one blue, and to a western one pink. A round disc in the sea shows all colours, and the word Sulawesi is coloured in the same way.\"": "#| fig-alt: \"Sulawesi dalam warna-warna lembut dengan latar hitam. Daratan yang paling dekat dengan pantai utara berwarna hijau zaitun, dengan pantai timur hijau, dengan pantai selatan biru, dan dengan pantai barat merah muda. Cakram bundar di laut menampilkan semua warna, dan kata Sulawesi diwarnai dengan cara yang sama.\""
+  "#| fig-alt: \"Sulawesi as a dark shape with a thin bright line along the middle of each peninsula. Fine side branches run to the capes. The round island has only a single dot in its centre.\"": "#| fig-alt: \"Sulawesi sebagai bentuk gelap dengan garis terang yang tipis di tengah setiap semenanjung. Cabang-cabang halus menuju tanjung-tanjung. Pulau bundar hanya memiliki satu titik di pusatnya.\""
+  "#| fig-alt: \"Indonesia in sand colour and blue sea, with shading. Around each airport the surface has the form of a funnel, and between the funnels there are straight sharp lines. The land has many small funnels, and the sea a few very large ones.\"": "#| fig-alt: \"Indonesia berwarna pasir dengan laut biru, dengan bayangan. Di sekeliling setiap bandara, permukaannya berbentuk corong, dan di antara corong-corong itu ada garis-garis lurus yang tajam. Daratan memiliki banyak corong kecil, dan laut memiliki beberapa yang sangat besar.\""
+  "#| fig-alt: \"The rain of 2023 on Borneo in colours from yellow over green to dark blue. The wettest places are in the west and in the middle of the island, and most changes look smooth and natural.\"": "#| fig-alt: \"Hujan tahun 2023 di Kalimantan dengan warna dari kuning melalui hijau sampai biru tua. Tempat yang paling basah ada di barat dan di tengah pulau, dan sebagian besar perubahannya tampak halus dan alami.\""
+  "#| fig-alt: \"The same rain as a grey relief. A long straight vertical line cuts through the west of the island, with many fine vertical stripes to the left of it.\"": "#| fig-alt: \"Hujan yang sama sebagai relief abu-abu. Sebuah garis tegak yang panjang dan lurus memotong bagian barat pulau, dengan banyak garis tegak halus di sebelah kirinya.\""
+  "#| fig-alt: \"The sea around Java. North of the island it is orange and warm, and south of it blue and colder, with a nearly black strip along the south coast. Long dark streaks reach from this strip into the ocean.\"": "#| fig-alt: \"Laut di sekitar Jawa. Di utara pulau, warnanya jingga dan hangat, dan di selatannya biru dan lebih dingin, dengan jalur yang hampir hitam di sepanjang pantai selatan. Jalur-jalur gelap yang panjang membentang dari sana ke samudra.\""
+  "#| fig-alt: \"The fronts of the sea as bright lines on black. A bright band follows the south coast of Java, and two long branches run from it to the south-west. Thin violet lines and curves fill the rest of the ocean.\"": "#| fig-alt: \"Front-front di laut sebagai garis terang dengan latar hitam. Sebuah pita terang mengikuti pantai selatan Jawa, dan dua cabang panjang membentang darinya ke barat daya. Garis dan lengkungan ungu yang tipis memenuhi samudra selebihnya.\""
+  "#| fig-alt: \"The land around Ubud in Bali. Long narrow strips of green trees, pale yellow fields and dark red villages run from north to south, and each patch has a thin dark outline.\"": "#| fig-alt: \"Daerah di sekitar Ubud di Bali. Jalur-jalur panjang dan sempit berisi pohon hijau, lahan kuning pucat, dan desa merah tua membentang dari utara ke selatan, dan setiap bidang memiliki garis luar gelap yang tipis.\""
+  "# The round island is the key: 30 km north, east, south and west of its centre, the way to the sea must be 0, 90, 180 and 270": "# Pulau bundar menjadi legenda: 30 km di utara, timur, selatan, dan barat pusatnya, arah ke laut harus 0, 90, 180, dan 270"
+  "# The roof is equally steep on every face": "# Kemiringan permukaan jarak sama di setiap sisi"
+  "# Cold water south of Java, warm water north of it": "# Air dingin di selatan Jawa, air hangat di utaranya"
+cells:
+  - n: 0
+    en: "01171a6cd004"
+    id: |-
+      ---
+      title: "Bab 11: Perintah medan untuk data lain"
+      glance:
+        story: "Bagian IV, Permukaan. Bab 9 dan 10 menggambar gunung dengan dua cara. Bab ini memakai perintah untuk gunung pada data lain: jarak, suhu, hujan, dan foto selembar kain"
+        build: "Sehelai batik sebagai relief, jarak ke laut di Sulawesi dan arahnya, garis tengah sebuah pulau, wilayah di sekitar bandara, kesalahan dalam peta hujan, dan front dingin di laut selatan Jawa"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Bab 8 menjelaskan raster jarak"
+        time: "Perintah-perintahnya memerlukan sekitar satu menit saat diuji, termasuk unduhan sebesar 2 MB, atau tanpa unduhan dengan salinan di folder"
+        level: "Menengah; perintahnya pendek, dan pemakaiannya yang baru"
+      ---
+  - n: 1
+    en: "6a6eca7735d6"
+    id: |-
+      # Bab 11: Perintah medan untuk data lain
+
+      GDAL memiliki perintah untuk gunung: `hillshade`, `slope`, `aspect`, `roughness`. Perintah-perintah ini mengambil sebuah grid ketinggian, lalu membandingkan setiap sel dengan delapan tetangganya. Perintah ini tidak memeriksa apakah angkanya adalah meter di atas permukaan laut.
+
+      Jadi, perintah ini juga bekerja dengan angka lain. **Jarak** dapat dipakai sebagai ketinggian: pantai berada pada nol, dan daratan naik ke arah tengahnya. **Suhu** dapat dipakai sebagai ketinggian, demikian juga **hujan** selama setahun, atau terangnya selembar kain. Perintah yang sama lalu menjawab pertanyaan lain. Ke arah mana laut terdekat? Di mana dua pantai sama jauhnya? Di mana laut berubah dari hangat menjadi dingin?
+  - n: 2
+    en: "d82808106018"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - memakai grid angka apa pun sebagai permukaan;
+      - membaca `aspect` sebagai arah ke sebuah tujuan, dan mewarnainya dengan lingkaran warna;
+      - meletakkan legenda warna di dalam datanya sendiri;
+      - menemukan garis tempat dua pantai sama jauhnya, dengan `slope`;
+      - memakai bayangan untuk menemukan kesalahan dalam data yang tidak terlihat di peta warna;
+      - memberi `slope` satuan yang memiliki arti;
+      - memilih warna yang berubah pada satu nilai yang penting.
+  - n: 3
+    en: "e4cdab719efd"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch11`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch11). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "14396bf8a108"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). File `alas.jpg` adalah foto sehelai **batik** dari masa sebelum 1891. Motifnya disebut *Alas-alasan*, dan menampilkan hewan-hewan hutan (ledger L99):
+  - n: 7
+    en: "7488fe5a658d"
+    id: |-
+      Foto adalah grid angka, seperti relief. Tempat yang terang itu tinggi, dan tempat yang gelap itu rendah. Jadi, terapkan bayangan padanya:
+  - n: 10
+    en: "41ee3ee82488"
+    id: |-
+      **Periksa sebelum lanjut.** Satu perintah telah mengubah selembar kain menjadi relief. Latar birunya rendah, dan hewan-hewan cokelatnya tinggi. Anyaman kainnya juga terlihat. `-z 0.05` membuat ketinggiannya dua puluh kali lebih kecil, karena lompatan dari 20 ke 200 dari satu piksel ke piksel berikutnya akan menjadi sangat curam.
+
+      Perintah lain untuk gunung membuat gambar dengan garis-garis tipis. `roughness` bernilai besar di tempat yang tetangganya berbeda, yaitu di setiap garis:
+  - n: 13
+    en: "b5125cd651a0"
+    id: |-
+      Baris kedua mempertukarkan hitam dan putih: 0 menjadi 255, dan 160 menjadi 0. Di tepi kanan kain, di tengah, ada satu baris **tulisan tangan** yang sulit dilihat di fotonya. Perintah-perintah ini tidak dibuat untuk foto. Perhitungannya sama seperti untuk relief.
+  - n: 14
+    en: "8310e9e94401"
+    id: |-
+      ## 1. Jarak sebagai ketinggian
+
+      Ambil Sulawesi, pulau dengan empat semenanjung yang panjang, lalu hitung untuk setiap tempat seberapa jauh jaraknya dari laut. Bab 8 sudah melakukannya. Namun, kini gambar hasilnya sebagai relief: pantai berada pada 0 m, dan tempat yang berjarak 10 km dari laut memiliki ketinggian 10 km.
+
+      Mula-mula daratannya, dalam meter (UTM zona 51 selatan):
+  - n: 17
+    en: "13dee55487eb"
+    id: |-
+      **Periksa sebelum lanjut.** Permukaan ini berbentuk seperti **atap**. Setiap sisi menurun ke pantai yang paling dekat dengannya, dan setiap punggung adalah tempat pantai terdekatnya berganti. Teluk-teluk kecil membentuk lembah kecil di sisi-sisinya. Pegunungan Sulawesi yang sebenarnya sama sekali tidak ada di gambar ini.
+
+      Rumah dengan denah seperti ini, dan dengan kemiringan yang sama di mana-mana, akan memiliki atap yang tepat seperti ini.
+  - n: 18
+    en: "2cbca394c956"
+    id: |-
+      ## 2. Ke arah mana laut?
+
+      `aspect` memberikan arah menurunnya sebuah lereng. Di permukaan ini, "ke bawah" adalah arah ke laut terdekat. Jadi, di sini perintah itu menjawab pertanyaan yang berbeda: **ke arah mana pantai terdekat?**
+
+      Jawabannya adalah arah, dan arah membentuk lingkaran. 359 derajat dan 1 derajat bertetangga. Warnanya harus demikian juga, sehingga file `way.txt` mengelilingi **lingkaran warna** satu kali. Semua warnanya sama terang (L* bernilai 66 di mana-mana), karena utara tidak lebih besar daripada selatan.
+
+      Peta dengan warna seperti ini memerlukan legenda. Legenda itu dapat dibuat dari bentuk yang miring ke semua arah sekaligus: sebuah kerucut. Jadi, tambahkan sebuah **pulau bundar** buatan di laut, dan perintah yang sama mengubahnya menjadi legenda. Judul petanya dapat dibuat dari daratan dengan cara yang sama:
+  - n: 22
+    en: "612d102d101e"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | kueri yang panjang | menyusun katanya huruf demi huruf, seperti dijelaskan Bab 17, membuat huruf-hurufnya setinggi 50 km, dan memindahkannya ke laut di tenggara |
+      | `st_buffer(makepoint(...),50000,60)` | pulau bundar itu, dengan jari-jari 50 km |
+      | `aspect` | 0 adalah utara, 90 timur, 180 selatan, dan 270 barat. Di tempat yang datar, di air, tidak ada arah |
+
+      **Periksa sebelum lanjut.** Temukan cakram di laut itu, lalu sebuah tempat di pulau. Merah muda berarti pantai terdekat ada di barat, dan hijau berarti ada di timur. Di tempat dua warna bertemu, dua pantai sama jauhnya. Cakram itu tidak digambar terpisah. Cakram itu dibuat dengan tiga baris yang sama seperti pulaunya, sehingga warnanya sesuai dengan petanya. Huruf-hurufnya memiliki warna yang sama, untuk arah ke tepinya masing-masing.
+  - n: 23
+    en: "8280c59275a0"
+    id: |-
+      **Apakah hasilnya benar?** Hitung arahnya sekali lagi dengan geometri. Ambil bandara-bandara di Sulawesi yang terletak lebih dari 2 km dari pantai, gambar garis terpendek dari masing-masing ke pantai, lalu bandingkan arahnya dengan angka dalam raster:
+  - n: 25
+    en: "a314eacad7fd"
+    id: |-
+      Dua kolom terakhir adalah arah pada kompas, yang dihitung dengan dua cara berbeda. Untuk Makale di pegunungan, 41,5 km dari laut, keduanya 79 derajat, yaitu hampir timur. Selisih terbesar adalah 6 derajat, di Raha. Dalam raster, pantainya terdiri dari langkah-langkah kecil sebesar 500 m, sehingga hasilnya tidak dapat lebih tepat di dekat pantai.
+  - n: 26
+    en: "75a76474fbba"
+    id: |-
+      ## 3. Garis tengah sebuah pulau
+
+      Tempat yang satu kilometer lebih jauh dari laut terdekat terletak satu kilometer lebih tinggi di permukaan ini. Jadi, permukaannya sama curam di mana-mana: kemiringannya **100 persen**, di setiap sisi setiap pulau. Kemiringan itu hanya dapat lebih kecil di satu jenis tempat, yaitu di punggungnya, tempat kedua sisi bertemu dan selisih ke tetangga-tetangganya saling meniadakan.
+
+      Jadi, hitung kemiringannya, lalu tampilkan hanya tempat yang nilainya *bukan* 100:
+  - n: 29
+    en: "f5228ec836d5"
+    id: |-
+      Baris kedua menghapus laut, karena laut juga datar.
+
+      **Periksa sebelum lanjut.** Garis-garis terang adalah tempat dua pantai sama jauhnya, dan cabang-cabangnya menuju setiap tanjung. Di tempat tiga garis bertemu, tiga pantai sama jauhnya, seperti tiga tempat di pantai dalam Bab 8. Pulau bundar hanya memiliki satu tempat seperti itu, yaitu pusatnya. Setiap huruf judul memiliki garis di tengah goresannya.
+
+      Para matematikawan menyebut garis ini *medial axis* (sumbu tengah). Garis ini dipakai untuk menemukan garis tengah sungai dan jalan dari kedua tepinya.
+  - n: 30
+    en: "3a07c4a9f979"
+    id: |-
+      ## 4. Jarak ke bandara dengan bayangan
+
+      Perhitungan sebaliknya mulai dari titik. Jadikan beberapa titik sebagai nol, dan jarak bertambah di sekelilingnya. Titik-titiknya adalah 243 bandara dari Bab 8:
+  - n: 33
+    en: "c93e18068a41"
+    id: |-
+      **Periksa sebelum lanjut.** Di sekeliling setiap bandara, permukaannya berbentuk corong, dengan bandara di titik terdalamnya, dan di tempat dua corong bertemu ada **garis yang tajam**. Setiap garis seperti itu adalah batas antara wilayah dua bandara, dan semuanya lurus. Inilah batas-batas dari Bab 8, yang dihitung dengan `st_voronojdiagram`. Di sini, bayangannya menampilkan batas itu tanpa perhitungan tersebut.
+
+      Di Jawa, corongnya kecil. Di pegunungan Papua, banyak corong terletak berdekatan. Penyebab yang mungkin adalah bahwa hanya sedikit jalan menuju ke sana, sehingga orang memakai pesawat.
+  - n: 34
+    en: "7ad87814c1e6"
+    id: |-
+      ## 5. Bayangan menunjukkan kesalahan dalam data
+
+      Bayangan yang sama juga merupakan alat untuk memeriksa data. Inilah hujan selama tahun 2023 di Kalimantan, dari CHIRPS3, dataset yang dibuat dari citra satelit dan penakar hujan (ledger L94):
+  - n: 37
+    en: "dc5bd5c97bd2"
+    id: |-
+      **Tanpa koneksi,** pakai `offline_borneo.tif` sebagai `borneo.tif`. Warnanya tidak menunjukkan perubahan yang tajam: banyak hujan di tengah, dan lebih sedikit di pantai timur. Sekarang angka yang sama dengan bayangan:
+  - n: 39
+    en: "98253ddf728c"
+    id: |-
+      **Periksa sebelum lanjut.** Ada **garis lurus** dari utara ke selatan melalui bagian barat pulau, dan di sebelah kirinya ada garis-garis halus. Hujan tidak memiliki batas lurus seperti ini. Garis-garis itu ada di dalam datanya. Di peta warna, garis-garis itu hampir tidak terlihat, bahkan jika Anda mencarinya, karena kecil dibandingkan rentang petanya. Bayangan tidak bergantung pada rentangnya. Bayangan hanya membandingkan sel yang bertetangga.
+
+      Seberapa besar lompatannya? Buat tabel dari sel-selnya, lalu bandingkan setiap sel dengan tetangga timurnya. Di batas yang alami antara dua kolom, hujan naik di sekitar setengah dari baris-barisnya, dan turun di setengah lainnya:
+  - n: 41
+    en: "fdc717ab1e7d"
+    id: |-
+      Di **111,10 derajat BT**, hujannya 226 mm lebih rendah di sel berikutnya, rata-rata untuk 85 baris, dan lebih rendah di 93 persen dari baris-baris itu. Ukuran lompatan yang biasa di daerah ini adalah 74 mm. Kolom-kolom lain dalam daftar itu juga berubah ke satu arah, tetapi jauh lebih sedikit.
+
+      Kami tidak mengetahui penyebabnya. File tahunan untuk 2010 dan 2024 memiliki lompatan di tempat yang sama, dan lompatan lain terletak di Papua pada 137,85 derajat (ledger L98). Ini tidak berarti datanya buruk: 226 mm adalah 6 persen dari hujan di sana. Namun, hal ini penting jika Anda menghitung kejadian, atau membandingkan dua kabupaten di kedua sisi garis ini. **Sebelum memakai dataset yang baru, lihat datanya dengan bayangan.**
+  - n: 42
+    en: "b24f790b1ac0"
+    id: |-
+      ## 6. Di mana laut berubah dari hangat menjadi dingin
+
+      Suhu juga dapat dipakai sebagai ketinggian. `sst.tif` berisi suhu laut pada 1 September 2019, dalam sel 5 km (ledger L96). File ini dipotong dari [sebuah file](https://www.star.nesdis.noaa.gov/pub/socd/mecb/crw/data/5km/v3.1_op/nc/v1.0/daily/sst/2019/coraltemp_v3.1_20190901.nc) sebesar 12 MB, dengan cara yang ditunjukkan Bab 0 untuk netCDF.
+
+      Pada pertengahan tahun, angin tenggara bertiup di sepanjang pantai selatan Jawa, mendorong air hangat menjauh, dan air dingin naik dari bawah. Pada 2019, hal ini luar biasa kuat (ledger L100). Mula-mula sebuah peta, dengan warna yang berubah pada nilai yang penting:
+  - n: 45
+    en: "7a428c67e95a"
+    id: |-
+      **Tentang warnanya.** Sebagian besar peta warna berubah secara merata dari satu ujung ke ujung lain. Peta ini memiliki **perubahan mendadak pada 27 derajat**. Di bawahnya, semua warna biru, dan di atasnya jingga. Nilai ini memiliki arti: badai tropis memerlukan air sedikitnya 27 derajat (ledger L100), sehingga petanya menunjukkan di mana airnya cukup hangat untuk badai. (Di dekat khatulistiwa, kondisi lain mencegahnya, seperti ditunjukkan Bab 5.)
+
+      Namun, perubahan mendadak itu hanya ada pada *ronanya*. Terangnya naik secara merata dari 21 derajat sampai 30,5. Jadi, air dingin selalu lebih gelap daripada air hangat, juga di kedua sisi perubahan itu, dan cetakan hitam putihnya tetap benar. `tools/check_colours.py` mengukurnya.
+
+      Memakai `gdaldem` untuk hal yang bukan ketinggian bukanlah gagasan baru. Seri Robert Simmon tentang GDAL memakai `color-relief` untuk peta seperti ini, dan berterima kasih kepada Joshua Stevens yang menjelaskannya (ledger L101). Bab ini menambahkan perintah-perintah lain dari kelompok yang sama.
+  - n: 46
+    en: "91d6f232b641"
+    id: |-
+      Sekarang perintah medannya. Di tempat suhu berubah dengan cepat, ada sebuah **front**. Di permukaan ini, front adalah lereng yang curam:
+  - n: 49
+    en: "8f540c13588a"
+    id: |-
+      **Apa satuannya?** Kemiringan adalah ketinggian dibagi panjang. Petanya memakai kilometer (`+units=km` di baris sebelumnya), dan ketinggiannya dalam derajat Celsius. Jadi, kemiringannya adalah derajat per kilometer, dan dalam *persen* menjadi **derajat per 100 kilometer**. `--xscale 1 --yscale 1` mencegah GDAL mengonversi angkanya ke meter.
+
+      **Periksa sebelum lanjut.** Peta pertama menunjukkan di mana airnya dingin. Peta ini menunjukkan di mana air dingin itu *berakhir*. Dua garis terang yang panjang mulai dari pantai Jawa. Garis itu adalah tepi air dingin yang mengalir ke samudra. Bagian laut selebihnya penuh dengan garis tipis dan pusaran yang tidak terlihat di peta warna.
+  - n: 51
+    en: "dff7d78590e4"
+    id: |-
+      Rata-rata, suhu laut berubah 0,7 derajat dalam 100 km. Di front yang paling kuat, nilainya 13,5 derajat dalam 100 km. Selisih yang sebenarnya lebih kecil, karena frontnya jauh lebih sempit daripada 100 km.
+  - n: 52
+    en: "b4017f2bed52"
+    id: |-
+      ## 7. Garis luar tanpa menggambar garis
+
+      Perintah terakhir memakai jenis angka yang berbeda. Peta tutupan lahan berisi **kelas**: 10 adalah pohon, 40 lahan pertanian, 50 bangunan, 80 air (ledger L102). Angka seperti ini hanyalah nama. Menjumlahkannya tidak ada artinya, dan kelas 45 tidak ada.
+
+      Namun, yang dapat diuji adalah apakah tetangganya *berbeda*. `roughness` adalah selisih terbesar antara sebuah sel dan tetangga-tetangganya. Nol berarti kesembilan sel memiliki kelas yang sama, dan nilai lain berarti ada batas:
+  - n: 55
+    en: "72ad2a033d99"
+    id: |-
+      **Tanpa koneksi,** pakai `offline_cover.tif` sebagai `cover.tif`. Tempatnya adalah daerah di sekitar Ubud di Bali. Baris ketiga menulis 0 di setiap tempat yang memiliki batas, dan file warnanya memberi 0 warna gelap.
+
+      **Periksa sebelum lanjut.** Semuanya di sini membentang dari utara ke selatan, turun dari pegunungan ke laut. Desa-desanya berupa jalur merah yang panjang. Di antaranya ada lahan pertanian, dan garis hijau di antara lahan itu adalah pohon. Tidak ada poligon yang dibuat untuk garis-garis luar ini, dan prosesnya kurang dari satu detik.
+
+      Mengapa tidak memakai nilai kekasaran (roughness) itu sendiri? Karena di sini nilainya tidak memiliki arti. Antara pohon (10) dan bangunan (50) nilainya 40, dan antara lahan pertanian (40) dan bangunan nilainya 10, tetapi batas yang kedua tidak lebih lemah. **Untuk kelas, hanya "nol atau bukan" yang memiliki arti.**
+  - n: 56
+    en: "beddbe45e87e"
+    id: |-
+      ## Coba sendiri
+
+      - **Foto Anda sendiri.** Ambil JPEG apa pun dari dinding, wajah, atau daun, lalu terapkan bayangan padanya. Ubah `-z` sampai bentuknya terlihat jelas.
+      - **Pulau lain.** Ganti jendela di bagian 1 ke Halmahera, atau ke pulau Anda sendiri. Jangan lupa pulau bundarnya.
+      - **Danau terdekat.** Ke arah mana *danau* terdekat? Yang berbeda hanya sel yang bernilai nol, dan selebihnya tetap.
+      - **Hujan dengan bayangan untuk seluruh Indonesia.** Pakai `-projwin 94 7 142 -11.5`. Temukan lompatan yang kedua.
+      - **Front pada hari lain.** Kerjakan bagian 6 untuk hari lain pada tahun 2019. Kapan air dinginnya muncul?
+      - **Arah sebuah front.** `aspect` dari suhu memberikan arah ke tempat yang lebih dingin. Pakai lingkaran warnanya.
+  - n: 57
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 59
+    en: "750278d09525"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | Reliefnya hanya hitam dan putih | Ketinggiannya terlalu besar untuk selnya | `-z` yang lebih kecil |
+      | `proximity` memberikan angka yang sama di mana-mana | Perintahnya tidak menemukan target | `edit --nodata none` sebelumnya, dan `--target-values` yang benar |
+      | `Pixels not square, distances will be inaccurate` | Lebar dan tinggi selnya berbeda | `--resolution` dengan dua angka yang sama sebagai pengganti `--size` |
+      | Kemiringan suhunya hampir 0 | GDAL memperlakukan koordinatnya sebagai meter | `--xscale 1 --yscale 1`, dan proyeksi dalam kilometer |
+      | Tepi gelap di sekeliling setiap pantai | "Tanpa data" dianggap sebagai kedalaman -9999 | `-a_nodata -9999`, atau `gdal raster edit --nodata -9999` |
+      | Dua arah yang berlawanan memiliki warna yang sama | File warnanya tidak mengelilingi lingkaran | Baris pertama dan terakhir harus memiliki warna yang sama |
+  - n: 60
+    en: "732fb85ed5ee"
+    id: |-
+      ## Selanjutnya
+
+      Di bab ini, setiap sel dibandingkan dengan delapan tetangganya. Dari sebuah gunung, tempat yang jauh lebih jauh pun terlihat. [Bab 12: Apa yang terlihat dari puncak](12-visible-from-a-summit.ipynb) menghitung garis pandang dari puncak sebuah gunung api, dan menunjukkan tempat mana yang tersembunyi.
+
+      *Batik: Nationaal Museum van Wereldculturen, RV-847-100, domain publik. Daratan: BPS melalui OCHA, CC BY-IGO. Bandara: OurAirports, domain publik. Hujan: CHIRPS3, Climate Hazards Center, UC Santa Barbara, CC BY 4.0. Laut: CoralTemp v3.1, NOAA Coral Reef Watch. Tutupan lahan: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0.*

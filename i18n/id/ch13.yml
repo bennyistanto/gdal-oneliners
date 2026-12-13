@@ -1,0 +1,258 @@
+# Bab 13, edisi Bahasa Indonesia. Build: python tools/i18n.py build 13
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch13.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 13
+source: en/13-when-the-rain-peaks.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"Indonesia in colours from pale yellow over green to dark blue. Most land is green. The darkest blue lies on Seram, in Papua, on the east coast of Malaysia and at one place on the north coast of Java, and the palest land around Palu and on the islands north of Timor.\"": "#| fig-alt: \"Indonesia dengan warna dari kuning pucat melalui hijau sampai biru tua. Sebagian besar daratan hijau. Biru yang paling tua ada di Seram, di Papua, di pantai timur Malaysia, dan di satu tempat di pantai utara Jawa, dan daratan yang paling pucat di sekitar Palu dan di pulau-pulau di utara Timor.\""
+  "#| fig-alt: \"Indonesia on black in many colours. Java, Bali and the islands to the east are evenly blue. Sumatra and Borneo have many small areas of blue, green and violet with sharp edges, and Sulawesi, the Moluccas and Papua are mostly orange, pink and violet.\"": "#| fig-alt: \"Indonesia dengan latar hitam dalam banyak warna. Jawa, Bali, dan pulau-pulau di timurnya biru merata. Sumatra dan Kalimantan memiliki banyak daerah kecil berwarna biru, hijau, dan ungu dengan tepi yang tajam, dan Sulawesi, Maluku, dan Papua sebagian besar jingga, merah muda, dan ungu.\""
+  "#| fig-alt: \"Two circular charts of coloured lines on black, with the first letters of the months around them. The lines of Jakarta are long and blue from January to the middle of February and short from June to September. The lines of Ambon are short in winter, and long and orange from May to the beginning of September.\"": "#| fig-alt: \"Dua diagram melingkar dari garis berwarna dengan latar hitam, dengan huruf pertama nama bulan di sekelilingnya. Garis-garis Jakarta panjang dan biru dari Januari sampai pertengahan Februari dan pendek dari Juni sampai September. Garis-garis Ambon pendek di akhir dan awal tahun, dan panjang serta jingga dari Mei sampai awal September.\""
+  "#| fig-alt: \"A dark map of Indonesia with thirteen circular charts of rain and the names of the cities. Makassar, Kupang, Surabaya, Jakarta and Merauke have their long lines around January. Ambon and Sorong have them at the bottom, around June. Padang, Pontianak, Balikpapan, Manado and Jayapura are nearly round, and Medan has its longest lines in October.\"": "#| fig-alt: \"Peta Indonesia yang gelap dengan tiga belas diagram melingkar curah hujan dan nama-nama kotanya. Makassar, Kupang, Surabaya, Jakarta, dan Merauke memiliki garis panjang di sekitar Januari. Ambon dan Sorong memilikinya di bawah, di sekitar Juni. Padang, Pontianak, Balikpapan, Manado, dan Jayapura hampir bulat, dan garis terpanjang Medan ada di bulan Oktober.\""
+  "#| fig-alt: \"Indonesia on black with a ring of colours as the key. Java, Bali and the islands to the east are bright blue for January. Sumatra and Borneo are darker and turn from blue in the south to green in the north. Sulawesi, Seram and the west of Papua are pink and orange for April to July. The middle of Papua and the north of Borneo are nearly black.\"": "#| fig-alt: \"Indonesia dengan latar hitam dan cincin warna sebagai legenda. Jawa, Bali, dan pulau-pulau di timurnya berwarna biru terang untuk Januari. Sumatra dan Kalimantan lebih gelap dan berubah dari biru di selatan menjadi hijau di utara. Sulawesi, Seram, dan bagian barat Papua berwarna merah muda dan jingga untuk April sampai Juli. Bagian tengah Papua dan bagian utara Kalimantan hampir hitam.\""
+  "#| fig-alt: \"Indonesia in three colours. Blue covers the south of Sumatra, Java, the Lesser Sunda Islands and most of Borneo and Papua. Pale yellow areas lie in the north of Sumatra, the north-east of Borneo and the east coast of Sumatra. Red covers Seram, Halmahera, parts of Sulawesi and the west of Papua.\"": "#| fig-alt: \"Indonesia dalam tiga warna. Biru menutupi bagian selatan Sumatra, Jawa, Kepulauan Nusa Tenggara, dan sebagian besar Kalimantan dan Papua. Daerah kuning pucat terletak di utara Sumatra, di timur laut Kalimantan, dan di pantai timur Sumatra. Merah menutupi Seram, Halmahera, sebagian Sulawesi, dan bagian barat Papua.\""
+  "#| fig-alt: \"Indonesia on black with the same ring as the key. Java turns from green in the west to blue-green in the east, and the islands up to Timor are light blue. Large parts of Borneo, Papua and the west coast of Sumatra are white. The north-east coast of Sumatra is violet and pink.\"": "#| fig-alt: \"Indonesia dengan latar hitam dan cincin yang sama sebagai legenda. Jawa berubah dari hijau di barat menjadi biru kehijauan di timur, dan pulau-pulau sampai Timor berwarna biru muda. Sebagian besar Kalimantan, Papua, dan pantai barat Sumatra putih. Pantai timur laut Sumatra ungu dan merah muda.\""
+  "#| fig-alt: \"Indonesia on black, from dark brown for few wet dekads to white for a whole wet year. Borneo, the middle of Papua and the west coast of Sumatra are nearly white. Java becomes browner from west to east, and the darkest land is around Palu in Sulawesi and on the islands north of Timor.\"": "#| fig-alt: \"Indonesia dengan latar hitam, dari cokelat tua untuk sedikit dasarian basah sampai putih untuk setahun penuh yang basah. Kalimantan, bagian tengah Papua, dan pantai barat Sumatra hampir putih. Jawa semakin cokelat dari barat ke timur, dan daratan yang paling gelap ada di sekitar Palu di Sulawesi dan di pulau-pulau di utara Timor.\""
+  "# Calculate one city again without SQL: the 36 numbers of Ambon, their middle and their strength": "# Hitung satu kota lagi tanpa SQL: 36 angka untuk Ambon, titik tengahnya, dan kekuatannya"
+  "# The three regions of Aldrian and Susanto: A (one peak in the south), B (two peaks), C (one peak in the middle of the year)": "# Ketiga wilayah dari Aldrian dan Susanto: A (satu puncak di selatan), B (dua puncak), C (satu puncak di tengah tahun)"
+  "# The beginning of the rainy season, by hand for Surabaya": "# Awal musim hujan, dihitung langsung untuk Surabaya"
+cells:
+  - n: 0
+    en: "2a934c0c1b98"
+    id: |-
+      ---
+      title: "Bab 13: Kapan hujan memuncak"
+      glance:
+        story: "Bagian IV, Permukaan. Sebuah permukaan dapat berubah sepanjang tahun. Bab ini memakai 36 peta dari daerah yang sama, satu untuk setiap sepuluh hari dalam setahun"
+        build: "Diagram melingkar curah hujan untuk tiga belas kota, peta musim dengan lingkaran warna untuk setahun, tiga wilayah hujan Indonesia, dan peta awal musim hujan, yang di timur lebih lambat daripada di barat"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Tanpa unduhan: semua datanya ada di folder bab ini. Ruang kosong sekitar 450 MB"
+        time: "Perintah-perintahnya memerlukan kurang dari dua menit saat diuji"
+        level: "Menengah; ada sedikit trigonometri dari sekolah, dan dijelaskan"
+      ---
+  - n: 1
+    en: "88a996a8005a"
+    id: |-
+      # Bab 13: Kapan hujan memuncak
+
+      Kapan musim hujan? Di Jakarta, sekitar Januari. Di Ambon, sekitar Juni. Keduanya berada di negara yang sama.
+
+      File untuk bab ini berisi 36 peta. Masing-masing menampilkan hujan selama satu **dasarian**, yaitu jangka waktu sekitar sepuluh hari, rata-rata selama tiga puluh tahun (ledger L94, L106). Tiga dasarian menjadi satu bulan, dan 36 dasarian menjadi satu tahun. Membandingkan 36 peta dengan mata tidak mungkin. Jadi, bab ini menghitung tiga hal untuk setiap *sel*: kapan waktu terbasahnya, berapa lama berlangsungnya, dan kapan mulainya.
+
+      Satu tahun memiliki sifat khusus. Tahun adalah sebuah lingkaran. Setelah dasarian 36 datang dasarian 1, dan sebagian besar cara di bab ini diperlukan karena hal itu.
+  - n: 2
+    en: "a40b3cbe9973"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - mengubah banyak band menjadi satu jawaban untuk setiap sel;
+      - mengubah band menjadi baris tabel, dengan satu fungsi SQL;
+      - menggambar satu tahun sebagai diagram melingkar;
+      - menjelaskan mengapa tanggal tidak boleh dirata-ratakan seperti angka lain, dan merata-ratakannya dengan benar;
+      - mengetahui apakah sebuah tempat memiliki satu musim hujan, dua, atau tidak ada;
+      - menghitung awal musim hujan dengan aturan dari BMKG;
+      - menguji sebuah hasil terhadap penelitian yang telah diterbitkan.
+  - n: 3
+    en: "3ad6a86e0a7e"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch13`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch13). Di notebook ini, sel berikut yang melakukannya. Bab ini tidak memerlukan koneksi internet.
+  - n: 5
+    en: "a48bf7be0e4b"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). Baca file itu di satu tempat, Jakarta. Hasilnya satu angka untuk setiap band, dari awal Januari sampai akhir Desember:
+  - n: 7
+    en: "c997c2855ef6"
+    id: |-
+      Angka-angka ini dalam persepuluh milimeter, jadi angka pertama adalah 85,3 mm. Daftar ini menunjukkan satu tahun di Jakarta: banyak hujan di awal, sedikit di tengah, dan lebih banyak lagi di akhir.
+
+      Sekarang temukan angka terbesar dari setiap sel, dan beri warna:
+  - n: 10
+    en: "75a4e6aa181e"
+    id: |-
+      **Periksa sebelum lanjut.** Peta ini menunjukkan berapa banyak hujan yang turun dalam sepuluh hari terbasah: daratan yang paling pucat kurang dari 60 mm, dan biru yang paling tua berarti 450 mm atau lebih. Peta ini tidak menunjukkan *kapan* waktunya. Untuk itu, satu kata di baris pertama harus diganti.
+  - n: 11
+    en: "6ba14378b0e3"
+    id: |-
+      ## 1. Bukan berapa banyak, melainkan kapan
+
+      `max` memberikan nilai terbesar. `argmax` memberikan **nomor band** yang berisi nilai itu, yaitu dasariannya. Mula-mula konversikan angkanya ke milimeter. File ini memuat informasi bahwa angkanya dalam persepuluh, dan `unscale` memakainya:
+  - n: 14
+    en: "9056a23d4850"
+    id: |-
+      File `year.txt` berisi satu warna untuk setiap dasarian. Warna-warna itu mengelilingi lingkaran warna dan semuanya sama terang, seperti di bagian 2 dari Bab 11. Jadi, Desember dan Januari tampak serupa, sebagaimana seharusnya. Biru adalah Januari, merah muda April, jingga Juli, dan hijau Oktober.
+
+      **Periksa sebelum lanjut.** Jawa memiliki satu warna, yaitu Januari. Namun, Kalimantan memiliki banyak daerah kecil dengan tepi yang tajam. Apakah hujannya begitu berbeda dari satu sel ke sel berikutnya? Tidak. Banyak tempat di sana memiliki *dua* waktu basah yang hampir sama besar. Beberapa milimeter menentukan apakah yang pertama atau yang kedua lebih besar. `argmax` memberikan yang lebih besar, dan tidak menunjukkan bahwa selisihnya kecil.
+  - n: 15
+    en: "fe85eb829481"
+    id: |-
+      **Kesalahan dengan tanggal.** Untuk puncak yang khas di Jawa bagian timur, tampaknya benar untuk mengambil sebuah kotak dan menghitung rata-ratanya:
+  - n: 17
+    en: "bacedd69fb5b"
+    id: |-
+      Modus, nilai yang paling sering muncul, adalah 3: dasarian terakhir bulan Januari. Rata-ratanya hampir 6, yaitu dasarian terakhir bulan **Februari**. Padahal, tidak satu pun sel di kotak ini memiliki puncak di dasarian 6. Di sembilan dari sepuluh sel, puncaknya dasarian 3, dan di sebagian besar sel lainnya dasarian 35, di pertengahan Desember. Titik tengah yang sebenarnya dari 35 dan 3 adalah 1, awal Januari. Namun, perhitungan rata-rata tidak memperhitungkan bahwa setelah 36 datang 1, sehingga hasilnya bergeser ke arah yang salah. Rata-rata dari 36 dan 1 bahkan menjadi 18,5, di akhir Juni.
+
+      **Tanggal, arah, dan waktu dalam sehari tidak boleh dirata-ratakan seperti angka lain.** Bagian 4 melakukannya dengan benar.
+  - n: 18
+    en: "e70946666da5"
+    id: |-
+      ## 2. Dari band menjadi baris
+
+      Raster dengan 36 band menjadi tabel dengan 36 kolom, `band_1` sampai `band_36`. Bentuk ini tidak cocok untuk pertanyaan tentang setahun, karena SQL bekerja pada *baris*. SQL dapat menjumlahkan sejuta baris dengan satu kata, tetapi memerlukan daftar untuk 36 kolom.
+
+      Jadi, ubah kolomnya menjadi baris. SQLite dapat menuliskannya sebagai daftar, dengan `json_array`, dan membaca daftar itu sebagai tabel, dengan `json_each`. Setiap sel lalu menghasilkan 36 baris, dengan posisi dalam daftar sebagai `key` (dari 0 sampai 35) dan hujannya sebagai `value`:
+  - n: 21
+    en: "08478f403522"
+    id: |-
+      Ini sel Jakarta lagi, dengan empat dari 36 barisnya. Daftar kolomnya panjang, tetapi Anda hanya perlu menyalinnya.
+
+      Berikutnya, kota-kotanya. `cities.csv` berisi letaknya. Satu sel peta hujan selebar 5 km, dan beberapa pelabuhan terletak di sel yang dihitung sebagai laut. Jadi, setiap kota mengambil sel terdekat yang memiliki hujan:
+  - n: 23
+    en: "d468294feb11"
+    id: |-
+      Tabel `petal` memiliki 36 baris untuk setiap kota. Kolom terakhir, `a`, adalah sebuah sudut. Tahun adalah lingkaran, sehingga satu dasarian adalah satu dari 36 bagiannya: 10 derajat, atau pi/18.
+  - n: 24
+    en: "75e9271ffc86"
+    id: |-
+      ## 3. Satu tahun sebagai diagram melingkar
+
+      Jam memiliki dua belas angka, dan setahun memiliki dua belas bulan. Jadi, bulan-bulannya dapat disusun seperti angka pada jam. Letakkan Januari di tempat angka satu, lalu gambar setiap dasarian sebagai garis dari tengah ke luar. Panjang garisnya adalah hujannya. Ujungnya terletak pada `sin(a)` ke kanan dan `cos(a)` ke atas.
+
+      Mula-mula kata-katanya. `words.csv` berisi setiap kata dalam gambar dengan letak dan ukurannya, dan huruf-hurufnya sama dengan yang dipakai di Bab 17:
+  - n: 26
+    en: "1b4eb9476a39"
+    id: |-
+      Lalu dua kota berdampingan:
+  - n: 29
+    en: "8906922e07d4"
+    id: |-
+      **Cara membacanya.** Setiap garis adalah satu dasarian. Januari mulai di atas, dan tahunnya berjalan searah jarum jam. Lingkaran abu-abu adalah 50 mm. Bagian 6 memakai nilai ini.
+
+      **Periksa sebelum lanjut.** Garis-garis panjang Jakarta ada di sekitar Januari, dan milik Ambon di sekitar Juni. Jarak kedua kota itu sekitar 2.400 km. Di Jakarta, hujan terpusat dalam empat dasarian, dari 11 Januari sampai 20 Februari, masing-masing dengan lebih dari 130 mm.
+  - n: 30
+    en: "6df4950fb1dd"
+    id: |-
+      Sekarang ketiga belasnya, di peta. Daratannya adalah gabungan semua sel yang memiliki hujan, dan garis tipis menghubungkan setiap diagram dengan kotanya:
+  - n: 33
+    en: "49c485887f82"
+    id: |-
+      **Periksa sebelum lanjut.** Ada tiga jenis diagram. Di selatan, dari Jakarta sampai Merauke, garis panjangnya ada **di satu sisi**, di sekitar Januari, dan kota-kota paling timur di deretan ini sama sekali tidak memiliki hujan pada bulan Agustus. Ambon dan Sorong memiliki garis panjang di bawah, di pertengahan tahun. Di dekat khatulistiwa, diagramnya hampir **bulat**: hujan turun sepanjang tahun, dan hampir tidak ada musim hujan. Bagian 5 menampilkan ketiga jenis ini sebagai peta.
+  - n: 34
+    en: "690c56e49ff4"
+    id: |-
+      ## 4. Titik tengah hujan
+
+      Bagian ini menghitung satu tanggal untuk setiap sel yang tidak melompat seperti `argmax`. Anggap setiap garis dalam diagram sebagai anak panah yang panjangnya adalah hujannya, lalu jumlahkan semua anak panah. **Arah** jumlahnya adalah titik tengah hujan. Ke-36 dasarian semuanya ikut dihitung, bukan hanya yang terbesar.
+
+      Untuk menghitungnya, jumlahkan bagian `sin` dan `cos` dari semua anak panah. `atan2` mengubah jumlah itu menjadi sudut. **Panjang** jumlahnya juga berguna. Jika garis panjangnya ada di satu sisi, jumlahnya panjang, karena anak panahnya menunjuk ke arah yang serupa. Jika diagramnya bulat, jumlahnya hampir nol, karena anak panahnya saling meniadakan.
+
+      Perhitungan yang sama dengan dua kali sudutnya menjawab pertanyaan lain: apakah hujan datang **dua kali** setahun? Anak panah di bulan Januari dan Juli lalu menunjuk ke arah yang sama.
+  - n: 36
+    en: "265dec1c9a14"
+    id: |-
+      | Kolom | Artinya |
+      |---|---|
+      | `centre` | dasarian di titik tengah hujan, dari 1 sampai 36 |
+      | `season` | seberapa kuat musimnya, dalam persen dari rata-rata. 0 berarti hujannya sama sepanjang tahun. 100 berarti hujannya berubah antara nol dan dua kali rata-rata |
+      | `kind` | 2, jika dua waktu basah setahun lebih cocok untuk sel itu daripada satu. Jika tidak, 1 untuk waktu basah di sekitar Januari, dan 3 untuk waktu basah di sekitar Juli |
+
+      Satu baris ini telah mengolah 3,5 juta angka.
+
+      Petanya menampilkan dua hal sekaligus: warnanya adalah **tanggal**, dan terangnya adalah **kekuatan** musim. Di tempat yang tidak memiliki musim, tanggalnya tidak memiliki arti, dan warnanya gelap. Legendanya adalah sebuah cincin dengan bulan dalam urutan seperti pada jam:
+  - n: 40
+    en: "a450cb975f5a"
+    id: |-
+      **Periksa sebelum lanjut.** Daerah-daerah kecil dengan tepi yang tajam tidak ada lagi. Tanggalnya kini berubah perlahan dari tempat ke tempat, seperti cuaca. Bagian selatan terang dan biru: musim yang kuat dengan titik tengah di bulan Januari. Ke arah utara melalui Sumatra, warnanya berubah menjadi hijau, yaitu Oktober, dan menjadi lebih gelap, karena musimnya melemah. Sulawesi terbagi oleh pegunungannya: satu pantai biru, dan pantai yang lain merah muda. Seram, Ambon, dan Kepala Burung di Papua berwarna jingga, dengan titik tengah di bulan Juni dan Juli.
+  - n: 41
+    en: "6af4aa6a5a4e"
+    id: |-
+      ## 5. Tiga jenis tahun
+
+      Kolom `kind` membagi sel-sel menjadi ketiga jenis diagram itu:
+  - n: 44
+    en: "3e4871e28e9b"
+    id: |-
+      **Apakah hasilnya benar?** Pada 2003, Edvin Aldrian dan Dwi Susanto membagi Indonesia menjadi tiga wilayah hujan, dengan metode lain dan data lain (ledger L107). Wilayah **A** adalah bagian selatan, dari Sumatra bagian selatan sampai Timor, dengan satu puncak antara November dan Maret. Wilayah **B** adalah barat laut, dari Sumatra bagian utara sampai Kalimantan barat laut, dengan dua puncak, pada Oktober sampai November dan pada Maret sampai Mei. Wilayah **C** adalah Maluku dan utara Sulawesi, dengan satu puncak pada Juni dan Juli.
+
+      - **A** terlihat jelas. Dari Jawa sampai Timor, 99 persen sel memiliki satu waktu basah, di sekitar Januari.
+      - **C** juga terlihat. Di sekitar Ambon dan Halmahera, 60 persen sel memiliki satu waktu basah di pertengahan tahun.
+      - **B** lebih sulit. Di barat laut Sumatra, hanya 26 persen sel yang termasuk jenis dengan dua waktu basah. Namun, kekuatan musimnya di sana 30, dibandingkan 88 dari Jawa sampai Timor. Lihat Medan: diagramnya memiliki puncak kecil di bulan Mei dan puncak besar di bulan Oktober. Penelitian itu menghitung tempat seperti ini sebagai *dua puncak*. Dalam aturan bab ini, puncak yang besar memiliki bobot lebih besar daripada yang kecil, sehingga Medan masuk kelas lain.
+
+      Jadi, dua wilayah pertama begitu kuat sehingga satu baris SQL menemukannya lagi, dalam data lain dan dengan metode lain. Yang ketiga bergantung pada definisi puncak. Hal ini penting sebelum Anda menggambar sebuah batas.
+  - n: 45
+    en: "218d61652c74"
+    id: |-
+      ## 6. Awal musim hujan
+
+      Bagi petani, pertanyaan lain yang penting: kapan hujannya *mulai*? BMKG, Badan Meteorologi, Klimatologi, dan Geofisika, memiliki aturan untuk ini. Musim hujan mulai pada dasarian pertama dengan sedikitnya **50 mm**, jika dua dasarian setelahnya juga memiliki sedikitnya 50 mm (ledger L108). Inilah lingkaran abu-abu dari bagian 3. (Ada cara kedua untuk memenuhi aturan ini: jumlah ketiga dasarian itu 150 mm. Bab ini tidak memakainya.)
+
+      Aturan ini memerlukan tetangga dalam waktu: dasarian sebelumnya, dan dua dasarian setelahnya. Bab 5 melakukannya dengan `lag` dan `lead`. Namun, di akhir tahun, tetangga dasarian 36 adalah dasarian 1. Penyelesaiannya adalah daftar yang lebih panjang: letakkan band terakhir sebelum yang pertama, dan dua band pertama setelah yang terakhir. Dengan begitu, setiap dasarian memiliki tetangganya:
+  - n: 47
+    en: "8659836f0577"
+    id: |-
+      | Baris | Fungsinya |
+      |---|---|
+      | 1 | menemukan setiap dasarian awal musim hujan. Sebuah tempat dapat memiliki lebih dari satu |
+      | 2 | menemukan dasarian terkering setiap sel, `kd`, dan menghitung dasarian dengan 50 mm atau lebih |
+      | 3 | mengambil awal yang pertama **setelah dasarian terkering**. Sel tanpa awal mendapat 40 jika selalu basah, dan 41 jika sebagian besar kering |
+
+      Di baris 2, `key` ditulis di samping `min(value)` tanpa fungsinya sendiri. SQLite lalu mengambilnya dari baris yang berisi nilai minimum. Ini kemampuan khusus SQLite.
+  - n: 50
+    en: "97ebb0de9d61"
+    id: |-
+      **Periksa sebelum lanjut.** Musim hujan mulai **lebih lambat di timur daripada di barat**. Di barat Jawa, musim itu mulai pada awal Oktober, dasarian 28. Di Jawa bagian timur pada bulan November, dan di Timor pada awal Desember, dasarian 34. Itu dua bulan untuk sekitar 2.000 km. Tabelnya memberikan rata-rata untuk jalur selebar dua derajat. Di sini rata-rata biasa boleh dipakai, karena hanya dasarian 24 sampai 36 yang dihitung, dan di dalamnya tidak ada pergantian dari 36 ke 1.
+
+      Putih adalah daratan yang musim hujannya tidak memiliki awal, karena tidak memiliki akhir: ke-36 dasarian semuanya memiliki 50 mm atau lebih. Itu hampir seperempat dari sel di peta ini. Abu-abu adalah kebalikannya, beberapa tempat kering tanpa tiga dasarian basah berturut-turut.
+
+      **Ini adalah rata-rata selama tiga puluh tahun.** Satu tahun tertentu dapat mulai jauh lebih awal atau lebih lambat. Untuk menanam, pakai prakiraan BMKG. Nilai rata-rata juga lebih halus daripada tahun mana pun yang sebenarnya, sehingga aturan yang dibuat untuk satu tahun memberikan tanggal yang sedikit berbeda di sini.
+  - n: 51
+    en: "adc409dc1379"
+    id: |-
+      ## 7. Berapa lama musim hujan berlangsung?
+
+      Kolom `wet` menghitung dasarian dengan sedikitnya 50 mm:
+  - n: 54
+    en: "4e4411f7ed6b"
+    id: |-
+      **Hal yang sama tanpa tabel,** dengan sebuah peringatan. `calc` juga dapat menghitung. Namun, `--calc "sum(A>=50)"` tampak benar dan ternyata salah: perbandingannya hanya berlaku untuk band terakhir (ledger L93). Kerjakan dalam dua langkah, mula-mula 1 untuk setiap dasarian basah, lalu jumlahnya. Setelah itu bandingkan dengan tabelnya di satu tempat:
+  - n: 56
+    en: "976503189b51"
+    id: |-
+      Keduanya memberikan **15** dasarian untuk Jakarta, yaitu lima bulan.
+  - n: 57
+    en: "25803deb7556"
+    id: |-
+      ## Coba sendiri
+
+      - **Kota Anda.** Tambahkan satu baris ke `cities.csv`, dengan letaknya dan tempat kosong untuk diagramnya, lalu jalankan lagi bagian 2 dan 3. Namanya ditulis di `words.csv`.
+      - **Batas lain.** 50 mm adalah aturan untuk Indonesia. Ganti dengan 25 mm di bagian 6, lalu periksa daerah putih mana yang mendapat awal musim.
+      - **Akhir musim.** Pakai aturan kebalikannya: tiga dasarian di bawah 50 mm, setelah satu dasarian di atasnya. Beginilah BMKG mendefinisikan awal musim kemarau (ledger L108).
+      - **Satu waktu basah atau dua?** Gambar `(c2*c2+s2*s2)/(c1*c1+s1*s1)` sebagai peta. Di mana nilainya mendekati 1?
+      - **Data lain untuk setahun.** Suhu, NDVI, tinggi muka air sungai, penjualan tiket: apa pun dengan 12 atau 36 band dapat diolah dengan cara yang sama.
+  - n: 58
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 60
+    en: "d04db279da88"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | Tanggal rata-ratanya di pertengahan tahun, padahal di sana tidak ada puncak | Tanggal dirata-ratakan seperti angka biasa | `sin` dan `cos`, seperti di bagian 4 |
+      | Garis tajam antara Desember dan Januari | Warnanya tidak mengelilingi lingkaran | Warna pertama dan terakhir harus bertetangga |
+      | `no such function: json_each` | SQLite yang lama | Environment dari Bab 0 |
+      | Musim yang mulai pada Desember atau Januari tidak ada | Dasarian 36 tidak memiliki tetangga dalam daftar | Letakkan `band_36` sebelum daftar, dan `band_1, band_2` setelahnya |
+      | `sum(A>=50)` memberikan angka yang besar | Perbandingannya hanya berlaku untuk band terakhir | Dua langkah, seperti di bagian 7 |
+      | Kota di tepi pantai tidak memiliki data | Selnya adalah laut | Sel terdekat yang memiliki hujan, seperti di bagian 2 |
+  - n: 61
+    en: "21503d417e0a"
+    id: |-
+      ## Selanjutnya
+
+      Bab ini menjelaskan tahun **rata-rata**. Kejadian tunggal tidak termasuk dalam rata-rata, dan beberapa di antaranya mengubah sebuah tempat secara permanen. [Bab 14: Membandingkan peta lama dan citra satelit](14-old-map-and-satellite-images.ipynb) memberikan posisi di Bumi kepada sebuah peta lama, dan membandingkannya dengan citra satelit saat ini.
+
+      *Hujan: CHIRPS3, Climate Hazards Center, UC Santa Barbara, CC BY 4.0, rata-rata 1991 sampai 2020 yang dibuat untuk bab ini. Tempat: Natural Earth.*

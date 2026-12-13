@@ -1,0 +1,1960 @@
+# Bab 0, edisi Bahasa Indonesia. Build: python tools/i18n.py build 0
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch00.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 0
+source: en/00-one-command-one-file.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "# a folder outside the repository; see src/oneline.py to choose it": "# folder di luar repositori; lihat src/oneline.py untuk memilihnya"
+  "#| fig-alt: \"A grey relief of the western part of Lake Toba, lit from the upper left. The lake is a smooth plain with steep walls around it. The right edge of the picture cuts the lake in two.\"": "#| fig-alt: \"Relief abu-abu bagian barat Danau Toba, disinari dari kiri atas. Danaunya berupa dataran halus yang dikelilingi dinding curam. Tepi kanan gambar memotong danau menjadi dua.\""
+  "#| fig-alt: \"White contour lines on black. They are close together on the steep slopes of the crater, and there are none on the lake.\"": "#| fig-alt: \"Garis kontur putih di atas hitam. Garis-garis itu rapat di lereng kawah yang curam, dan tidak ada di danau.\""
+  "#| fig-alt: \"A nearly white picture. Only a few grey spots are left in two corners.\"": "#| fig-alt: \"Gambar yang hampir seluruhnya putih. Hanya beberapa bercak abu-abu yang tersisa di dua sudut.\""
+  "#| fig-alt: \"The same land in grey: dark valleys, a grey lake and pale mountains.\"": "#| fig-alt: \"Daratan yang sama dalam abu-abu: lembah gelap, danau abu-abu, dan pegunungan pucat.\""
+  "#| fig-alt: \"A coloured relief of Lake Toba. The blue lake surrounds the long, tilted island Samosir. Steep walls stand around the water, and the land falls away to green lowlands in the north-east and south-west.\"": "#| fig-alt: \"Relief berwarna Danau Toba. Danau biru mengelilingi Samosir, pulau yang panjang dan miring. Dinding curam berdiri di sekeliling air, dan daratan menurun ke dataran rendah hijau di timur laut dan barat daya.\""
+  "#| fig-alt: \"Lake Toba cut out of the map, with the land up to five kilometres from the shore. The outer border is a chain of round arcs. In the middle of Samosir there is a hole, because the inner part of the island is farther from the water.\"": "#| fig-alt: \"Danau Toba yang dipotong dari peta, bersama daratan sampai lima kilometer dari pantainya. Batas luarnya berupa rangkaian busur. Di tengah Samosir ada lubang, karena bagian dalam pulau itu lebih jauh dari air.\""
+  "#| fig-alt: \"The relief of Lake Toba in grey, very slightly turned, in cells of 100 metres.\"": "#| fig-alt: \"Relief Danau Toba dalam abu-abu, sedikit sekali terputar, dengan sel 100 meter.\""
+  "#| fig-alt: \"The relief of the district Samosir: the long island, and a part of the western shore. Everything else is empty.\"": "#| fig-alt: \"Relief Kabupaten Samosir: pulau yang panjang, dan sebagian pantai barat. Selain itu semuanya kosong.\""
+  "#| fig-alt: \"The relief turned by 45 degrees. The lake now lies from left to right.\"": "#| fig-alt: \"Relief yang diputar 45 derajat. Danaunya kini membentang dari kiri ke kanan.\""
+  "#| fig-alt: \"The coloured map of Lake Toba with a black frame.\"": "#| fig-alt: \"Peta berwarna Danau Toba dengan bingkai hitam.\""
+  "#| fig-alt: \"The map of Lake Toba in large blurred squares. The blue ring around Samosir can still be seen.\"": "#| fig-alt: \"Peta Danau Toba dalam kotak-kotak besar yang kabur. Cincin biru di sekeliling Samosir masih terlihat.\""
+  "#| fig-alt: \"White marks the land between 901 and 1,001 metres: a fringe around the lake, broad in the south-east and on Samosir, and a wide band on the outer slopes in the north-east.\"": "#| fig-alt: \"Putih menandai daratan antara 901 dan 1.001 meter: pinggiran di sekeliling danau, yang lebar di tenggara dan di Samosir, dan jalur lebar di lereng luar di timur laut.\""
+  "#| fig-alt: \"Four grey tones: lowland, lake, middle heights and mountains.\"": "#| fig-alt: \"Empat nada abu-abu: dataran rendah, danau, ketinggian menengah, dan pegunungan.\""
+  "#| fig-alt: \"The same four tones, with smooth large areas and no small spots.\"": "#| fig-alt: \"Empat nada yang sama, dengan daerah-daerah luas yang halus dan tanpa bintik kecil.\""
+  "#| fig-alt: \"The relief as if built from pale squares: each summit has spread into a block of two kilometres.\"": "#| fig-alt: \"Relief yang seolah tersusun dari kotak-kotak pucat: setiap puncak melebar menjadi blok dua kilometer.\""
+  "#| fig-alt: \"The distance to the lake as a grey ramp: black on the water, and paler outwards in rounded rings. The middle of Samosir is a little paler than its shore.\"": "#| fig-alt: \"Jarak ke danau sebagai gradasi abu-abu: hitam di air, dan makin pucat ke arah luar dalam cincin-cincin membulat. Bagian tengah Samosir sedikit lebih pucat daripada pantainya.\""
+  "#| fig-alt: \"The relief with low light from the left. The land is dark, and only western slopes are bright.\"": "#| fig-alt: \"Relief dengan cahaya rendah dari kiri. Daratannya gelap, dan hanya lereng barat yang terang.\""
+  "#| fig-alt: \"A softer relief, with detail also on the slopes that face away.\"": "#| fig-alt: \"Relief yang lebih lembut, dengan rincian yang juga terlihat di lereng yang membelakangi cahaya.\""
+  "#| fig-alt: \"A harsh relief. Even the gentle slopes in the north-east show every valley.\"": "#| fig-alt: \"Relief yang keras. Bahkan lereng landai di timur laut memperlihatkan setiap lembah.\""
+  "#| fig-alt: \"Steep land is pale: the walls around the lake form a bright, broken ring.\"": "#| fig-alt: \"Daratan yang curam berwarna pucat: dinding di sekeliling danau membentuk cincin terang yang terputus-putus.\""
+  "#| fig-alt: \"The walls and the eroded mountains are bright, and the plateaus are nearly black.\"": "#| fig-alt: \"Dinding kawah dan pegunungan yang tererosi terang, dan plato-platonya hampir hitam.\""
+  "#| fig-alt: \"The shore of the lake and of Samosir as a dark line, and the same height as a long wiggly line on the outer slopes in the north and the south.\"": "#| fig-alt: \"Garis pantai danau dan Samosir sebagai garis gelap, dan ketinggian yang sama sebagai garis panjang berkelok-kelok di lereng luar di utara dan selatan.\""
+  "#| fig-alt: \"Nested areas with dark borders, one for each band of height.\"": "#| fig-alt: \"Daerah-daerah bersarang dengan batas gelap, satu untuk setiap rentang ketinggian.\""
+  "#| fig-alt: \"White is visible from the volcano: the north-west of the lake, a wide area of water in the south, the western slope of Samosir, and the walls of the crater at the far ends. The east side behind Samosir is black.\"": "#| fig-alt: \"Putih berarti terlihat dari gunung api itu: bagian barat laut danau, wilayah air yang lebar di selatan, lereng barat Samosir, dan dinding kawah di ujung-ujung yang jauh. Sisi timur di belakang Samosir hitam.\""
+  "#| fig-alt: \"Lake Toba from space: dark water with bright streaks, green land with brown fields, a few white clouds in the east. The upper right corner is black.\"": "#| fig-alt: \"Danau Toba dari angkasa: air gelap dengan guratan terang, daratan hijau dengan ladang cokelat, dan beberapa awan putih di timur. Sudut kanan atas hitam.\""
+  "#| fig-alt: \"The same image in strong colours: plants are bright green, bare fields pink and orange, and water is black.\"": "#| fig-alt: \"Citra yang sama dengan warna kuat: tumbuhan hijau terang, ladang terbuka merah muda dan jingga, dan air hitam.\""
+  "#| fig-alt: \"The image in pale colours. The water shows bands and swirls.\"": "#| fig-alt: \"Citra dengan warna pucat. Airnya memperlihatkan jalur dan pusaran.\""
+  "#| fig-alt: \"Dense plants are pale, fields grey, and water and clouds dark.\"": "#| fig-alt: \"Vegetasi lebat pucat, ladang abu-abu, serta air dan awan gelap.\""
+  "#| fig-alt: \"A map of plants: dark green forests, yellowish fields and a blue lake.\"": "#| fig-alt: \"Peta tumbuhan: hutan hijau tua, ladang kekuningan, dan danau biru.\""
+  "#| fig-alt: \"The lake in black on a white ground, and a few black spots in the clouds.\"": "#| fig-alt: \"Danau hitam di atas latar putih, dan beberapa bintik hitam di awan.\""
+  "#| fig-alt: \"The natural image. The empty corner has disappeared.\"": "#| fig-alt: \"Citra warna alami. Sudut yang kosong sudah hilang.\""
+  "#| fig-alt: \"The natural image with harder edges along the fields and the shore.\"": "#| fig-alt: \"Citra warna alami dengan tepi yang lebih tegas di sepanjang ladang dan pantai.\""
+  "#| fig-alt: \"White areas on black: the mountains in the west, the ridge of Samosir and some heights in the east.\"": "#| fig-alt: \"Daerah putih di atas hitam: pegunungan di barat, punggungan Samosir, dan beberapa tempat tinggi di timur.\""
+  "#| fig-alt: \"Rain in March 2023 over Sumatra and Malaysia in grey. The south of Sumatra is the palest, and the north-east of Malaysia the darkest.\"": "#| fig-alt: \"Curah hujan Maret 2023 di Sumatra dan Malaysia dalam abu-abu. Sumatra bagian selatan paling pucat, dan Malaysia bagian timur laut paling gelap.\""
+  "#| fig-alt: \"A picture of two tones: the sea is black, and all land is white.\"": "#| fig-alt: \"Gambar dengan dua nada: laut hitam, dan semua daratan putih.\""
+  "#| fig-alt: \"The rain of the year 2023 in grey. The brightest area is in the east of Malaysia, and there are bright spots in the west and north of Sumatra. The sea is black.\"": "#| fig-alt: \"Curah hujan tahun 2023 dalam abu-abu. Daerah paling terang ada di timur Malaysia, dan ada bercak-bercak terang di barat dan utara Sumatra. Lautnya hitam.\""
+  "#| fig-alt: \"The number of wet months in grey, in steps. Many in the west of Sumatra and in parts of Malaysia, and few in the dark areas between.\"": "#| fig-alt: \"Jumlah bulan basah dalam abu-abu, bertingkat-tingkat. Banyak di barat Sumatra dan di sebagian Malaysia, dan sedikit di daerah-daerah gelap di antaranya.\""
+  "#| fig-alt: \"March minus the mean in grey: pale in the south of Sumatra, and darkest in the east of Malaysia.\"": "#| fig-alt: \"Maret dikurangi rata-rata dalam abu-abu: pucat di selatan Sumatra, dan paling gelap di timur Malaysia.\""
+  "#| fig-alt: \"March between the driest and the wettest month, in grey: bright in the south of Sumatra, black in the north-east of Malaysia.\"": "#| fig-alt: \"Maret di antara bulan terkering dan terbasah, dalam abu-abu: terang di selatan Sumatra, hitam di timur laut Malaysia.\""
+  "#| fig-alt: \"The sea around Java in grey. The land is empty. South of Java lies a dark band of cold water with long streaks to the south.\"": "#| fig-alt: \"Laut di sekitar Jawa dalam abu-abu. Daratannya kosong. Di selatan Jawa terbentang jalur gelap air dingin dengan guratan panjang ke arah selatan.\""
+  "#| fig-alt: \"The same area upside down, in black and white: Borneo hangs below Java, and Sumatra is at the lower left.\"": "#| fig-alt: \"Daerah yang sama dalam keadaan terbalik, hitam putih: Kalimantan tergantung di bawah Jawa, dan Sumatra ada di kiri bawah.\""
+  "#| fig-alt: \"The map of Lake Toba in 16 colours, with hard steps between them.\"": "#| fig-alt: \"Peta Danau Toba dalam 16 warna, dengan peralihan yang tegas di antaranya.\""
+  "#| fig-alt: \"A strange colourful relief: steep walls in red and pink, plateaus in cyan, lowlands and the lake in green.\"": "#| fig-alt: \"Relief aneh yang penuh warna: dinding curam merah dan merah muda, plato sian, serta dataran rendah dan danau hijau.\""
+  "#| fig-alt: \"31 dots, spread over the area, with a small group in the middle on the east side of Samosir.\"": "#| fig-alt: \"31 titik yang tersebar di seluruh daerah, dengan satu kelompok kecil di tengah, di sisi timur Samosir.\""
+  "#| fig-alt: \"The districts with straight, angular borders. Small gaps and overlaps show where neighbours no longer fit.\"": "#| fig-alt: \"Kabupaten-kabupaten dengan batas lurus yang bersudut. Celah dan tumpang tindih kecil menunjukkan tempat tetangga tidak lagi berimpit.\""
+  "#| fig-alt: \"The districts with simple borders that fit together everywhere.\"": "#| fig-alt: \"Kabupaten-kabupaten dengan batas sederhana yang berimpit di semua tempat.\""
+  "#| fig-alt: \"One large shape without inner borders.\"": "#| fig-alt: \"Satu bentuk besar tanpa batas di dalamnya.\""
+  "#| fig-alt: \"Fourteen overlapping rectangles.\"": "#| fig-alt: \"Empat belas persegi panjang yang saling tumpang tindih.\""
+  "#| fig-alt: \"A polygon with few corners. Its corners are the outermost towns.\"": "#| fig-alt: \"Poligon dengan sedikit sudut. Sudut-sudutnya adalah kota-kota terluar.\""
+  "#| fig-alt: \"The lake covered by a grid of hexagons, which has the form of a ring.\"": "#| fig-alt: \"Danau yang tertutup grid segi enam, yang berbentuk cincin.\""
+  "#| fig-alt: \"The districts cut off straight at the edges of a rectangle around the lake.\"": "#| fig-alt: \"Kabupaten-kabupaten yang terpotong lurus di tepi sebuah persegi panjang di sekeliling danau.\""
+  "#| fig-alt: \"A ring around the lake, 5 km wide, cut into pieces by the borders of the districts.\"": "#| fig-alt: \"Cincin selebar 5 km di sekeliling danau, terpotong-potong oleh batas kabupaten.\""
+  "#| fig-alt: \"The districts with a large hole in the form of the lake and its surroundings. Inside the hole lies a small rest of Samosir.\"": "#| fig-alt: \"Kabupaten-kabupaten dengan lubang besar berbentuk danau dan sekitarnya. Di dalam lubang itu ada sisa kecil Samosir.\""
+  "#| fig-alt: \"The map of Lake Toba in pale colours with a soft grey shade.\"": "#| fig-alt: \"Peta Danau Toba dalam warna pucat dengan bayangan abu-abu yang lembut.\""
+  "#| fig-alt: \"Two rectangles side by side, a wide one on the left and a narrow one on the right.\"": "#| fig-alt: \"Dua persegi panjang berdampingan, yang lebar di kiri dan yang sempit di kanan.\""
+  "#| fig-alt: \"The blue part of the map in grey. The lake is the brightest area.\"": "#| fig-alt: \"Bagian biru dari peta dalam abu-abu. Danaunya adalah daerah yang paling terang.\""
+  "#| fig-alt: \"The four classes as polygons with dark, stepped outlines.\"": "#| fig-alt: \"Keempat kelas sebagai poligon dengan garis luar gelap yang berundak.\""
+  "#| fig-alt: \"Twelve dots in three rows of four.\"": "#| fig-alt: \"Dua belas titik dalam tiga baris berisi empat.\""
+  "#| fig-alt: \"Grey discs around the towns. Where they overlap they are brighter, most of all at the east side of Samosir.\"": "#| fig-alt: \"Cakram abu-abu di sekeliling kota-kota. Di tempat cakram bertumpuk warnanya lebih terang, terutama di sisi timur Samosir.\""
+  "#| fig-alt: \"The northern end of Lake Toba in grey relief, with steep walls on three sides.\"": "#| fig-alt: \"Ujung utara Danau Toba dalam relief abu-abu, dengan dinding curam di tiga sisi.\""
+  "#| fig-alt: \"Smooth contour lines, one every 200 metres.\"": "#| fig-alt: \"Garis kontur yang halus, satu setiap 200 meter.\""
+  "#| fig-alt: \"Flat land is white: the lake, large parts of the north-east and of the plateau in the west, and the plain at the south-eastern end of the lake.\"": "#| fig-alt: \"Tanah datar berwarna putih: danau, sebagian besar timur laut dan plato di barat, dan dataran di ujung tenggara danau.\""
+  "#| fig-alt: \"The outline of Lake Toba with Samosir as an island, in small steps.\"": "#| fig-alt: \"Garis luar Danau Toba dengan Samosir sebagai pulau, dalam undakan kecil.\""
+  "#| fig-alt: \"The height colours of Lake Toba without shade: green lowlands, a blue lake and sand-coloured mountains.\"": "#| fig-alt: \"Warna ketinggian Danau Toba tanpa bayangan: dataran rendah hijau, danau biru, dan pegunungan berwarna pasir.\""
+  "#| fig-alt: \"A square piece of the relief with Parapat in its middle. The lake runs through it from the upper left to the lower right.\"": "#| fig-alt: \"Potongan relief berbentuk persegi dengan Parapat di tengahnya. Danau melintas dari kiri atas ke kanan bawah.\""
+  "#| fig-alt: \"A rounded map of the world with black land and grey seas. Indonesia is in the middle, the Pacific to the right, and South America is cut into two pieces at the edges.\"": "#| fig-alt: \"Peta dunia berbentuk membulat dengan daratan hitam dan laut abu-abu. Indonesia di tengah, Samudra Pasifik di kanan, dan Amerika Selatan terpotong menjadi dua di tepi-tepinya.\""
+  "#| fig-alt: \"The old map of Lake Toba in green, brown and light blue, with its black grid, now very slightly turned.\"": "#| fig-alt: \"Peta lama Danau Toba dalam hijau, cokelat, dan biru muda, dengan grid hitamnya, yang kini sedikit sekali terputar.\""
+  "#| fig-alt: \"The old map and the satellite image through each other. The shore of the lake is the same in both, and the old grid lies over the fields of today.\"": "#| fig-alt: \"Peta lama dan citra satelit saling menembus. Garis pantai danau sama pada keduanya, dan grid lama terbentang di atas ladang-ladang masa kini.\""
+  "#| fig-alt: \"A mosaic of grey polygons with straight sides, one around each of the 80 places.\"": "#| fig-alt: \"Mosaik poligon abu-abu bersisi lurus, satu di sekeliling setiap tempat dari 80 tempat itu.\""
+  "#| fig-alt: \"A grey surface with sharp edges between flat triangles. Along the edges the steps of the nearest points are visible.\"": "#| fig-alt: \"Permukaan abu-abu dengan tepi yang tajam di antara segitiga-segitiga datar. Di sepanjang tepinya terlihat undakan dari titik terdekat.\""
+  "#| fig-alt: \"A smooth grey surface with a bright or dark spot around each of the 80 places.\"": "#| fig-alt: \"Permukaan abu-abu yang halus dengan bercak terang atau gelap di sekeliling setiap tempat dari 80 tempat itu.\""
+  "#| fig-alt: \"The size of the error in grey. It is dark near the 80 places and bright along the steep mountains between them.\"": "#| fig-alt: \"Besar galat dalam abu-abu. Gelap di dekat 80 tempat itu, dan terang di sepanjang pegunungan curam di antaranya.\""
+  "#| fig-alt: \"The greenness of 2018: pale land, a dark lake, and grey veils of cloud at the left and right edges.\"": "#| fig-alt: \"Kehijauan tahun 2018: daratan pucat, danau gelap, dan selubung awan abu-abu di tepi kiri dan kanan.\""
+  "#| fig-alt: \"Samosir and the land around the lake are pale grey. Red patches stand in the north-east and some small ones elsewhere, and light blue patches at the western and eastern edges.\"": "#| fig-alt: \"Samosir dan daratan di sekeliling danau berwarna abu-abu pucat. Ada bercak-bercak merah di timur laut dan beberapa yang kecil di tempat lain, serta bercak biru muda di tepi barat dan timur.\""
+  "#| fig-alt: \"The difference in grey. Most land is of an even grey, with dark and bright patches in the north-east. The lake has large soft shapes.\"": "#| fig-alt: \"Selisihnya dalam abu-abu. Sebagian besar daratan abu-abu merata, dengan bercak gelap dan terang di timur laut. Danaunya memperlihatkan bentuk-bentuk besar yang lembut.\""
+  "#| fig-alt: \"White patches on black. The largest ones stand at the eastern edge.\"": "#| fig-alt: \"Bercak-bercak putih di atas hitam. Yang terbesar ada di tepi timur.\""
+  "#| fig-alt: \"The usual map of the world in grey, with America on the left and Asia on the right. Land is black.\"": "#| fig-alt: \"Peta dunia yang biasa dalam abu-abu, dengan Amerika di kiri dan Asia di kanan. Daratannya hitam.\""
+  "# Rain: the sum over the bands must be the sum of the twelve numbers at one place, and the two kinds of water must agree": "# Hujan: jumlah semua band harus sama dengan jumlah dua belas angka di satu tempat, dan kedua jenis air harus cocok"
+cells:
+  - n: 0
+    en: "67b7d5eaa424"
+    id: |-
+      ---
+      title: "Bab 0: Satu perintah, satu file"
+      glance:
+        story: "Pengantar untuk pemula, dengan perintah-perintah GDAL dalam contoh pendek. Bab-bab yang lebih panjang dimulai di Bab 1. Kembalilah ke sini jika Anda memerlukan sebuah perintah"
+        build: "Peta Danau Toba dengan lima perintah pendek, peta yang sama dalam satu baris, lalu koleksi 166 kasus sehari-hari, yang sebagian besar selesai dengan satu baris"
+        needs: "Instalasi conda seperti Miniforge. Setelah instalasi, koneksi internet tidak diperlukan: semua data ada di folder bab ini"
+        time: "Perintah-perintahnya selesai dalam kurang dari enam menit saat diuji, ditambah waktu untuk memasang GDAL. Pengantarnya, bagian 1 sampai 9, hanya memerlukan setengah menit dari waktu itu"
+        level: "Pemula: belum perlu mengenal GDAL"
+      ---
+  - n: 1
+    en: "53b42c2754b4"
+    id: |-
+      # Bab 0: Satu perintah, satu file
+
+      Bab-bab berikutnya berisi baris perintah yang panjang. Baris yang panjang terdiri dari beberapa perintah kecil, dan setiap perintah itu mudah.
+
+      Bab ini menjelaskan perintah-perintah kecil itu. Mula-mula satu perintah membaca satu file dan tidak mengubah apa pun. Lalu satu perintah membuat file baru dari file lain, kemudian satu file dari dua file. Pada akhirnya, perintah-perintah yang sama digabungkan dalam satu baris, dan Anda dapat membacanya.
+
+      Setelah pengantar ini ada sebuah **koleksi**: kasus-kasus dari pekerjaan sehari-hari dengan relief, citra satelit, data iklim, dan tabel. Setiap kasus berisi satu pertanyaan pendek, satu baris perintah, dan penjelasan singkat. Anda tidak perlu membacanya secara berurutan.
+
+      Tempatnya adalah **Danau Toba** di Sumatra, kawah sebuah gunung api purba yang sangat besar. Di danau itu terletak Pulau Samosir, yang disebut sebagai pulau terbesar di dalam sebuah pulau di dunia (ledger L89).
+  - n: 2
+    en: "8647ff862b1d"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - membaca isi sebuah file;
+      - membaca setiap perintah GDAL sebagai empat bagian: program, masukan, keluaran, dan opsi;
+      - membuat file baru dari satu file, dan dari dua file;
+      - mengenali penyebab paling umum mengapa sebuah hasil terlihat salah;
+      - menggabungkan dua perintah dalam satu baris, dan memahami gunanya;
+      - menulis kueri pertama untuk sebuah tabel;
+      - membaca baris yang panjang dengan membaginya menjadi langkah-langkah;
+      - membuka file netCDF dan HDF5, dan menghitung dengan banyak tanggal;
+      - menemukan baris yang tepat untuk sebagian besar pekerjaan sehari-hari dengan raster dan tabel.
+  - n: 3
+    en: "f18aaeadecb1"
+    id: |-
+      **Sebelum menjalankan** bab ini, buat environment dari bagian 1. Tempelkan baris-barisnya satu per satu ke terminal, atau jalankan dari notebook ini. Jika Anda sudah mengenal GDAL, baca bagian 8 lalu lanjutkan ke [Bab 1](01-other-side-of-the-earth.ipynb).
+  - n: 4
+    en: "0a95088c888e"
+    id: |-
+      ## 1. GDAL, dan tempat untuk bekerja
+
+      [GDAL](https://gdal.org/) adalah pustaka untuk data geospasial yang dilengkapi program-program baris perintah. Pasang GDAL bersama perangkat lunak lain untuk seri ini, dari folder repositori:
+
+      ```
+      conda env create -f environment.yml
+      conda activate gdal-oneliners
+      ```
+
+      **Di terminal:** buat folder kosong, masuk ke sana, lalu salin ke dalamnya file-file dari [`sample-data/ch00`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch00).
+
+      **Di notebook ini:** sel berikut melakukannya untuk Anda. Sel itu juga menambahkan `%%line`. Sel yang diawali `%%line` berisi baris-baris perintah, masing-masing pada barisnya sendiri, dan meneruskannya tanpa perubahan ke shell sistem operasi Anda. Yang Anda lihat di sel seperti itu sama dengan yang akan Anda tempelkan ke terminal. Situs web ini tidak menampilkan baris `%%line`.
+  - n: 7
+    en: "4dc22480e9bf"
+    id: |-
+      **Periksa sebelum lanjut.** Jika sebuah nomor versi muncul, GDAL sudah berfungsi. Seri ini diuji dengan versi 3.12.3 (ledger L1). Jika jawabannya "not recognized" atau "command not found", environment belum aktif: jalankan `conda activate gdal-oneliners` sekali lagi.
+
+      Program `gdal` masih baru, dan pembuatnya mungkin masih akan mengubahnya (ledger L2). Anda mungkin mengenal program-program yang lebih lama, seperti `gdalwarp` dan `ogr2ogr`. Semuanya tetap berfungsi, dan bagian 9 membandingkan kedua kelompok itu.
+  - n: 8
+    en: "e458e05f7f5b"
+    id: |-
+      ## 2. Satu file, dan tidak ada yang berubah
+
+      Data geospasial hadir dalam dua bentuk. **Raster** adalah grid berisi angka, misalnya ketinggian. Layer **vektor** adalah tabel yang setiap barisnya memiliki sebuah bentuk, misalnya sebuah kabupaten.
+
+      Mulailah dengan membaca isi sebuah raster. Perintah ini hanya membaca, jadi filenya tidak dapat rusak:
+  - n: 10
+    en: "94fa57bde8c8"
+    id: |-
+      Teksnya banyak, dan untuk saat ini lima fakta sudah cukup:
+
+      | Yang dicari | Di sini | Artinya |
+      |---|---|---|
+      | `Size is` | 1260, 1710 | jumlah kolom dan baris |
+      | `ID["EPSG",4326]` | yang terakhir di blok panjang itu | koordinatnya bujur dan lintang, dalam derajat |
+      | `Pixel Size` | 0.000556 | lebar satu sel dalam derajat, di sini sekitar 60 m |
+      | `Upper Left`, `Lower Right` | 98,3 sampai 99,0 BT, 2,15 sampai 3,1 LU | letak raster |
+      | `Type=Int16` | di bagian akhir | bilangan bulat, yang boleh negatif |
+
+      Sekarang sebuah file vektor. `--summary` membuat jawabannya singkat:
+  - n: 12
+    en: "6ca322327489"
+    id: |-
+      File itu memiliki satu layer, `district`, yang terdiri dari poligon. Perintah kedua menulis tabelnya ke **layar**, yang oleh GDAL disebut `/vsistdout/`. Isinya kabupaten dan kota di sekitar danau, dan danaunya sendiri juga menjadi salah satu barisnya (ledger L66). Selanjutnya semuanya kita sebut kabupaten saja.
+
+      Satu pertanyaan lagi. Seberapa tinggi permukaan air di satu titik danau, pada 98,6 BT dan 2,8 LU?
+  - n: 14
+    en: "677511f86742"
+    id: |-
+      Angka terakhir adalah ketinggian permukaan air: **901 m**. Bagian 5 memakainya.
+  - n: 15
+    en: "d42c070cb151"
+    id: |-
+      ## 3. Satu file masuk, satu file keluar
+
+      Hampir setiap perintah GDAL memiliki empat bagian yang sama:
+
+      ```
+      gdal raster hillshade     west.tif     shade_west.png     --overwrite
+      program                   masukan      keluaran           opsi
+      ```
+
+      `hillshade` menghitung tampilan daratan jika cahaya datang dari kiri atas. Akhiran `.png` memberi tahu GDAL jenis file yang Anda inginkan:
+  - n: 18
+    en: "b2030f87ed7d"
+    id: |-
+      **Periksa sebelum lanjut.** Satu perintah pendek menghasilkan gambar bentang alam. Bagian yang datar adalah danau, dan lereng curam di sekelilingnya adalah bibir kawah. Gambar itu berakhir di tengah danau, karena sisanya ada di file lain. Bagian 5 menggabungkan kedua file itu.
+
+      `--overwrite` mengizinkan GDAL menimpa file yang sudah ada. Tanpa opsi ini, perintah yang sama berhasil satu kali dan ditolak pada kali kedua. Ini melindungi file Anda, jadi jangan tulis opsi ini jika Anda tidak yakin.
+
+      Perintah lain dari jenis ini hanya berbeda satu kata. Jalankan satu per satu, dan lihat setiap hasilnya di program seperti [QGIS](https://qgis.org/):
+  - n: 20
+    en: "6cff8871d3c7"
+    id: |-
+      | Perintah | Hasilnya |
+      |---|---|
+      | `resize` | sel yang lebih sedikit dan lebih besar. 315 kolom, dan 0 berarti "sebanyak baris yang diperlukan". `-r average` mengambil rata-rata sel lama |
+      | `clip` | sepotong raster. Keempat angkanya adalah barat, selatan, timur, dan utara |
+      | `reproject` | daratan yang sama dalam sistem koordinat lain, di sini UTM zona 47 utara, yang memakai satuan meter |
+      | `slope` | kemiringan setiap sel, dalam derajat |
+      | `contour` | **raster masuk, vektor keluar:** satu garis setiap 100 m, dengan ketinggian di kolom `height` |
+
+      File vektor bekerja dengan cara yang sama. Akhiran nama keluaran menentukan formatnya:
+  - n: 23
+    en: "6455ca5d2083"
+    id: |-
+      Yang kedua mengonversi ke arah sebaliknya, dari vektor ke raster. Perintah itu menggambar garis kontur dengan angka 255, yaitu putih, di atas latar 0, yaitu hitam. Yang ketiga tampak tidak penting, padahal tanpanya Anda **tidak akan melihat apa pun**. `rasterize` menulis catatan di dalam file bahwa 0 berarti "tanpa data". Dalam file PNG, sel tanpa data menjadi transparan. Akibatnya latar hitam akan hilang, dan yang tersisa hanya garis putih di halaman putih. `edit --nodata none` menghapus catatan itu. Perintah ini mengubah filenya sendiri, tetapi tidak satu pun angka di dalamnya.
+
+      Yang terakhir hanya mengganti format. `rasterize` tidak dapat menulis file PNG secara langsung, sehingga perintah itu menulis GeoTIFF (`.tif`) lebih dulu, yang dapat dibaca dan ditulis oleh setiap perintah.
+  - n: 24
+    en: "e8e049b06506"
+    id: |-
+      ## 4. Jika hasilnya terlihat salah
+
+      Hasil yang salah biasanya disebabkan oleh salah satu dari beberapa hal saja. Inilah yang paling umum. Ubah ketinggian menjadi gambar:
+  - n: 27
+    en: "8a2dc3b9346d"
+    id: |-
+      Gambarnya hampir putih, dan GDAL sudah mencetak peringatan. Gambar PNG abu-abu dapat menyimpan angka sampai 255, atau sampai 65.535 dalam bentuknya yang lebih besar. GDAL memakai bentuk yang kecil, dan setiap ketinggian di atas 255 m menjadi 255, yaitu putih. Hampir seluruh daratan ini lebih tinggi dari itu.
+
+      Angka-angkanya harus disesuaikan dulu dengan rentang tersebut. Itu pun cukup dengan satu perintah. Perintah ini membuat tempat terendah hitam dan tempat tertinggi putih:
+  - n: 30
+    en: "04b8f57979de"
+    id: |-
+      **Periksa sebelum lanjut.** Bacalah apa yang dicetak sebuah perintah. Peringatan tidak menghentikannya, dan filenya tetap dibuat, tetapi isinya mungkin bukan yang Anda inginkan. Jika sebuah perintah tidak mencetak apa pun, perintah itu tidak menemukan masalah.
+  - n: 31
+    en: "7dc450e5a122"
+    id: |-
+      ## 5. Dua file masuk, satu file keluar
+
+      Data relief dibagi dalam tile, dan di sini batas antara dua tile melintas di tengah danau. `mosaic` menyatukannya. Nama terakhir selalu keluarannya:
+  - n: 33
+    en: "62c59aa5c8c4"
+    id: |-
+      Perintah berikutnya juga memerlukan dua file: sebuah raster, dan sebuah file teks kecil berisi warna.
+  - n: 36
+    en: "883b5b5496f7"
+    id: |-
+      Setiap baris berisi ketinggian dan warna, yaitu merah, hijau, dan biru dari 0 sampai 255. Di antara dua baris, GDAL mencampur warnanya. Baris pertama adalah komentar untuk pembaca.
+
+      Empat baris di antaranya untuk danau. Permukaan air berada pada 901 m, sehingga warnanya biru antara 900,5 dan 901,5 m, dan hijau lagi tepat di bawah dan di atasnya. **Dengan cara ini danau memperoleh warnanya tanpa file tentang danau.**
+
+      Sekarang hitung bayangannya, lalu gabungkan keduanya. `blend` meletakkan raster kedua di atas raster pertama. Dengan `hsv-value`, warnanya berasal dari file pertama dan terangnya dari file kedua:
+  - n: 39
+    en: "52ef3a824b9c"
+    id: |-
+      **Periksa sebelum lanjut.** Peta ini hanya memerlukan lima perintah pendek: `mosaic`, `color-map`, `hillshade`, `blend`, `resize`. Masing-masing membuat file yang dapat Anda buka dan periksa.
+
+      Cara ini memiliki satu kesalahan. Perhatikan baik-baik bagian tengah atas, di timur laut danau: ada beberapa bintik biru kecil di daratan kering. Daratan itu juga setinggi 901 m.
+
+      **Raster dan layer vektor** juga dapat dipakai bersama-sama. Di kabupaten mana tempat tertinggi berada? `zonal-stats` mengumpulkan sel-sel di dalam setiap bentuk, lalu menulis sebuah tabel:
+  - n: 41
+    en: "497e6b813b98"
+    id: |-
+      Berhati-hatilah dengan angka seperti ini. Beberapa kabupaten melampaui tepi raster kita, sehingga ini hanya tempat tertinggi di bagian yang kita miliki. Dan tempat tertinggi *di danau* menurut tabel itu 1.094 m, padahal permukaan air berada pada 901 m. Batas kabupaten digambar sedikit lebih sederhana daripada garis pantai yang sebenarnya, sehingga di beberapa tempat poligon danau mencakup sebagian lereng.
+  - n: 42
+    en: "0b1c56053620"
+    id: |-
+      ## 6. Kueri pertama
+
+      Sebagian besar pekerjaan dengan data vektor dimulai dengan memilih baris. `filter` mempertahankan baris yang memenuhi sebuah syarat:
+  - n: 44
+    en: "a94ce21358d7"
+    id: |-
+      Tanda kutipnya diperlukan. Yang di luar adalah tanda kutip ganda, dan menandai seluruh syarat. Yang di dalam adalah tanda kutip tunggal, dan menandai sepotong teks. Angka tidak memakai tanda kutip: `--where "height>2000"`.
+
+      Dengan `sql`, Anda dapat memilih dan menghitung kolom. SQL adalah bahasa basis data, dan memakai kata-kata bahasa Inggris:
+  - n: 46
+    en: "40b6748fac3a"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `select name, ... km2` | tampilkan dua kolom ini |
+      | `st_area(geom,1)/1e6` | luas bentuk `geom`, diukur pada permukaan Bumi yang melengkung, dalam meter persegi, dibagi satu juta. `round` membuang desimalnya |
+      | `from district` | dari layer ini |
+      | `order by km2 desc` | yang terbesar lebih dulu. `desc` adalah singkatan *descending*, menurun |
+
+      **Apakah ini benar?** Sebuah ensiklopedia menyebut 1.130 km2 untuk Danau Toba (ledger L89). Danau kita seluas 1.102 km2, atau 2,5 persen lebih kecil. Untuk batas yang disederhanakan, itu sudah baik.
+  - n: 47
+    en: "54f072223ce7"
+    id: |-
+      ## 7. Dua perintah, satu baris
+
+      Seperti apa daratan dalam jarak 5 km dari danau? Ada tiga langkah. Ambil danaunya, yang sudah kita miliki. Ubah ke sistem koordinat dalam meter, karena 5 km tidak dapat dinyatakan dalam derajat. Lalu gambar batas di sekelilingnya pada jarak 5.000 m:
+  - n: 49
+    en: "6e9f8f21e628"
+    id: |-
+      Cara ini berhasil, tetapi meninggalkan file-file yang tidak diperlukan lagi. Sebuah **pipeline** melakukan hal yang sama dalam satu baris. Langkah-langkahnya dipisahkan oleh tanda seru, dan setiap langkah meneruskan hasilnya ke langkah berikutnya:
+  - n: 51
+    en: "cfcf93a5af52"
+    id: |-
+      Bandingkan dengan perintah-perintah sebelumnya. Kata `filter`, `reproject`, dan `buffer` sama, dengan opsi yang sama. Hanya nama-nama file di antaranya yang hilang. Sebuah pipeline dimulai dengan `read` dan berakhir dengan `write`.
+
+      Sekarang pakai bentuk baru itu untuk memotong peta:
+  - n: 54
+    en: "b61a372faeca"
+    id: |-
+      **Periksa sebelum lanjut.** `--add-alpha` membuat semua yang di luar menjadi transparan. Samosir berlubang: bagian tengah pulau itu berjarak lebih dari 5 km dari air. Bentuknya dalam meter, dan petanya dalam derajat. Kedua file memuat sistem koordinatnya masing-masing, sehingga GDAL dapat mengonversi yang satu ke yang lain.
+  - n: 55
+    en: "ca3372d7ba3c"
+    id: |-
+      ## 8. Seluruh bab dalam satu baris
+
+      Peta di bagian 5 memerlukan empat perintah sebelum perintah terakhir memperkecilnya. Inilah semuanya dalam satu baris:
+  - n: 57
+    en: "80d4427b37a6"
+    id: |-
+      **Bagilah baris itu pada setiap tanda seru:**
+
+      | Langkah | Artinya |
+      |---|---|
+      | `gdal pipeline mosaic west.tif east.tif` | satukan kedua tile |
+      | `color-map --color-map toba.txt` | beri setiap ketinggian sebuah warna |
+      | `blend --overlay [ ... ] --operator hsv-value` | letakkan raster kedua di atasnya |
+      | `[ mosaic west.tif east.tif ! hillshade ]` | raster kedua itu. Kurung siku berisi sebuah pipeline kecil: kedua tile lagi, lalu bayangannya |
+      | `write whole.tif --overwrite` | dan simpan hasilnya |
+
+      `compare` membandingkan dua raster sel demi sel dan melaporkan setiap perbedaan:
+  - n: 59
+    en: "703dc4c81a3f"
+    id: |-
+      Perintah itu tidak mencetak apa pun, jadi tidak ada perbedaan. Baris yang panjang dan empat perintah pendek menghasilkan peta yang persis sama.
+
+      **Cara mana yang lebih baik?** Keduanya. Pakai perintah pendek selama Anda masih mencoba, dan periksa setiap file. Setelah semuanya benar, gabungkan langkah-langkah itu ke dalam satu baris, supaya Anda dapat menyimpannya, mengirimkannya kepada orang lain, atau menjalankannya lagi bulan depan dengan data baru.
+
+      Setiap baris dalam seri ini dapat dibagi dengan cara yang sama. Berikut baris yang menggambar peta pertama di [Bab 1](01-other-side-of-the-earth.ipynb). Anda tidak perlu memahaminya hari ini:
+
+      ```
+      gdal pipeline read world.gpkg
+        ! sql "select 1 v, geom from land union all select 2, geom from land where admin='Indonesia' union all ..."
+        ! rasterize --attribute-name v --init 0 --ot Byte --size "1800,680" --extent "-180,-58,180,78"
+        ! edit --nodata none
+        ! color-map --color-map antipode.txt
+        ! write antipode.png --overwrite
+      ```
+
+      Tetapi sebagian besar sudah Anda kenal. Baris itu membaca sebuah file, memilih bentuk dengan SQL, menggambarnya sebagai angka, memberi setiap angka sebuah warna, lalu menulis gambar. Hanya bagian SQL-nya yang panjang.
+  - n: 60
+    en: "55e74cd4fe0e"
+    id: |-
+      ## 9. Hal yang sama dengan nama-nama lama
+
+      Sebagian besar contoh di internet memakai program-program lama, begitu pula banyak baris dalam seri ini. Pekerjaannya sama, hanya namanya yang lain:
+
+      | Tugas | `gdal` | Program lama |
+      |---|---|---|
+      | melihat sebuah raster | `gdal raster info` | `gdalinfo` |
+      | melihat sebuah file vektor | `gdal vector info` | `ogrinfo` |
+      | format lain, ukuran lain | `gdal raster convert`, `resize` | `gdal_translate` |
+      | sistem koordinat lain, potong, gabung | `gdal raster reproject`, `clip`, `mosaic` | `gdalwarp`, `gdalbuildvrt` |
+      | bayangan, kemiringan, warna | `gdal raster hillshade`, `slope`, `color-map` | `gdaldem hillshade`, `slope`, `color-relief` |
+      | garis kontur, poligon dari sel | `gdal raster contour`, `polygonize` | `gdal_contour`, `gdal_polygonize.py` |
+      | memotong mengikuti batas | `gdal raster clip --like` | `gdalwarp -cutline border.shp -crop_to_cutline` |
+      | menghitung dengan raster | `gdal raster calc` | `gdal_calc.py` |
+      | mengubah catatan, sudut, atau sistem koordinat sebuah file | `gdal raster edit` | `gdal_edit.py` |
+      | sel sebagai tabel teks, tile untuk halaman web | `gdal raster convert --output-format XYZ`, `gdal raster tile` | `gdal2xyz.py`, `gdal2tiles.py` |
+      | satu variabel dari file netCDF atau HDF5 | `gdal raster convert NETCDF:a.nc:rain` | `gdal_translate NETCDF:a.nc:rain` |
+      | sepotong kubus data | `gdal mdim convert` | `gdalmdimtranslate` |
+      | apa saja dengan file vektor | `gdal vector convert`, `filter`, `sql`, `reproject`, `clip` | `ogr2ogr`, dengan `-where`, `-sql`, `-t_srs`, `-clipsrc` |
+      | banyak file vektor menjadi satu layer | `gdal vector concat --mode single` | `ogrmerge.py -single` |
+
+      Coba beberapa di antaranya:
+  - n: 63
+    en: "60f91c8fd6d6"
+    id: |-
+      Sekali lagi `compare` tidak mencetak apa pun, jadi hasilnya sama. Ada dua perbedaan yang penting:
+
+      - **`ogr2ogr` memerlukan keluaran lebih dulu**, baru masukannya, begitu pula `gdalbuildvrt`. Program yang baru selalu mendahulukan masukan.
+      - Nilai bawaannya tidak selalu sama. `hillshade` yang lama membiarkan sel-sel paling tepi kosong, kecuali jika `-compute_edges` ditulis. Yang baru mengisinya.
+  - n: 64
+    en: "bedbe41627e3"
+    id: |-
+      ## Koleksi
+
+      Bagian-bagian pengantar memakai nomor, sedangkan koleksi ini memakai **huruf**. Setiap topik memiliki satu huruf, dan kasus-kasus topik A adalah A1, A2, dan seterusnya.
+
+      Di sini ada 166 kasus. Masing-masing adalah pekerjaan kecil sehari-hari, dan hampir semuanya selesai dengan satu baris. Bagian pengantar sudah menjelaskan bagian-bagian perintah ini. Baris-baris ini memakai file dari pengantar, dan kadang-kadang file dari kasus sebelumnya, jadi **jalankan bagian pengantar lebih dulu** jika Anda ingin mencobanya.
+
+      Di bawah banyak baris ada gambar kecil. Itu pratinjau yang dibuat notebook ini, dengan hitam untuk angka terendah dan putih untuk angka tertinggi sebuah raster. Dalam pekerjaan Anda sendiri, buka filenya di QGIS.
+
+      | | Topik | Yang ingin saya ketahui, atau buat |
+      |---|---|---|
+      | **A** | **Informasi dari raster** | [=](#a1-where-does-this-raster-lie-as-a-shape) · [=](#a2-what-are-the-lowest-the-mean-and-the-highest-value) · [=](#a3-where-is-the-highest-place-of-each-district) · [=](#a4-how-high-are-these-two-towns) · [=](#a5-what-does-a-raster-look-like-as-numbers) · [=](#a6-print-every-cell-with-its-position) |
+      | **B** | **Informasi dari file vektor** | [=](#b1-how-many-rows-are-there) · [=](#b2-which-values-does-a-column-have-and-how-often) · [=](#b3-which-three-districts-are-the-largest) · [=](#b4-how-long-is-the-border-of-each-district) · [=](#b5-where-is-the-middle-of-each-district) · [=](#b6-which-districts-touch-the-lake) |
+      | **C** | **Raster dalam ukuran atau bentuk lain** | [=](#c1-cells-of-exactly-100-metres) · [=](#c2-only-the-first-500-columns-and-rows) · [=](#c3-cut-along-a-border) · [=](#c4-rotate-the-map-until-the-lake-is-horizontal) · [=](#c5-put-a-frame-around-a-map) · [=](#c6-how-coarse-can-a-map-be) |
+      | **D** | **Raster dengan angka lain** | [=](#d1-from-metres-to-feet) · [=](#d2-heights-above-the-lake-instead-of-above-the-sea) · [=](#d3-which-land-lies-less-than-100-m-above-the-water) · [=](#d4-four-classes-instead-of-thousands-of-heights) · [=](#d5-remove-very-small-areas) · [=](#d6-smooth-a-relief) · [=](#d7-find-the-edges) · [=](#d8-what-is-the-highest-place-within-1-km) · [=](#d9-remove-the-lake) · [=](#d10-fill-a-hole-from-its-edges) · [=](#d11-how-far-is-it-to-the-lake-from-anywhere) |
+      | **E** | **Cahaya, lereng, dan bentuk daratan** | [=](#e1-evening-light) · [=](#e2-light-from-several-sides) · [=](#e3-make-small-hills-visible) · [=](#e4-how-steep-is-it) · [=](#e5-in-which-direction-does-each-slope-face) · [=](#e6-how-rough-is-it) · [=](#e7-ridges-and-valleys) · [=](#e8-draw-the-shore) · [=](#e9-areas-between-heights) · [=](#e10-what-can-you-see-from-the-top-of-a-volcano) |
+      | **F** | **Citra satelit** | [=](#f1-what-does-the-satellite-measure-at-one-place) · [=](#f2-natural-colours) · [=](#f3-make-it-bright-enough) · [=](#f4-plants-in-bright-green) · [=](#f5-make-the-dark-parts-brighter) · [=](#f6-how-green-is-it-ndvi) · [=](#f7-the-same-with-colours-for-soil-plants-and-water) · [=](#f8-where-is-water) · [=](#f9-from-stored-numbers-to-real-ones) · [=](#f10-make-the-empty-corner-transparent) · [=](#f11-sharpen) · [=](#f12-two-rasters-on-the-same-grid) · [=](#f13-forest-above-1500-m) |
+      | **G** | **NetCDF: banyak tanggal dalam satu file** | [=](#g1-what-is-in-this-file) · [=](#g2-one-variable-as-a-geotiff) · [=](#g3-the-file-has-no-coordinate-system) · [=](#g4-only-march) · [=](#g5-only-march-and-still-a-netcdf-file) · [=](#g6-january-to-march-by-their-dates) · [=](#g7-the-whole-year-at-one-place) · [=](#g8-the-rain-of-the-whole-year) · [=](#g9-the-same-and-no-data-stays-no-data) · [=](#g10-the-mean-the-driest-and-the-wettest-month-of-each-cell) · [=](#g11-how-many-months-had-more-than-200-mm) · [=](#g12-add-them-up) · [=](#g13-was-march-wetter-or-drier-than-usual) · [=](#g14-on-a-scale-from-0-to-100) · [=](#g15-the-rain-of-each-district) · [=](#g16-back-to-netcdf) |
+      | **H** | **HDF5: file tanpa koordinat** | [=](#h1-what-is-in-this-file) · [=](#h2-add-the-coordinates) · [=](#h3-degrees-celsius) · [=](#h4-degrees-fahrenheit) · [=](#h5-why-is-my-map-upside-down) · [=](#h6-do-not-turn-it) |
+      | **I** | **Gambar dan file untuk orang lain** | [=](#i1-a-table-for-a-spreadsheet) · [=](#i2-a-plain-binary-file-with-a-header) · [=](#i3-a-small-picture-for-an-e-mail) · [=](#i4-the-same-file-but-smaller) · [=](#i5-write-a-note-into-a-file) · [=](#i6-a-file-for-the-cloud) · [=](#i7-a-map-for-google-earth) · [=](#i8-tiles-for-a-web-page) · [=](#i9-only-16-colours) · [=](#i10-slope-shade-and-height-as-red-green-and-blue) |
+      | **J** | **Baris dan kolom** | [=](#j1-keep-some-columns) · [=](#j2-keep-some-rows) · [=](#j3-all-names-that-start-with-pa) · [=](#j4-sort-by-a-column) · [=](#j5-give-a-column-a-new-name-and-add-another-one) |
+      | **K** | **Titik, tabel, dan perangkat** | [=](#k1-from-a-table-to-points) · [=](#k2-from-points-to-a-table) · [=](#k3-an-excel-file) · [=](#k4-an-esri-geodatabase) · [=](#k5-points-for-a-gps-device) · [=](#k6-a-file-for-google-earth-or-a-phone) · [=](#k7-a-shapefile-if-somebody-asks-for-one) · [=](#k8-short-coordinates-for-a-web-page) · [=](#k9-pack-a-file-into-a-zip-and-go-on-using-it) |
+      | **L** | **Bentuk baru dari yang lama** | [=](#l1-a-simpler-border) · [=](#l2-a-simpler-border-without-gaps) · [=](#l3-one-shape-out-of-many) · [=](#l4-a-box-around-each-shape) · [=](#l5-the-convex-hull-of-all-towns) · [=](#l6-only-the-lines) · [=](#l7-a-grid-of-hexagons) · [=](#l8-one-row-for-each-hexagon) · [=](#l9-is-every-shape-valid) |
+      | **M** | **Menggabungkan dua file** | [=](#m1-cut-a-layer-with-a-box) · [=](#m2-keep-what-lies-inside-another-layer) · [=](#m3-keep-what-lies-outside) · [=](#m4-two-layers-into-one-file) · [=](#m5-which-district-is-each-town-in) · [=](#m6-how-many-towns-lie-in-each-district) · [=](#m7-how-far-is-each-town-from-the-lake) · [=](#m8-lay-one-picture-over-another-half-transparent) · [=](#m9-paste-a-piece-into-a-larger-raster) |
+      | **N** | **Banyak file dari satu, satu dari banyak** | [=](#n1-a-file-for-each-value) · [=](#n2-what-is-in-a-folder) · [=](#n3-a-mosaic-in-a-very-small-file) · [=](#n4-a-map-of-your-rasters) · [=](#n5-one-band-out-of-three) |
+      | **O** | **Dari raster ke vektor, dan kembali** | [=](#o1-polygons-from-classes) · [=](#o2-points-from-cells) · [=](#o3-cells-from-shapes-with-a-number-from-the-table) · [=](#o4-where-are-the-towns-close-together) · [=](#o5-the-mean-height-of-each-district) |
+      | **P** | **Dua atau tiga langkah dalam satu baris** | [=](#p1-cut-then-shade) · [=](#p2-smooth-then-draw-lines) · [=](#p3-the-flat-land) · [=](#p4-the-lake-without-the-district-file) · [=](#p5-is-it-the-same-lake) · [=](#p6-colours-and-size-in-one-go) |
+      | **Q** | **Proyeksi peta** | [=](#q1-which-utm-zone-does-my-place-have) · [=](#q2-where-is-this-place-in-metres) · [=](#q3-how-large-is-it-really) · [=](#q4-how-far-is-everything-from-here) · [=](#q5-the-world-with-indonesia-in-the-middle) · [=](#q6-an-old-datum-moves-a-place-by-168-m) |
+      | **R** | **Hasil pindai tanpa koordinat** | [=](#r1-does-this-picture-have-coordinates) · [=](#r2-i-know-the-corners) · [=](#r3-which-grid-is-printed-on-it) · [=](#r4-is-it-this-one) · [=](#r5-i-know-four-points) · [=](#r6-how-good-is-it) · [=](#r7-reproject-it-to-the-grid-of-the-satellite-image) · [=](#r8-old-and-new-in-one-picture) |
+      | **S** | **Dari titik ke permukaan** | [=](#s1-the-value-of-the-nearest-point) · [=](#s2-straight-lines-between-the-points) · [=](#s3-near-points-count-more) · [=](#s4-which-one-is-best) · [=](#s5-the-mean-error) |
+      | **T** | **Dua tanggal** | [=](#t1-how-green-was-it-then) · [=](#t2-two-dates-in-one-picture) · [=](#t3-new-minus-old) · [=](#t4-where-did-the-plants-disappear) · [=](#t5-how-many-hectares-is-that) · [=](#t6-without-the-clouds) |
+      | **U** | **Masalah umum pada file** | [=](#u1-my-points-are-in-the-wrong-ocean) · [=](#u2-commas-in-the-numbers) · [=](#u3-degrees-minutes-and-seconds) · [=](#u4-the-layer-has-no-coordinate-system) · [=](#u5-the-area-of-my-field-is-0) · [=](#u6-a-part-of-the-shapefile-is-missing) · [=](#u7-the-names-are-unreadable) · [=](#u8-the-minimum-is--9999) · [=](#u9-the-map-begins-at-greenwich) |
+      | **V** | **Hal yang sama untuk seluruh folder** | [perulangan untuk cmd, PowerShell, dan bash](#v-the-same-for-a-whole-folder) |
+  - n: 65
+    en: "70cb0ba0c944"
+    id: |-
+      ## A: Informasi dari raster
+
+      Baris-baris ini membaca informasi dari raster dan tidak mengubahnya.
+
+      ### A1: Di mana letak raster ini, sebagai bentuk?
+
+      Kadang-kadang Anda hanya ingin melihat garis luar sebuah file, misalnya untuk menempatkan banyak file di satu peta.
+  - n: 67
+    en: "43d39f1e68c7"
+    id: |-
+      Hasilnya satu poligon yang mengelilingi semua sel yang memiliki nilai. QGIS, peta web, atau Google Earth dapat menampilkannya.
+
+      ### A2: Berapa nilai terendah, rata-rata, dan tertinggi?
+
+      `zonal-stats` mengumpulkan sel-sel di dalam sebuah bentuk. Garis luar seluruh raster juga sebuah bentuk.
+  - n: 69
+    en: "61dd274ad65f"
+    id: |-
+      Dari dataran rendah di timur laut sampai gunung tertinggi, dalam meter.
+
+      ### A3: Di mana tempat tertinggi setiap kabupaten?
+
+      Perintah yang sama juga dapat melaporkan posisi sel tertinggi.
+  - n: 71
+    en: "3e391ff3012e"
+    id: |-
+      Dua angka terakhir adalah bujur dan lintang. `--strategy raster` diperlukan di sini, karena cara menghitung yang lain berhenti mendadak (*crash*) dengan kedua statistik ini (ledger L72).
+
+      ### A4: Seberapa tinggi letak dua kota ini?
+
+      Perintah ini menerima beberapa tempat sekaligus. Ini Parapat di tepi danau dan Pangururan di Samosir.
+  - n: 73
+    en: "ac77c77d53b2"
+    id: |-
+      Satu baris untuk setiap tempat. Ketinggiannya ada di kolom `band_1_raw_value`.
+
+      ### A5: Seperti apa raster jika dilihat sebagai angka?
+
+      Perkecil dulu sampai sangat kecil, kalau tidak daftarnya akan sangat panjang.
+  - n: 75
+    en: "96d6f16d85bd"
+    id: |-
+      Sekarang kedua belas selnya dapat dicetak:
+
+      ### A6: Cetak setiap sel dengan posisinya
+
+      XYZ adalah format raster paling sederhana: timur, utara, dan nilai.
+  - n: 77
+    en: "b814c614429a"
+    id: |-
+      Dua belas sel, dua belas baris. Spreadsheet dapat membacanya.
+
+      ## B: Informasi dari file vektor
+
+      Setiap pertanyaan di sini dijawab dengan satu kueri SQL. Ganti nama-nama di dalamnya untuk data Anda sendiri.
+
+      ### B1: Ada berapa baris?
+
+      Bagi GDAL, file CSV adalah file vektor, bahkan tanpa bentuk sama sekali.
+  - n: 79
+    en: "d207525082bd"
+    id: |-
+      Nama layernya adalah nama file tanpa akhirannya.
+
+      ### B2: Nilai apa saja yang ada di sebuah kolom, dan seberapa sering?
+
+      Ini hal pertama yang dilakukan pada tabel yang belum Anda kenal.
+  - n: 81
+    en: "9c934ad92cee"
+    id: |-
+      `group by` membuat satu baris untuk setiap nilai, dan `count(*)` menghitung baris-barisnya. Jenis-jenisnya berasal dari daftar GeoNames (ledger L92).
+
+      ### B3: Tiga kabupaten mana yang terluas?
+
+      Urutkan, lalu berhenti setelah tiga.
+  - n: 83
+    en: "dcbb1ed9238a"
+    id: |-
+      Tanpa `desc`, yang muncul adalah tiga yang terkecil.
+
+      ### B4: Berapa panjang batas setiap kabupaten?
+
+      `st_boundary` mengambil garis di sekeliling sebuah bentuk, dan `st_length` mengukurnya.
+  - n: 85
+    en: "e5196c4b5849"
+    id: |-
+      Berhati-hatilah dengan angka ini. Makin teliti sebuah batas digambar, makin panjang batas itu.
+
+      ### B5: Di mana titik tengah setiap kabupaten?
+
+      Sebuah label memerlukan tempat. `st_pointonsurface` memberi titik yang selalu berada di dalam bentuk.
+  - n: 87
+    en: "5011a17ab71e"
+    id: |-
+      Titik beratnya, `st_centroid`, dapat jatuh di luar. Untuk danau yang mengelilingi sebuah pulau, itulah yang terjadi.
+
+      ### B6: Kabupaten mana yang menyentuh danau?
+
+      Danau adalah satu baris di tabel, dan baris-baris lain dibandingkan dengannya.
+  - n: 89
+    en: "da734535520a"
+    id: |-
+      Kueri itu memakai tabelnya dua kali, sekali sebagai `a` dan sekali sebagai `b`.
+
+      ## C: Raster dalam ukuran atau bentuk lain
+
+      Angka-angkanya tetap ketinggian. Hanya selnya yang berubah.
+
+      ### C1: Sel berukuran tepat 100 meter
+
+      Derajat tidak cocok untuk jarak. Proyeksikan ke UTM, dan tentukan lebar sel yang baru.
+  - n: 92
+    en: "5ea220365d41"
+    id: |-
+      `-r average` adalah pilihan yang tepat jika sel menjadi lebih besar. Untuk sel yang lebih kecil pakai `cubic`, dan untuk kelas pakai `nearest` atau `mode`.
+
+      ### C2: Hanya 500 kolom dan baris pertama
+
+      Uji sebuah perintah pada sebagian kecil raster lebih dulu.
+  - n: 94
+    en: "f24eef4a5711"
+    id: |-
+      Jendela ini menghitung sel, bukan derajat: kolom pertama, baris pertama, lebar, tinggi.
+
+      ### C3: Potong mengikuti batas
+
+      Pertahankan sel di dalam satu kabupaten, dan buang yang lain.
+  - n: 97
+    en: "0847d9f4b4fe"
+    id: |-
+      Kabupaten ini meliputi pulaunya dan sepotong pantai di sebelah barat. `--like-where` memilih barisnya, seperti `--where` di perintah lain.
+
+      ### C4: Putar peta sampai danaunya horizontal
+
+      Danau Toba memanjang dari barat laut ke tenggara. Arah mana pun boleh menjadi sisi atas sebuah proyeksi.
+  - n: 100
+    en: "736ecf017575"
+    id: |-
+      `alpha` adalah arah danau, 135 derajat pada kompas, dan `gamma=0` membuat arah itu horizontal. Bab 4 memakai proyeksi yang sama.
+
+      ### C5: Beri peta sebuah bingkai
+
+      Potong dengan jendela yang lebih besar daripada petanya.
+  - n: 103
+    en: "621391ce60ed"
+    id: |-
+      Jendelanya dimulai 40 sel di luar peta. Sel yang tidak ada menjadi 0, yaitu hitam. GDAL mencetak pesan tentang hal ini.
+
+      ### C6: Sekasar apa sebuah peta boleh dibuat?
+
+      Buat 60 kolom dari 1.980 kolom.
+  - n: 106
+    en: "9dd0271ed7cd"
+    id: |-
+      Danaunya masih terlihat. Sebuah model iklim global memiliki lebih sedikit lagi sel untuk danau seperti ini.
+
+      ## D: Raster dengan angka lain
+
+      Di sini selnya tetap, dan nilainya berubah.
+
+      ### D1: Dari meter ke kaki
+
+      `calc` memberi setiap raster sebuah huruf, dan Anda menulis rumusnya.
+  - n: 108
+    en: "de9f8d304fb5"
+    id: |-
+      Satu meter sama dengan 3,28084 kaki.
+
+      ### D2: Ketinggian di atas danau, bukan di atas laut
+
+      Kurangi dengan tinggi permukaan air.
+  - n: 110
+    en: "1cf9888450f3"
+    id: |-
+      Danaunya kini 0, dan dataran rendah bernilai negatif.
+
+      ### D3: Daratan mana yang kurang dari 100 m di atas air?
+
+      Pertanyaan ya atau tidak menjadi 1 atau 0.
+  - n: 113
+    en: "e0a5c3562285"
+    id: |-
+      `&&` berarti *dan*. Tanda tanya berarti: jika ini benar, maka 1, jika tidak 0. Di lereng luar juga ada daratan dengan ketinggian yang sama. Rumus ini hanya memakai ketinggian, sehingga daratan itu juga ikut terpilih.
+
+      ### D4: Empat kelas, bukan ribuan ketinggian
+
+      `reclassify` menerima daftar rentang.
+  - n: 116
+    en: "ef47ce342f73"
+    id: |-
+      Kurung siku menyertakan angkanya, dan kurung biasa tidak. 1 adalah yang di bawah danau, 2 danau itu sendiri, 3 daratan sampai 1.500 m, dan 4 yang lebih tinggi.
+
+      ### D5: Hapus area yang sangat kecil
+
+      Kelas-kelas itu memiliki banyak bintik kecil. `sieve` menggabungkan setiap kelompok kecil dengan tetangganya yang terbesar.
+  - n: 119
+    en: "f27590901a03"
+    id: |-
+      Kelompok yang kurang dari 200 sel hilang. Begitu pula bintik-bintik biru kecil dari bagian 5.
+
+      ### D6: Haluskan sebuah relief
+
+      Setiap sel memperoleh rata-rata berbobot dari nilainya sendiri dan nilai tetangganya.
+  - n: 121
+    en: "4afd72759cea"
+    id: |-
+      Garis kontur dari relief yang dihaluskan memiliki lebih sedikit lekukan kecil. Bab 10 memakai cara ini.
+
+      ### D7: Temukan tepi-tepinya
+
+      Kernel lain memberi angka besar di tempat nilainya berubah cepat.
+  - n: 123
+    en: "5cda7400801b"
+    id: |-
+      Program yang mencari tepi dalam foto mulai dengan cara yang sama.
+
+      ### D8: Di mana tempat tertinggi dalam jarak 1 km?
+
+      Lingkungan ketetanggaannya boleh lebih besar, dan metodenya boleh `max`.
+  - n: 126
+    en: "60e67d2fc012"
+    id: |-
+      21 sel berukuran 100 m: sepuluh ke setiap sisi, dan sel itu sendiri. Setiap puncak menjadi kotak.
+
+      ### D9: Hapus danaunya
+
+      Beri air sebuah angka yang berarti "tanpa data".
+  - n: 128
+    en: "bcfb9181eee2"
+    id: |-
+      `==` menguji apakah dua nilai sama. `--nodata` menulis ke dalam file bahwa -9999 bukan ketinggian.
+
+      ### D10: Isi sebuah lubang dari tepinya
+
+      `fill-nodata` memperkirakan nilai sel yang hilang dari sel-sel di sekelilingnya.
+  - n: 130
+    en: "ee718ed70f33"
+    id: |-
+      Ini baik untuk celah kecil dalam citra satelit. Untuk danau seluas 1.100 km2, hasilnya tidak dapat diandalkan. Dasar Danau Toba yang sebenarnya berada sampai sekitar 500 m di bawah permukaan air (ledger L92).
+
+      ### D11: Seberapa jauh ke danau, dari mana saja?
+
+      `proximity` memberi setiap sel jaraknya ke sel terdekat yang bernilai tertentu.
+  - n: 133
+    en: "17b2ac1fc51e"
+    id: |-
+      Jaraknya dihitung dalam sel berukuran 60 m. Nilai 2 adalah danau dalam kelas-kelas kita. Bab 8 membahas perintah ini.
+
+      ## E: Cahaya, lereng, dan bentuk daratan
+
+      Setiap perintah ini membaca sebuah relief dan menghitung satu sifat bentuknya.
+
+      ### E1: Cahaya sore
+
+      Cahaya datang dari barat, dan matahari rendah di atas cakrawala.
+  - n: 136
+    en: "581f84fbbcfb"
+    id: |-
+      `azimuth` adalah arah pada kompas, dan `altitude` tinggi matahari dalam derajat.
+
+      ### E2: Cahaya dari beberapa arah
+
+      Dengan cahaya dari satu arah, sebagian lereng menjadi hitam. Varian ini memakai beberapa arah.
+  - n: 139
+    en: "493fd1d33805"
+    id: |-
+      Ini latar yang baik untuk peta dengan banyak warna.
+
+      ### E3: Perjelas bukit-bukit kecil
+
+      Jika ketinggiannya dikalikan, bukit kecil juga memperoleh bayangan yang terlihat.
+  - n: 142
+    en: "ae8b5b720c5e"
+    id: |-
+      `-z 4` membuat semuanya empat kali lebih tinggi. Pegunungan menjadi terlalu gelap, dan bentuk-bentuk kecil di dataran menjadi terlihat.
+
+      ### E4: Securam apa?
+
+      `slope` memberikan hasilnya dalam derajat, atau dalam persen.
+  - n: 145
+    en: "28d7d655d65b"
+    id: |-
+      100 persen adalah 45 derajat. Cincin itu adalah lereng dalam kawah yang curam.
+
+      ### E5: Ke arah mana setiap lereng menghadap?
+
+      `aspect` memberi sebuah arah: 0 adalah utara, 90 timur, 180 selatan, dan 270 barat.
+  - n: 147
+    en: "865d7a54d611"
+    id: |-
+      Berguna untuk mengetahui sinar matahari dan keteduhan di ladang. Sel yang datar tidak memiliki arah, dan diisi dengan "tanpa data". Bab 11 memakai `aspect` untuk data lain.
+
+      ### E6: Sekasar apa permukaannya?
+
+      Selisih antara yang tertinggi dan yang terendah dari sembilan sel yang bertetangga.
+  - n: 150
+    en: "edfc100428f7"
+    id: |-
+      Selisihnya kecil di plato, dan besar di pegunungan di timur.
+
+      ### E7: Punggungan dan lembah
+
+      Indeks posisi topografi membandingkan sebuah sel dengan rata-rata tetangganya.
+  - n: 152
+    en: "188caaab7cac"
+    id: |-
+      Di atas nol adalah punggungan atau puncak, di bawah nol lembah, dan di dekat nol dataran atau lereng yang rata.
+
+      ### E8: Buat garis pantainya
+
+      Satu garis kontur pada satu ketinggian, setengah meter di atas air.
+  - n: 155
+    en: "f728e947e434"
+    id: |-
+      Garis 901,5 m juga mengelilingi pegunungan di luar, karena daratan di sana sekali lagi menurun melewati ketinggian ini.
+
+      ### E9: Daerah di antara ketinggian
+
+      Dengan `--polygonize`, ruang di antara garis-garis menjadi poligon.
+  - n: 158
+    en: "96bacfea414f"
+    id: |-
+      Tabelnya memuat ketinggian terendah dan tertinggi setiap poligon. Sekarang Anda dapat mewarnainya, atau menghitung luasnya.
+
+      ### E10: Apa yang terlihat dari puncak gunung api?
+
+      Pusuk Buhit berdiri di pantai barat danau (ledger L92). `viewshed` menguji setiap garis pandang. Perintah ini memerlukan satuan meter, sehingga barisnya memakai relief UTM.
+  - n: 161
+    en: "2bfa7e7da565"
+    id: |-
+      Sel-sel putih terlihat oleh seseorang yang matanya 2 m di atas puncak. Bab 12 membahasnya secara terperinci.
+
+      ## F: Citra satelit
+
+      File `scene.tif` adalah bagian dari dua citra Sentinel-2 tanggal 3 Oktober 2021, dengan sel 100 m (ledger L95). File ini memiliki lima band: biru, hijau, merah, inframerah dekat, dan inframerah gelombang pendek.
+
+      ### F1: Apa yang diukur satelit di satu tempat?
+
+      Lima angka untuk satu sel, di hutan Samosir.
+  - n: 163
+    en: "d8a087686e55"
+    id: |-
+      Tumbuhan memantulkan sedikit cahaya merah (angka ketiga) dan banyak inframerah dekat (angka keempat). Mata kita tidak dapat melihatnya.
+
+      ### F2: Warna alami
+
+      Layar memerlukan warna merah, hijau, dan biru. Dalam file ini ketiganya adalah band 3, 2, dan 1.
+  - n: 165
+    en: "c04cb2e4a932"
+    id: |-
+      Jika Anda membukanya sekarang, gambarnya mungkin hitam. Angkanya mencapai 12.000, sedangkan layar mengharapkan 0 sampai 255.
+
+      ### F3: Buat cukup terang
+
+      Nilai dari 0 sampai 2.500 disesuaikan dengan seluruh rentang layar.
+  - n: 168
+    en: "3abb8cebc44e"
+    id: |-
+      Guratan terang itu adalah pantulan matahari di air. Sudut kanan atas kosong, karena di sana citranya berakhir.
+
+      ### F4: Tumbuhan dalam hijau terang
+
+      Dua langkah dalam satu baris: pilih band lain, lalu sesuaikan rentang nilainya.
+  - n: 171
+    en: "9d6dc4fe735e"
+    id: |-
+      Inframerah gelombang pendek menjadi merah, inframerah dekat hijau, dan merah biru. Tanah terbuka kini merah muda, dan mudah ditemukan.
+
+      ### F5: Buat bagian gelap lebih terang
+
+      Eksponen di bawah 1 membuat bagian gelap lebih terang, dan mengubah bagian terang lebih sedikit.
+  - n: 174
+    en: "dfb6e127fb0d"
+    id: |-
+      Perbedaan di dalam air kini terlihat.
+
+      ### F6: Sehijau apa? (NDVI)
+
+      Inframerah dekat dikurangi merah, dibagi jumlah keduanya. `A[4]` adalah band keempat.
+  - n: 177
+    en: "f656fcdd74cb"
+    id: |-
+      Hasilnya berada antara -1 dan 1. `--flatten` membuat satu band dari lima band. Dengan `--propagate-nodata`, sudut yang kosong tetap kosong, dan `--nodata -9999` memberinya angka yang tidak mungkin dimiliki tumbuhan.
+
+      ### F7: Hal yang sama dengan warna untuk tanah, tumbuhan, dan air
+
+      Cokelat untuk tanah terbuka, hijau untuk tumbuhan, biru untuk air.
+  - n: 180
+    en: "fac4641d5b34"
+    id: |-
+      Air bernilai negatif, sehingga file `ndvi.txt` dapat memberinya warna tersendiri.
+
+      ### F8: Di mana airnya?
+
+      Air memantulkan lebih banyak cahaya hijau daripada inframerah dekat. Daratan sebaliknya.
+  - n: 183
+    en: "d5747afb87e2"
+    id: |-
+      1 adalah air dan 2 adalah daratan. Cara ini hanya memakai citra, sedangkan relief menunjukkan danau dari ketinggiannya, yaitu 901 m. Untuk 99,4 persen sel, hasil keduanya sama.
+
+      ### F9: Dari angka tersimpan ke angka sebenarnya
+
+      File satelit menyimpan bilangan bulat untuk menghemat ruang. Faktornya tertulis di manualnya.
+  - n: 185
+    en: "6a88ce835a49"
+    id: |-
+      Di sini 10.000 berarti semua cahaya dipantulkan kembali. Produk lain memiliki faktor lain: suhu permukaan daratan MODIS memakai 0,02, dan hasilnya dalam kelvin (ledger L97).
+
+      ### F10: Buat sudut kosong menjadi transparan
+
+      File itu memuat catatan bahwa 0 berarti "tanpa data". Peramban tidak membaca catatan itu.
+  - n: 188
+    en: "887a4633d5a6"
+    id: |-
+      Band yang baru menyatakan untuk setiap sel apakah sel itu terlihat.
+
+      ### F11: Pertajam
+
+      Kebalikan dari penghalusan: perbedaan kecil menjadi lebih besar.
+  - n: 191
+    en: "3a3b818e0d0e"
+    id: |-
+      Pakailah untuk gambar yang akan dicetak. Jangan menghitung dengan citra seperti itu.
+
+      ### F12: Dua raster pada grid yang sama
+
+      Relief dalam derajat, dan citra dalam meter. Untuk menghitung dengan keduanya, posisi sel-selnya harus sama.
+  - n: 193
+    en: "6f0cf0a11c61"
+    id: |-
+      Kotak dan ukurannya adalah milik `scene.tif`. Anda menemukannya dengan `gdal raster info`.
+
+      ### F13: Hutan di atas 1.500 m
+
+      Dua raster dalam satu rumus, dengan huruf `N` dan `H`.
+  - n: 196
+    en: "423e8892fe01"
+    id: |-
+      Tanpa baris sebelumnya, GDAL akan berhenti dengan galat, karena cakupan keduanya tidak sama. Ini mencegah hasil yang salah.
+
+
+      ## G: NetCDF: banyak tanggal dalam satu file
+
+      Data cuaca dan iklim hadir sebagai **kubus**: satu peta untuk setiap tanggal, semuanya dalam satu file. `rain.nc` berisi curah hujan dua belas bulan pada 2023 di Sumatra, dari CHIRPS3 (ledger L94).
+
+      ### G1: Apa isi file ini?
+
+      File seperti ini sering memiliki beberapa variabel. GDAL menyebutnya *subdataset*.
+  - n: 198
+    en: "ebaf9d77a715"
+    id: |-
+      Ada dua. `precip` memiliki 12 peta dengan 260 baris dan 230 kolom, dan `land` memiliki satu. Nama-nama aneh yang diawali `NETCDF:` itulah yang Anda tulis untuk membuka salah satunya.
+
+      ### G2: Satu variabel sebagai GeoTIFF
+
+      Tanda kutip dari daftar tadi tidak diperlukan.
+  - n: 200
+    en: "512bb3edf8dc"
+    id: |-
+      Dua belas bulan itu kini menjadi dua belas band.
+
+      ### G3: File tanpa sistem koordinat
+
+      Banyak file netCDF memuat lintang dan bujur, tetapi tanpa sistem koordinat. Tambahkan sistem koordinatnya.
+  - n: 202
+    en: "f934f7cc32eb"
+    id: |-
+      Tanpa ini, perintah yang memakai bujur dan lintang tidak akan berhasil. `edit` menulis ke dalam file, dan tidak ada angka yang berubah.
+
+      ### G4: Hanya Maret
+
+      Maret adalah band ketiga.
+  - n: 205
+    en: "c508fea10e2f"
+    id: |-
+      Cara yang sama berlaku langsung pada file netCDF: `NETCDF:rain.nc:precip` sebagai pengganti `rain.tif`.
+
+      ### G5: Hanya Maret, dan tetap file netCDF
+
+      `gdal mdim` bekerja dengan semua dimensi kubus: waktu, baris, dan kolom.
+  - n: 207
+    en: "94001f122341"
+    id: |-
+      Potongan ini menghitung dari 0, jadi Maret adalah 2. Titik dua berarti *semua*: semua baris, dan semua kolom.
+
+      ### G6: Januari sampai Maret menurut tanggalnya
+
+      Waktu disimpan sebagai jumlah hari sejak 1 Januari 2023. Ambil hari 0 sampai 59.
+  - n: 209
+    en: "dc513487d612"
+    id: |-
+      `lat(1,4)` dan `lon(98,100)` memotong peta dengan cara yang sama.
+
+      ### G7: Sepanjang tahun di satu tempat
+
+      Danau Toba lagi. Satu angka untuk setiap bulan, dari Januari sampai Desember, dalam milimeter.
+  - n: 211
+    en: "37b039841660"
+    id: |-
+      Bulan terkering adalah Juni, dan yang terbasah November. Salin angka-angka itu ke spreadsheet, dan Anda memperoleh sebuah grafik.
+
+      ### G8: Curah hujan setahun penuh
+
+      `--flatten` menelusuri semua band di setiap sel, dan `sum` menjumlahkannya.
+  - n: 214
+    en: "0431049bebec"
+    id: |-
+      Hasil ini salah. Di laut tidak ada data, yang disimpan sebagai -9999. Rumusnya telah menjumlahkan dua belas angka itu, dan kini laut memiliki -119.988 mm.
+
+      ### G9: Hal yang sama, dan "tanpa data" tetap "tanpa data"
+
+      Satu opsi lagi, dan opsi ini perlu ada di hampir setiap perhitungan dengan data nyata.
+  - n: 217
+    en: "e03b301d8008"
+    id: |-
+      Jika satu bulan tidak memiliki data, jumlah setahunnya juga tidak memiliki data. Kini nilainya berkisar dari 1.234 sampai 6.204 mm.
+
+      ### G10: Rata-rata, bulan terkering, dan bulan terbasah setiap sel
+
+      Beberapa fungsi sudah tersedia. Tulis kata `mean`, `min`, atau `max` setelah `--calc`.
+  - n: 219
+    en: "3c7bc3942fcd"
+    id: |-
+      Fungsi yang sudah tersedia itu cepat, dan menangani "tanpa data" secara otomatis. Tetapi `sum` memberi 0 di laut, bukan "tanpa data", jadi periksalah hasilnya. Dua yang lain sebentar lagi kita perlukan:
+  - n: 221
+    en: "0e2b57986f45"
+    id: |-
+      ### G11: Berapa bulan yang hujannya lebih dari 200 mm?
+
+      Dalam dua langkah. Pertama, angka 1 untuk setiap bulan basah:
+  - n: 223
+    en: "d502942bf63c"
+    id: |-
+      Hasilnya dua belas band berisi 0 dan 1. Sekarang jumlahkan:
+
+      ### G12: Jumlahkan semuanya
+
+      Baris untuk curah hujan setahun, dengan file lain.
+  - n: 226
+    en: "e7415bff1f0d"
+    id: |-
+      Mengapa tidak `sum(A > 200)` dalam satu baris? Baris itu berjalan, tetapi hasilnya salah, karena perbandingannya hanya diterapkan pada bulan terakhir (ledger L93). Ujilah sebuah rumus di satu tempat yang jawabannya sudah Anda ketahui.
+
+      ### G13: Apakah Maret lebih basah atau lebih kering dari biasanya?
+
+      Di sini *biasanya* hanyalah rata-rata dari satu tahun ini. Dengan rata-rata tiga puluh tahun, barisnya sama.
+  - n: 229
+    en: "86bce08d1d2b"
+    id: |-
+      Positif berarti lebih basah. Ini disebut anomali. Untuk rasio dalam persen, tulis `100*A/M`.
+
+      ### G14: Pada skala 0 sampai 100
+
+      0 adalah bulan terkering tahun itu di tempat ini, dan 100 yang terbasah.
+  - n: 232
+    en: "678c40db7b79"
+    id: |-
+      Indeks kondisi vegetasi (VCI) berbentuk seperti ini, dengan nilai terendah dan tertinggi dari banyak tahun (ledger L97).
+
+      ### G15: Curah hujan setiap kabupaten
+
+      Raster dari file netCDF adalah raster seperti raster lain.
+  - n: 234
+    en: "6fae81840e34"
+    id: |-
+      Milimeter pada 2023. Lebar satu sel sekitar 5,5 km, sehingga kabupaten yang kecil hanya memiliki beberapa sel.
+
+      ### G16: Kembali ke netCDF
+
+      Akhiran `.nc` sudah cukup.
+  - n: 236
+    en: "7c54aebd8968"
+    id: |-
+      Variabelnya mendapat nama `Band1`. Program untuk data iklim dapat membacanya.
+
+      ## H: HDF5: file tanpa koordinat
+
+      Banyak produk lembaga satelit berupa file HDF5. Format ini dapat menyimpan banyak jenis data, dan tidak memiliki tempat tetap untuk koordinat. `sea.h5` berisi suhu laut di sekitar Jawa pada 1 September 2019 (ledger L96), dan dibuat tanpa koordinat, sebagai contoh untuk file seperti itu.
+
+      ### H1: Apa isi file ini?
+
+      Baris-baris ini memakai program lama. Di komputer tempat tutorial ini dibuat, program yang baru berhenti pada file HDF5 tanpa pesan apa pun (ledger L93).
+  - n: 238
+    en: "469e3d7e8261"
+    id: |-
+      Baca catatan di bagian akhir. Batas-batasnya ada di sana: barat 95, timur 130, utara 2, selatan -16. Satuannya seperseratus derajat Celsius, dan -32768 berarti kosong. Tetapi koordinat sudutnya hanya nomor sel.
+
+      ### H2: Tambahkan koordinatnya
+
+      Sistem koordinat, sudut-sudut, dan nilai kosong, semuanya dalam satu baris.
+  - n: 241
+    en: "7d437f57499d"
+    id: |-
+      `-a_ullr` menerima sudut kiri atas, lalu sudut kanan bawah. `HDF5:sea.h5://science/sst` adalah filenya, dan path di dalam file itu.
+
+      ### H3: Derajat Celsius
+
+      Faktor dari catatan tadi.
+  - n: 243
+    en: "9d2cf618df6e"
+    id: |-
+      Nilainya berkisar dari 21,0 sampai 30,3 derajat. Ini suhu yang masuk akal untuk laut tropis. Selalu periksa nilainya dengan cara ini.
+
+      ### H4: Derajat Fahrenheit
+
+      Kalikan dengan 1,8 lalu tambahkan 32.
+  - n: 245
+    en: "b220cef9d8ec"
+    id: |-
+      Untuk kelvin, tambahkan 273,15 pada nilai Celsius.
+
+      ### H5: Mengapa peta saya terbalik?
+
+      File yang sama juga dapat dibuka sebagai netCDF, karena file netCDF (versi 4) di dalamnya adalah file HDF5.
+  - n: 248
+    en: "8136a8188f73"
+    id: |-
+      File netCDF sering dimulai dari selatan, sehingga GDAL membaliknya jika file itu tidak memuat keterangan tentang urutannya. File ini dimulai dari utara, dan membaliknya adalah kesalahan. Selalu periksa letak tempat yang Anda kenal.
+
+      ### H6: Jangan dibalik
+
+      Opsi ini mencegahnya.
+  - n: 250
+    en: "bebf1244701b"
+    id: |-
+      `--config` mengubah satu pengaturan GDAL untuk satu baris. Sekarang tambahkan koordinatnya seperti sebelumnya: `gdal raster edit upright.tif --crs EPSG:4326 --bbox 95,-16,130,2`.
+
+      ## I: Gambar dan file untuk orang lain
+
+      Peta yang sama dalam format untuk berbagai keperluan.
+
+      ### I1: Tabel untuk spreadsheet
+
+      XYZ dengan baris judul dan koma adalah file CSV.
+  - n: 252
+    en: "d8688ac8682d"
+    id: |-
+      Di versi GDAL yang lebih lama, ini dilakukan dengan `gdal2xyz.py`. Pakailah raster kecil, karena setiap sel menjadi satu baris.
+
+      ### I2: File biner polos dengan header
+
+      Beberapa program pengolah citra yang lebih lama hanya membaca angka, dan sebuah file teks kecil yang menjelaskannya.
+  - n: 254
+    en: "521c7bcee150"
+    id: |-
+      Angkanya ada di `toba.img`, dan penjelasannya di `toba.hdr`. GDAL membaca pasangan seperti ini sebagaimana file lain, jadi konversi baliknya memakai perintah yang sama.
+
+      ### I3: Gambar kecil untuk surel
+
+      JPEG dibuat untuk foto dan peta berbayang.
+  - n: 256
+    en: "5e521d1c900c"
+    id: |-
+      `--co` menetapkan sebuah opsi format keluaran. Di sini mutunya, dari 1 sampai 100.
+
+      ### I4: File yang sama, tetapi lebih kecil
+
+      GeoTIFF tidak dikompresi kecuali jika Anda memintanya.
+  - n: 258
+    en: "50abc75cd34e"
+    id: |-
+      6,8 MB menjadi 2,8 MB, dan tidak ada yang hilang. `PREDICTOR=2` menyimpan selisih antartetangga, yang kecil pada sebuah relief.
+
+      ### I5: Tulis catatan di dalam file
+
+      Siapa yang membuatnya, kapan, dari apa? Sebuah file dapat membawa catatan seperti itu.
+  - n: 260
+    en: "a466508df116"
+    id: |-
+      `edit` mengubah filenya sendiri dan tidak membuat file baru. `gdal raster info` menampilkan catatannya. `gdal vector edit` melakukan hal yang sama untuk file vektor.
+
+      ### I6: File untuk cloud
+
+      Cloud Optimized GeoTIFF disusun sedemikian rupa sehingga sebuah program dapat membaca sepotong kecil darinya lewat internet.
+  - n: 262
+    en: "206748078edd"
+    id: |-
+      Program lain dapat membacanya sebagai GeoTIFF biasa. Relief dalam bab-bab ini berasal dari file seperti itu.
+
+      ### I7: Peta untuk Google Earth
+
+      KMZ adalah zip berisi gambar dan letaknya.
+  - n: 264
+    en: "7f8ecec81781"
+    id: |-
+      Buka dengan klik ganda, dan petanya muncul di bola dunia.
+
+      ### I8: Tile untuk halaman web
+
+      Peta web memuat gambar-gambar persegi kecil. Baris ini memotong semuanya, lalu menulis halaman yang menampilkannya.
+  - n: 266
+    en: "c8ee6254b22a"
+    id: |-
+      Buka `tiles/leaflet.html` di peramban. Halaman itu memerlukan internet untuk program kecil yang menggerakkan petanya.
+
+      ### I9: Hanya 16 warna
+
+      Dengan lebih sedikit warna, filenya menjadi lebih kecil.
+  - n: 269
+    en: "74b201870205"
+    id: |-
+      GDAL memilih 16 warna itu dari warna-warna di peta.
+
+      ### I10: Lereng, bayangan, dan ketinggian sebagai merah, hijau, dan biru
+
+      Gambar berwarna adalah tiga raster yang ditumpuk. Ketiganya boleh raster apa saja. Ketiganya harus berkisar dari 0 sampai 255 lebih dulu. Bayangannya sudah begitu:
+  - n: 271
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 274
+    en: "36de0fd7fb5e"
+    id: |-
+      Lereng yang curam merah, daratan yang terkena matahari hijau, dan daratan tinggi biru, lalu ketiganya bercampur. Gambar seperti ini memerlukan penjelasan, tetapi menampilkan tiga sifat sekaligus. Baris sebelumnya menyesuaikan ketiga raster ke rentang 0 sampai 255.
+
+      ## J: Baris dan kolom
+
+      Yang biasanya Anda lakukan di spreadsheet.
+
+      ### J1: Pertahankan beberapa kolom
+
+      `select` dengan nama-nama yang Anda inginkan.
+  - n: 276
+    en: "542f7c0fa134"
+    id: |-
+      Dengan `--exclude`, yang dipertahankan adalah semua kolom lain.
+
+      ### J2: Pertahankan beberapa baris
+
+      `filter` dengan syarat yang bernilai benar atau salah.
+  - n: 278
+    en: "bf92fead0dad"
+    id: |-
+      Kata lain yang berguna adalah `and`, `or`, `not`, `is null`, dan `in ('A','B')`.
+
+      ### J3: Semua nama yang diawali Pa
+
+      `substr` memotong sepenggal teks: mulai dari huruf ke-1, dua huruf.
+  - n: 280
+    en: "fa646f76820e"
+    id: |-
+      Banyak contoh memakai `like 'Pa%'`. Tanda persen memiliki arti tersendiri di beberapa shell, sehingga seri ini menghindarinya.
+
+      ### J4: Urutkan menurut sebuah kolom
+
+      Dari selatan ke utara.
+  - n: 282
+    en: "0cfd1be0be28"
+    id: |-
+      CSV hanya berisi teks. `cast(lat as real)` mengubahnya menjadi angka. Tanpa itu, 10 akan muncul sebelum 9.
+
+      ### J5: Beri kolom nama baru, dan tambahkan satu kolom
+
+      Tulis nama lama, lalu nama barunya.
+  - n: 284
+    en: "dda1dc7187e7"
+    id: |-
+      `upper` menulis huruf besar. Sebuah perbandingan menjadi 1 atau 0.
+
+      ## K: Titik, tabel, dan perangkat
+
+      Banyak data sehari-hari disimpan dalam tabel.
+
+      ### K1: Dari tabel ke titik
+
+      Sebutkan kolom mana yang berisi posisi, dan jenis koordinatnya.
+  - n: 287
+    en: "a0ec5949bf22"
+    id: |-
+      31 kota dan desa dari GeoNames (ledger L92). x adalah bujur. Jika titik-titik Anda mendarat di samudra yang salah, keduanya tertukar.
+
+      ### K2: Dari titik ke tabel
+
+      Ini konversi sebaliknya. `AS_XY` menulis posisi ke dalam dua kolom.
+  - n: 289
+    en: "1194b1e37139"
+    id: |-
+      `--lco` menetapkan opsi layer yang baru, dan `--co` menetapkan opsi filenya.
+
+      ### K3: File Excel
+
+      Cukup tulis akhiran nama filenya.
+  - n: 291
+    en: "4e1da2ed7f56"
+    id: |-
+      GDAL juga membaca file Excel, dengan setiap lembar sebagai satu layer. Untuk LibreOffice, akhirannya `.ods`.
+
+      ### K4: Geodatabase Esri
+
+      Format milik ArcGIS. Bentuknya folder yang tampak seperti file.
+  - n: 293
+    en: "a2a317572968"
+    id: |-
+      Akhiran `.gdb` sudah cukup, dan perangkat lunak Esri tidak diperlukan.
+
+      ### K5: Titik untuk perangkat GPS
+
+      GPX adalah format untuk jam tangan GPS dan ponsel.
+  - n: 295
+    en: "d7de890eb803"
+    id: |-
+      Kota-kota itu menjadi *waypoint* dengan namanya masing-masing.
+
+      ### K6: File untuk Google Earth atau ponsel
+
+      KML sudah ada sejak lama, dan hampir semua program dapat membukanya.
+  - n: 297
+    en: "24e41cd5b0d6"
+    id: |-
+      KML selalu memakai bujur dan lintang. GDAL mengonversi koordinatnya jika perlu.
+
+      ### K7: Shapefile, jika ada yang memintanya
+
+      Format lama yang masih sangat sering dipakai.
+  - n: 299
+    en: "c39e197beede"
+    id: |-
+      Shapefile terdiri dari empat file atau lebih, dan semuanya harus tetap bersama. Nama kolom paling panjang sepuluh huruf.
+
+      ### K8: Koordinat pendek untuk halaman web
+
+      Empat desimal kira-kira 11 m. Lebih dari itu hanya memperbesar file.
+  - n: 301
+    en: "5eea35345fdb"
+    id: |-
+      141 kB menjadi 83 kB.
+
+      ### K9: Kemas file ke dalam zip, dan tetap pakai
+
+      GDAL membaca isi zip, jadi Anda tidak perlu membongkarnya lagi.
+  - n: 303
+    en: "bff671573ad1"
+    id: |-
+      Mulai sekarang `/vsizip/districts.geojson.zip` dapat dipakai di mana pun sebuah nama file dapat dipakai.
+
+      ## L: Bentuk baru dari yang lama
+
+      Titik, garis, dan poligon dapat dibuat satu dari yang lain.
+
+      ### L1: Batas yang lebih sederhana
+
+      Buang titik-titik yang hampir tidak berpengaruh.
+  - n: 306
+    en: "be290444d5ba"
+    id: |-
+      Setiap kabupaten disederhanakan sendiri-sendiri, sehingga tetangga tidak lagi berimpit dengan tepat.
+
+      ### L2: Batas yang lebih sederhana tanpa celah
+
+      Sama, tetapi tetangga tetap memiliki satu garis bersama.
+  - n: 309
+    en: "7d06db0aec56"
+    id: |-
+      Bab 7 membahas perbedaannya.
+
+      ### L3: Satu bentuk dari banyak bentuk
+
+      `st_union` menggabungkan semua baris menjadi satu, dan batas-batas di dalamnya dihapus.
+  - n: 312
+    en: "1ccd31c8b23c"
+    id: |-
+      Dengan `group by` dan sebuah kolom, Anda memperoleh satu bentuk untuk setiap nilai, misalnya satu untuk setiap provinsi.
+
+      ### L4: Kotak di sekeliling setiap bentuk
+
+      Baik untuk memeriksa dengan cepat letak bentuk-bentuk itu.
+  - n: 315
+    en: "9d3c9119324d"
+    id: |-
+      Begitu pula cara kerja indeks spasial: indeks itu membandingkan kotak-kotaknya lebih dulu, karena itu cepat.
+
+      ### L5: *Convex hull* semua kota
+
+      *Convex hull* adalah poligon cembung terkecil yang memuat semua titik. Poligon itu tidak memiliki sudut yang menjorok ke dalam.
+  - n: 318
+    en: "69881d6b4267"
+    id: |-
+      `st_collect` mengumpulkan semua titik lebih dulu.
+
+      ### L6: Hanya garisnya
+
+      Batas yang berupa garis dapat memiliki warna dan lebarnya sendiri.
+  - n: 320
+    en: "90d6ee2ff454"
+    id: |-
+      Setiap batas di dalam muncul dua kali, sekali untuk setiap tetangga. Bab 7 menunjukkan cara memperoleh masing-masing satu kali saja.
+
+      ### L7: Grid segi enam
+
+      Segi enam sering dipakai untuk menghitung jumlah titik per sel.
+  - n: 323
+    en: "5c25456334bb"
+    id: |-
+      Panjang sisinya 3 km, karena layernya dalam meter.
+
+      ### L8: Satu baris untuk setiap segi enam
+
+      Seluruh grid itu satu baris. Perintah ini menulis setiap segi enam ke barisnya sendiri.
+  - n: 325
+    en: "bf93f5875f58"
+    id: |-
+      Perintah yang sama memecah sebuah negara menjadi pulau-pulaunya.
+
+      ### L9: Apakah semua bentuk valid?
+
+      Poligon yang memotong dirinya sendiri menyebabkan galat di langkah-langkah berikutnya. Periksa hal ini lebih dulu.
+  - n: 327
+    en: "5be8f85f189c"
+    id: |-
+      File itu berisi titik dan alasan untuk setiap kesalahan. `gdal vector make-valid` memperbaikinya.
+
+      ## M: Menggabungkan dua file
+
+      Potong satu layer dengan layer lain, atau satukan keduanya.
+
+      ### M1: Potong layer dengan kotak
+
+      Barat, selatan, timur, utara.
+  - n: 330
+    en: "7bd0ee2c3fec"
+    id: |-
+      `filter --bbox` berbeda: perintah itu mempertahankan seluruh bentuk jika bentuk itu menyentuh kotak.
+
+      ### M2: Pertahankan yang ada di dalam layer lain
+
+      Hanya bagian kabupaten dalam jarak 5 km dari danau. Bentuk dari bagian 7 dalam meter, dan kabupatennya dalam derajat:
+  - n: 332
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 335
+    en: "5c9517ae5347"
+    id: |-
+      `layer-algebra` tidak mengubah sistem koordinat, sehingga kedua layer harus memiliki sistem yang sama. Baris sebelumnya sudah menangani hal itu.
+
+      ### M3: Pertahankan yang ada di luar
+
+      Hal yang sama dengan `erase`.
+  - n: 338
+    en: "1c4658246866"
+    id: |-
+      Pulau kecil di dalam lubang itu lagi-lagi bagian tengah Samosir.
+
+      ### M4: Dua layer ke dalam satu file
+
+      Kedua layer tetap terpisah di dalam file itu.
+  - n: 340
+    en: "80d70a3a182c"
+    id: |-
+      Sebuah GeoPackage dapat memuat banyak layer. Kota-kota dan kabupaten-kabupaten kini ada dalam satu file. Jika Anda ingin semua baris berada dalam *satu* layer, tambahkan `--mode single`. Itulah yang dulu dilakukan `ogrmerge -single`.
+
+      ### M5: Di kabupaten mana letak setiap kota?
+
+      Penggabungan (*join*) berdasarkan tempat, bukan berdasarkan nomor. Kedua layer kini ada di `both.gpkg`.
+  - n: 342
+    en: "53f74b77d021"
+    id: |-
+      `order by 2, 1` mengurutkan menurut kolom kedua, lalu kolom pertama.
+
+      ### M6: Ada berapa kota di setiap kabupaten?
+
+      Join yang sama, dan satu baris untuk setiap kabupaten.
+  - n: 344
+    en: "d691a8418b10"
+    id: |-
+      `left join` mempertahankan kabupaten yang tidak memiliki kota. Dengan segi enam, cara ini menghasilkan peta tempat orang tinggal.
+
+      ### M7: Seberapa jauh setiap kota dari danau?
+
+      Tarik garis terpendek dari setiap kota ke danau, lalu ukur. Angka 1 di akhir berarti: pada permukaan Bumi yang melengkung.
+  - n: 346
+    en: "74b7ef896ab5"
+    id: |-
+      Angka 0 berarti titik kota itu berada di dalam poligon danau, atau sangat dekat dengannya. Kedua file hanya berupa perkiraan.
+
+      ### M8: Letakkan satu gambar di atas gambar lain, setengah transparan
+
+      `--opacity` dinyatakan dalam persen.
+  - n: 349
+    en: "e308ee59cf64"
+    id: |-
+      Lebih pucat daripada `hsv-value` di bagian 5. File kedua berada di atas, dengan 40 persen kekuatannya.
+
+      ### M9: Tempelkan sepotong ke raster yang lebih besar
+
+      `update` mengubah file kedua. Karena itu pekerjaannya dilakukan pada sebuah salinan. Pertama, salinannya:
+  - n: 351
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 353
+    en: "f7da8d090fd0"
+    id: |-
+      `corner.tif` adalah potongan dari bagian 3. Dalam praktik, cara ini dipakai untuk relief yang lebih baru dari sebuah daerah kecil.
+
+      ## N: Banyak file dari satu, satu dari banyak
+
+
+
+      ### N1: Satu file untuk setiap nilai
+
+      Pecah kabupaten-kabupaten menurut kodenya.
+  - n: 355
+    en: "e3a2392c5212"
+    id: |-
+      Sebuah folder dengan 14 file, satu untuk setiap kabupaten. Baris berikutnya melihat isinya.
+
+      ### N2: Apa isi sebuah folder?
+
+      GDAL dapat mendaftar isi folder, juga di dalam zip atau di server web.
+  - n: 357
+    en: "911dec17af3f"
+    id: |-
+      Namanya terdiri dari layer, nilai, dan sebuah nomor.
+
+      ### N3: Mosaik dalam file yang sangat kecil
+
+      Dengan akhiran `.vrt`, GDAL hanya menulis catatan tentang letak tile-tile-nya.
+  - n: 359
+    en: "0cb40b24c691"
+    id: |-
+      Isinya teks 1,4 kB, dan berfungsi seperti raster. Tile-tile-nya harus tetap di tempatnya.
+
+      ### N4: Peta raster-raster Anda
+
+      Satu baris dengan garis luar untuk setiap file.
+  - n: 362
+    en: "6ae047f039bd"
+    id: |-
+      Dengan ribuan citra satelit, begitulah cara Anda menemukan yang tepat.
+
+      ### N5: Satu band dari tiga
+
+      Petanya memiliki merah, hijau, dan biru. Ambil yang biru.
+  - n: 365
+    en: "1ea4822b63b5"
+    id: |-
+      Citra satelit memiliki banyak band, dan sebagian besar pertanyaan memerlukan dua atau tiga di antaranya.
+
+      ## O: Dari raster ke vektor, dan kembali
+
+
+
+      ### O1: Poligon dari kelas
+
+      Setiap kelompok sel yang bernilai sama menjadi sebuah bentuk.
+  - n: 368
+    en: "75ebddcb91a9"
+    id: |-
+      Jika diperhatikan baik-baik, batasnya berupa undakan kecil, karena mengikuti sel.
+
+      ### O2: Titik dari sel
+
+      Setiap sel menjadi sebuah titik dengan nilainya.
+  - n: 371
+    en: "1ff9a4f84c7b"
+    id: |-
+      `tiny.tif` memiliki dua belas sel. Untuk `west.tif`, jumlahnya lebih dari dua juta titik.
+
+      ### O3: Sel dari bentuk, dengan angka dari tabel
+
+      Buat garis kontur seperti di bagian 3, dan beri setiap sel ketinggian garisnya.
+  - n: 373
+    en: "6cfd79ffb473"
+    id: |-
+      Sel tanpa garis bernilai 0.
+
+      ### O4: Di mana kota-kota saling berdekatan?
+
+      Hitung kota-kota dalam jarak 0,1 derajat dari setiap sel.
+  - n: 376
+    en: "3da12cdd6c85"
+    id: |-
+      Opsi `--oo` memberi tahu GDAL kolom mana yang berisi posisi, sehingga file titik tidak perlu dibuat dulu.
+
+      ### O5: Rata-rata ketinggian setiap kabupaten
+
+      `zonal-stats` lagi, dengan kata lain.
+  - n: 378
+    en: "b4fbf56dc7d2"
+    id: |-
+      Seperti sebelumnya, ini hanya bagian setiap kabupaten yang berada di dalam raster kita.
+
+      ## P: Dua atau tiga langkah dalam satu baris
+
+      Semua perintah dalam baris-baris ini sudah Anda kenal dari kasus-kasus sebelumnya. Di sini semuanya digabungkan dengan tanda seru.
+
+      ### P1: Potong, lalu beri bayangan
+
+      Cahaya di ujung utara danau.
+  - n: 381
+    en: "b25d7169cbc2"
+    id: |-
+      Baca, potong, beri bayangan, tulis.
+
+      ### P2: Haluskan, lalu buat garis kontur
+
+      Garis kontur yang halus dalam satu baris.
+  - n: 384
+    en: "ae94ab29acc3"
+    id: |-
+      Raster masuk dan vektor keluar. `gdal pipeline`, tanpa kata `raster`, mengizinkan keduanya.
+
+      ### P3: Tanah yang datar
+
+      Kemiringan, lalu satu kelas untuk semua yang di bawah 5 derajat.
+  - n: 387
+    en: "7eb19bbf2c1a"
+    id: |-
+      Danau juga datar, sehingga termasuk kelas yang sama. Kemiringan tidak menunjukkan apakah sebuah sel daratan atau air.
+
+      ### P4: Danau tanpa file kabupaten
+
+      Ambil sel-sel setinggi 901 m, hapus area yang sangat kecil, buat poligon, dan pertahankan yang bernilai 1. Pertama, 1 untuk air dan 0 untuk sisanya:
+  - n: 389
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 392
+    en: "5f549b234fa7"
+    id: |-
+      Poligon danau ini hanya berasal dari relief.
+
+      ### P5: Apakah ini danau yang sama?
+
+      Bandingkan luasnya dengan luas dari bagian 6.
+  - n: 394
+    en: "ceac410c871b"
+    id: |-
+      Data kabupaten memberi 1.102 km2, dan ensiklopedia 1.130 km2.
+
+      ### P6: Warna dan ukuran sekaligus
+
+      Dari ketinggian sampai gambar kecil yang sudah jadi.
+  - n: 397
+    en: "c64342ddd62c"
+    id: |-
+      `materialize` menyelesaikan warnanya sebelum gambarnya diperkecil. Tanpa itu, GDAL akan memperkecil ketinggiannya lebih dulu, dan sel di tepi danau akan memperoleh ketinggian rata-rata yang bukan 901 m, dan warna yang salah.
+
+      ## Q: Proyeksi peta
+
+      Bumi itu bulat, dan peta itu datar. Apa yang benar di peta, dan apa yang salah, bergantung pada proyeksinya. Berikut kasus-kasus sehari-harinya. [Bab 2](02-choosing-a-map-projection.ipynb) menjelaskan proyeksi secara terperinci.
+
+      ### Q1: Tempat saya termasuk zona UTM mana?
+
+      Lebar satu zona UTM adalah 6 derajat. Kodenya 326 diikuti nomor zonanya di utara khatulistiwa, dan 327 di selatan.
+  - n: 399
+    en: "744f6ff09c3a"
+    id: |-
+      `EPSG:32647` adalah zona 47 utara. Itulah sebabnya peta-peta bab ini memakainya. Untuk tempat di selatan khatulistiwa, tulis 32700 sebagai pengganti 32600.
+
+      ### Q2: Di mana tempat ini dalam meter?
+
+      Satu titik, dari derajat ke UTM. Ini Parapat, di tepi danau.
+  - n: 401
+    en: "26d165482d9a"
+    id: |-
+      Timur dan utara, dalam meter. Jika `-s_srs` dan `-t_srs` ditukar, arahnya berbalik.
+
+      ### Q3: Berapa luas sebenarnya?
+
+      Luas danau dan beberapa kabupaten, diukur dengan empat cara.
+  - n: 403
+    en: "a126211cb8ab"
+    id: |-
+      Angka pertama adalah yang benar, dalam kilometer persegi. UTM sangat dekat. Peta web terlalu besar, di sini 1 persen, dan makin jauh dari khatulistiwa makin besar selisihnya. Yang terakhir adalah luas dalam derajat persegi, dan tidak memiliki arti yang berguna. Jika luas Anda berupa angka yang sangat kecil, inilah kemungkinan penyebabnya.
+
+      ### Q4: Seberapa jauh semuanya dari sini?
+
+      Letakkan satu tempat di tengah peta. Dengan `aeqd`, semua jarak dari titik tengah itu benar.
+  - n: 406
+    en: "9d82d5d2da9e"
+    id: |-
+      Posisi sebuah sel kini adalah jaraknya dari Parapat, dalam meter ke timur dan ke utara. Peta seperti ini berguna untuk menara radio, bandara, atau episentrum.
+
+      ### Q5: Dunia dengan Indonesia di tengah
+
+      `sea360.tif` berisi suhu semua laut, dengan sel satu derajat (ledger L96). `lon_0` adalah bujur yang berada di tengah.
+  - n: 409
+    en: "64bc01543f02"
+    id: |-
+      Proyeksi ini mempertahankan semua luas. Kotaknya adalah seluruh dunia dalam satuan meternya. Jika yang digambar poligon, bukan raster, ada kesalahan pada poligon yang melewati tepi peta. Bab 2 menunjukkan cara memperbaikinya.
+
+      ### Q6: Datum lama menggeser posisi 168 m
+
+      Dua angka yang sama berarti dua tempat, jika datumnya berbeda. Ini Monumen Nasional di Jakarta, dibaca dari peta dengan datum lama Batavia.
+  - n: 411
+    en: "2b068a418c0a"
+    id: |-
+      Tempat itu 0,0015 derajat lebih ke timur daripada yang dikatakan angkanya. Jika salah satu layer Anda bergeser 50 sampai 300 m dari yang lain, selalu ke arah yang sama, penyebabnya mungkin datum lama.
+
+      ## R: Hasil pindai tanpa koordinat
+
+      Peta lama biasanya tersedia sebagai gambar hasil pindai. `scan.jpg` adalah potongan peta sungguhan, *Indonesia 1:250,000* karya U. S. Army Map Service, yang ditemukan di Wikimedia Commons (ledger L117). Peta itu tidak bertanggal, tetapi memakai ejaan *Tandjung*, yang dipakai sebelum 1972. Buka dan perhatikan isinya. Ada nama tempat yang sudah berubah, dan jalan yang letaknya hanya perkiraan.
+
+      ### R1: Apakah gambar ini memiliki koordinat?
+
+      `gdal raster info` menunjukkannya.
+  - n: 413
+    en: "4579018ceec8"
+    id: |-
+      Tidak ada sistem koordinat, dan sudut-sudutnya berupa nomor piksel. Jadi, GDAL tidak dapat menempatkan gambar ini di peta.
+
+      ### R2: Saya tahu sudut-sudutnya
+
+      Jika sebuah gambar tidak miring dan tidak memiliki margin, kotaknya sudah cukup. Sebagai contoh, ini peta kecil kita, disalin tanpa file kecil yang memuat koordinatnya:
+  - n: 415
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 417
+    en: "b49ea1209a2b"
+    id: |-
+      Urutannya barat, selatan, timur, utara. Hasil pindai kertas jarang sesederhana itu.
+
+      ### R3: Grid apa yang tercetak di atasnya?
+
+      Peta ini memiliki garis hitam setiap 10 km. Di tepi atas, angka biru 262, 263, dan 264 menomorinya, sehingga garis pertama terletak pada 2.620.000 m timur. UTM tidak memiliki angka seperti itu. Sistem apa saja yang ada untuk tempat ini?
+  - n: 419
+    en: "4e28640e2f00"
+    id: |-
+      Ada 27. Hanya dua yang memuat nama lama Jakarta, dan yang pertama adalah *Batavia / NEIEZ*, `EPSG:3001`. Itulah *Netherlands East Indies Equatorial Zone*, grid lama Belanda. Tengahnya pada 110 derajat BT, dan bernilai 3.900.000.
+
+      ### R4: Benarkah yang ini?
+
+      Di margin ada tanda untuk 99 derajat BT, sedikit di kiri garis 268. Tanyakan kepada PROJ di mana meridian itu dalam grid lama:
+  - n: 421
+    en: "48cc3ea8c5b7"
+    id: |-
+      2.679.301, jadi 700 m di kiri 2.680.000. Memang yang ini. Angka kedua menunjukkan garis mana yang melintasi danau: yang terdekat adalah 1.180.000 dan 1.190.000 m utara.
+
+      ### R5: Saya tahu empat titik
+
+      Buka hasil pindai di program gambar apa pun, dan catat piksel beberapa perpotongan garis. Setiap `--gcp` berisi kolom, baris, lalu timur dan utara. File JPEG tidak dapat menyimpan catatan seperti itu, jadi ubah dulu menjadi GeoTIFF:
+  - n: 423
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 425
+    en: "add6489dfb67"
+    id: |-
+      Inilah yang disebut titik kontrol tanah (*ground control points*, GCP). Belum ada piksel yang berpindah. File itu baru memuat keempat titik itu.
+
+      ### R6: Seberapa baik hasilnya?
+
+      Uji dengan perpotongan yang **tidak** Anda pakai. Perpotongan garis 2.670.000 dan 1.180.000 ada di piksel 1404, 1433.
+  - n: 427
+    en: "9abd7d723e90"
+    id: |-
+      Hasilnya 90 m terlalu ke timur, dan 14 m terlalu ke utara. Di kertas berskala 1:250.000, 90 m adalah sepertiga milimeter, jadi ini sangat baik. Jika kertas Anda melengkung, ambil lebih banyak titik, dan tambahkan `-tps` di sini dan di baris berikutnya. Opsi itu juga memperbaiki distorsi di dalam gambar.
+
+      ### R7: Proyeksikan ke grid citra satelit
+
+      Sekarang pikselnya berpindah, dari grid lama dan datum lama ke UTM dan WGS 84. Kotak dan ukurannya sama dengan citra satelit.
+  - n: 430
+    en: "f9409ce3795e"
+    id: |-
+      PROJ juga mengonversi datum Batavia, karena definisi `EPSG:3001` memuatnya.
+
+      ### R8: Lama dan baru dalam satu gambar
+
+      Warna alami tahun 2021, dan peta lama di atasnya dengan 60 persen.
+  - n: 433
+    en: "f7e7996474ca"
+    id: |-
+      Garis pantai kedua peta cocok dalam jarak sekitar 100 m, meskipun peta lama itu digambar dengan tangan, pada elipsoid tahun 1841. Bab 14 melanjutkannya dengan pertanyaan apa yang sudah berubah sejak saat itu.
+
+      ## S: Dari titik ke permukaan
+
+      Penakar hujan, sumur, dan lubang bor adalah titik, sedangkan Anda menginginkan peta. `samples.csv` berisi 80 tempat acak dengan ketinggiannya, yang dibaca dari relief kita. Jadi, ketinggian sebenarnya dari setiap sel diketahui, dan kita dapat mengukur galat setiap metode.
+
+      ### S1: Nilai dari titik terdekat
+
+      Setiap sel mengambil nilai titik terdekat.
+  - n: 436
+    en: "64d85e1599f9"
+    id: |-
+      Cara ini hanya memakai nilai yang terukur, dan memiliki undakan yang tidak ada di daratannya. Poligon-poligon ini dinamai menurut Thiessen atau Voronoi.
+
+      ### S2: Garis lurus di antara titik-titik
+
+      Segitiga di antara titik-titik, dan sebuah bidang datar di setiap segitiga.
+  - n: 439
+    en: "e36286edcae2"
+    id: |-
+      Di luar titik-titik terluar tidak ada segitiga, sehingga di sana dipakai titik terdekat.
+
+      ### S3: Titik yang dekat lebih berbobot
+
+      Rata-rata semua titik, dengan bobot yang makin kecil jika titiknya makin jauh.
+  - n: 442
+    en: "6b5919870f15"
+    id: |-
+      *Inverse distance weighting*, atau IDW. Hasilnya halus. Bercak-bercak bundar itu khas untuk metode ini, dan tidak ada di daratannya.
+
+      ### S4: Mana yang terbaik?
+
+      Bandingkan setiap hasil dengan ketinggian sebenarnya. Pertama, buat relief sekasar hasil-hasil itu. Lalu ambil selisihnya, tanpa tanda plus atau minus:
+  - n: 444
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 447
+    en: "dbb38971e5fb"
+    id: |-
+      Galatnya kecil di sekitar titik-titik, dan besar di tempat yang curam dan jauh dari titik mana pun. Berapa besar rata-ratanya?
+
+      ### S5: Galat rata-rata
+
+      Satu angka untuk seluruh peta.
+  - n: 449
+    en: "31faa22f82f0"
+    id: |-
+      139 m untuk segitiga. Jika Anda melakukan hal yang sama untuk dua cara lainnya, hasilnya 170 m untuk titik terdekat dan 189 m untuk yang halus. Di sini peta yang paling halus memiliki galat terbesar. Selalu sisihkan beberapa titik, dan pakai titik itu untuk menguji hasilnya. Bab 15 menunjukkan pengaruh galat seperti itu terhadap sebuah keputusan.
+
+      ## T: Dua tanggal
+
+      `before.tif` adalah tempat kita pada 6 Juni 2018, dan `scene.tif` adalah tempat yang sama pada 3 Oktober 2021 (ledger L95). Apa yang berubah dalam tiga tahun? File pertama hanya memiliki dua band, merah dan inframerah dekat.
+
+      ### T1: Sehijau apa waktu itu?
+
+      NDVI lagi, seperti pada `scene.tif`. Hanya nomor bandnya yang berbeda.
+  - n: 452
+    en: "4cafdcc57d3d"
+    id: |-
+      Kedua citra berada pada grid yang sama. Jika citra Anda tidak, lihat kasus tentang dua raster pada grid yang sama.
+
+      ### T2: Dua tanggal dalam satu gambar
+
+      Masukkan tanggal lama ke merah, dan tanggal baru ke hijau dan biru:
+  - n: 454
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 457
+    en: "8df8ac00337c"
+    id: |-
+      Abu-abu berarti tidak berubah. **Merah** berarti hijau pada 2018 dan kini tidak lagi. **Biru muda** berarti lebih hijau daripada sebelumnya. Cara ini tidak memerlukan ambang batas dan rumus.
+
+      ### T3: Baru dikurangi lama
+
+      Perbedaannya sebagai angka.
+  - n: 460
+    en: "b97d96db0d56"
+    id: |-
+      Danaunya tampak berubah juga, tetapi itu kesalahan metodenya. Air hampir tidak memantulkan cahaya di kedua band, dan rasio dua angka yang sangat kecil hanyalah derau. Karena itu baris berikutnya mengabaikannya.
+
+      ### T4: Di mana vegetasinya hilang?
+
+      Tiga syarat dalam satu rumus: daratan pada 2018, daratan pada 2021, dan kehilangan lebih dari 0,3.
+  - n: 463
+    en: "a35d0e793872"
+    id: |-
+      Inframerah dekat di bawah 1000 adalah air. Hutan memiliki jauh lebih banyak.
+
+      ### T5: Berapa hektare itu?
+
+      Buang semua yang lebih kecil dari 20 sel, dan buat bentuk dari sisanya:
+  - n: 465
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 467
+    en: "1402d5bbc445"
+    id: |-
+      Hasilnya lebih dari 5.000 hektare dalam tiga tahun. Periksa sebelum memakainya: lihat area terbesar itu di gambar dengan warna alami. Itu **awan**.
+
+      ### T6: Tanpa awan
+
+      Awan terang di band biru, dan daratan gelap. Satu syarat lagi, dan langkah-langkah yang sama sekali lagi:
+  - n: 469
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 471
+    en: "c78762c127a4"
+    id: |-
+      Hasilnya 996 hektare. Empat perlima dari hasil pertama adalah awan. Sisanya pun belum pasti: ladang yang baru dipanen memiliki nilai yang sama. Bab 14 melanjutkan pertanyaan ini.
+
+      ## U: Masalah umum pada file
+
+      Setiap kasus dimulai dari apa yang Anda lihat, lalu menunjukkan penyebab dan solusinya.
+
+      ### U1: Titik-titik saya ada di samudra yang salah
+
+      Bujur dan lintang tertukar. Buat file seperti itu sebagai contoh:
+  - n: 473
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 475
+    en: "d41b1623e2b9"
+    id: |-
+      Di `wrong.gpkg`, kota-kotanya berlintang 98 derajat. Lintang sebesar itu tidak ada, dan begitulah cara Anda mengenali kesalahannya. Di tempat lain lebih sulit terlihat: titik di 10, 50 dan titik di 50, 10 keduanya ada.
+
+      ### U2: Koma di dalam angka
+
+      `messy.csv` berasal dari komputer dengan format angka Indonesia, yang menulis 98,9349 dan 1.029,5. Hapus titik yang mengelompokkan ribuan, dan ubah koma menjadi titik.
+  - n: 477
+    en: "bf9bed52386f"
+    id: |-
+      GDAL sudah menemukan sendiri titik koma di antara kolom-kolomnya. Dengan sebuah nama file sebagai pengganti `/vsistdout/`, Anda memperoleh file yang bersih.
+
+      ### U3: Derajat, menit, dan detik
+
+      `minutes.csv` berisi tempat seperti `02 39 47 N`. Satu menit adalah seperenam puluh derajat, dan satu detik adalah 1/3600 derajat. Selatan bernilai negatif.
+  - n: 479
+    en: "2bb5dfeab73e"
+    id: |-
+      `substr(lat,4,2)` adalah dua huruf mulai dari yang keempat. Tulis `60.0`, bukan `60`, kalau tidak SQL membagi bilangan bulat dan menghilangkan desimalnya.
+
+      ### U4: Layer tanpa sistem koordinat
+
+      QGIS menanyakannya, atau layernya muncul di laut dekat Afrika. Jika Anda yakin sistem apa yang dipakai angkanya, tambahkan:
+  - n: 481
+    en: "079be177a6d5"
+    id: |-
+      Ini tidak mengubah satu koordinat pun. Perintah itu hanya menulis nama sistemnya ke dalam file. Untuk **mengubah** koordinatnya, pakai `reproject`. Memakai yang satu sebagai pengganti yang lain adalah kesalahan yang umum.
+
+      ### U5: Luas ladang saya 0
+
+      `bow.geojson` berisi ladang yang sudut-sudutnya salah urutan. Batasnya memotong dirinya sendiri. Perbaiki, lalu ukur:
+  - n: 483
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 485
+    en: "30b85cdcd6b8"
+    id: |-
+      Sebelum diperbaiki, jawabannya 0, karena separuhnya dihitung positif dan separuh lainnya negatif. `make-valid` membuat dua segitiga darinya. Perintah itu tidak mengembalikan persegi panjang yang dimaksud.
+
+      ### U6: Satu bagian shapefile hilang
+
+      Shapefile terdiri dari beberapa file, dan orang sering hanya mengirim sebagian. Jika `.shx` hilang, GDAL dapat membuat yang baru:
+  - n: 487
+    en: "b20677f8f937"
+    id: |-
+      `.shx` hanyalah daftar letak awal setiap bentuk. Tanpa `.dbf` Anda kehilangan tabelnya, dan tanpa `.prj` nama sistem koordinatnya. Jika `.shp` yang hilang, bentuk-bentuknya ikut hilang dan tidak dapat dipulihkan.
+
+      ### U7: Nama-namanya tidak terbaca
+
+      File yang sama berisi nama dalam aksara Thai, dan nama itu muncul sebagai karakter yang salah. Teks disimpan sebagai angka, dan file ini memakai tabel karakter yang lain. Untuk file Thai lama, sering kali nomornya 874:
+  - n: 489
+    en: "75f319f56bdc"
+    id: |-
+      Kini namanya Bangkok, Phuket, dan Hat Yai, dalam aksaranya sendiri. Untuk file lama dari Eropa Barat coba `CP1252`, untuk bahasa Tionghoa `CP936`, dan untuk bahasa Rusia `CP1251`.
+
+      ### U8: Nilai minimumnya -9999
+
+      Hujan sebesar minus sepuluh meter itu mustahil. Angka -9999 berarti "tanpa data", tetapi filenya tidak memuat catatan tentang hal ini. Buat file seperti itu:
+  - n: 491
+    en: "2304d640a16a"
+    id: |-
+      Lalu:
+  - n: 493
+    en: "bbac5ab3b44f"
+    id: |-
+      Tidak ada sel yang berubah, tetapi kini semua program mengabaikan sel-sel itu. Hitung lagi nilai terkecil dan terbesarnya:
+  - n: 495
+    en: "7f7fed3c5fc8"
+    id: |-
+      ### U9: Petanya dimulai di Greenwich
+
+      Banyak file global berkisar dari 0 sampai 360 derajat, dengan Amerika di kanan. Mintalah kotak dari -180 sampai 180.
+  - n: 498
+    en: "5ad6c17e00bd"
+    id: |-
+      200 derajat BT dan 160 derajat BB adalah tempat yang sama, dan GDAL memperhitungkannya. Tidak ada nilai yang berubah, hanya urutannya.
+  - n: 499
+    en: "16ee682c1c76"
+    id: |-
+      ## V: Hal yang sama untuk seluruh folder
+
+      Sering kali yang Anda miliki bukan satu file, melainkan seratus. Maka barisnya dimasukkan ke dalam perulangan (*loop*). Hanya di sinilah shell-shell berbeda, sehingga ada tiga versi. Masing-masing membuat gambar berbayang dari setiap file yang namanya berakhir dengan `st.tif`, yaitu `west.tif` dan `east.tif`.
+
+      **Windows, cmd:**
+
+      ```
+      for %f in (*st.tif) do gdal raster hillshade "%f" "%~nf_shade.png" --overwrite
+      ```
+
+      **Windows PowerShell dan PowerShell 7:**
+
+      ```
+      Get-ChildItem *st.tif | ForEach-Object { gdal raster hillshade $_.Name "$($_.BaseName)_shade.png" --overwrite }
+      ```
+
+      **Linux, macOS, dan Git Bash:**
+
+      ```
+      for f in *st.tif; do gdal raster hillshade "$f" "${f%.tif}_shade.png" --overwrite; done
+      ```
+
+      Baris di dalamnya selalu sama. Hanya nama variabel untuk filenya yang berubah: `%f`, `$_.Name`, atau `"$f"`. Jadi, uji dulu barisnya dengan satu file, baru masukkan ke dalam perulangan. Bab 16 membahas file dalam jumlah besar.
+  - n: 500
+    en: "81a66716c8ee"
+    id: |-
+      ## Coba sendiri
+
+      - **Cahaya sore.** Tambahkan `--azimuth 270` pada `hillshade` pertama di bagian 3. Kini cahayanya datang dari barat.
+      - **Warna Anda.** Ubah angka-angka di `toba.txt`, lalu jalankan lagi perintah-perintah terakhir di bagian 5. Apa yang terjadi jika kedua baris biru berbunyi 1200?
+      - **Jarak Anda.** Buat 1 km di bagian 7, lalu 10 km. Kapan lubang di Samosir menghilang?
+      - **Kabupaten lain.** Potong peta mengikuti batas Samosir: `--like districts.gpkg --like-where "name='Samosir'"`.
+      - **Baris buatan sendiri.** Tulis pipeline yang membaca `west.tif`, membuat hillshade, dan menulis file PNG. Langkahnya ada tiga.
+      - **Bulan terkering.** Ambil Juni dari `rain.tif` dan bandingkan dengan rata-ratanya, seperti dalam kasus tentang Maret.
+      - **Data Anda sendiri.** Ambil sebuah file dari pekerjaan Anda, dan temukan lima kasus dalam koleksi yang cocok untuknya.
+  - n: 501
+    en: "97ce428a3e48"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini. Sel itu ditulis dalam Python, dan Anda tidak perlu membacanya.
+  - n: 503
+    en: "0f5f2df6ad07"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | `'gdal' is not recognized`, `command not found` | Environment belum aktif di terminal ini | `conda activate gdal-oneliners` |
+      | `No such file or directory` | Terminal berada di folder yang berbeda dari file-filenya | `cd` ke folder itu. `dir` atau `ls` menampilkan isinya |
+      | `already exists` | Keluaran dari eksekusi sebelumnya masih ada | Tambahkan `--overwrite`, atau pilih nama lain |
+      | Gambarnya kosong, atau latarnya hilang | 0 ditandai sebagai "tanpa data" dan menjadi transparan | `gdal raster edit a.tif --nodata none` sebelum `convert` |
+      | Gambarnya putih atau hitam | Angka-angkanya tidak muat dalam sebuah gambar | `gdal raster scale ... --ot Byte`, atau file warna seperti di bagian 5 |
+      | Laut memiliki curah hujan -119.988 mm | "Tanpa data" diperlakukan sebagai angka | `--propagate-nodata` di `calc` |
+      | `Input extents are inconsistent` | Dua raster dengan grid yang berbeda | `gdal raster reproject` dengan kotak dan ukuran raster yang lain |
+      | Petanya terbalik, atau terletak di 0, 0 | File netCDF atau HDF5 tidak memuat koordinat | Kasus-kasus tentang HDF5 dalam koleksi |
+      | Jarak 5000 meliputi seluruh dunia | Layernya dalam derajat | `reproject` ke sistem dalam meter lebih dulu |
+      | Galat aneh di **Git Bash** pada Windows | Git Bash mengubah kata yang diawali garis miring, seperti `/vsistdout/` | Jalankan `export MSYS_NO_PATHCONV=1` satu kali di setiap terminal. Bab 1 bagian 5 menjelaskannya |
+  - n: 504
+    en: "c363c2464cd0"
+    id: |-
+      ## Selanjutnya
+
+      Kini Anda mengenal perintah-perintah dasarnya. Bab-bab berikutnya memakainya untuk pertanyaan yang lebih besar. Bab-bab itu terbagi dalam tujuh bagian, dan setiap bab melanjutkan pertanyaan yang belum dijawab bab sebelumnya: di mana sebuah tempat, ke mana sesuatu bergerak, milik siapa sebuah wilayah, setinggi apa, apa yang berubah, apa artinya bagi manusia, dan bagaimana pekerjaan itu dapat diulang dan dibagikan?
+
+      Baris-barisnya makin panjang, tetapi setiap baris dapat Anda bagi menjadi langkah-langkah. Setiap bab dibuka dengan **pemanasan**, yaitu beberapa perintah pendek pada datanya sendiri.
+
+      [Bab 1: Sisi lain Bumi](01-other-side-of-the-earth.ipynb) membaca datanya dari web, dan memakai SQL untuk menghitung tempat-tempat yang tepat berseberangan dengan Indonesia.
+
+      *Relief: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Kabupaten: BPS melalui OCHA, CC BY-IGO. Kota: [GeoNames](https://www.geonames.org/), CC BY 4.0. Citra: memuat data Copernicus Sentinel 2021 yang telah diubah. Curah hujan: CHIRPS3, Climate Hazards Center, UC Santa Barbara, CC BY 4.0. Laut: CoralTemp v3.1, NOAA Coral Reef Watch.*

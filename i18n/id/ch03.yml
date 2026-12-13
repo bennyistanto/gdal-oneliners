@@ -1,0 +1,289 @@
+# Bab 3, edisi Bahasa Indonesia. Build: python tools/i18n.py build 3
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch03.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 3
+source: en/03-maps-of-the-night-sky.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"The sky as a wide rectangle in grey, made of overlapping discs. A brighter band in the form of a wave crosses it.\"": "#| fig-alt: \"Langit sebagai persegi panjang lebar berwarna abu-abu, yang terdiri dari cakram-cakram yang bertumpukan. Sebuah pita yang lebih terang dan berbentuk gelombang melintasinya.\""
+  "#| fig-alt: \"The whole sky as a rectangle on dark blue: coloured dots for stars, joined by thin lines into constellations. The largest dot, Sirius, is right of the centre, with Orion above it to the left.\"": "#| fig-alt: \"Seluruh langit sebagai persegi panjang dengan latar biru tua: titik-titik berwarna untuk bintang, dihubungkan oleh garis-garis tipis menjadi rasi. Titik terbesar, Sirius, ada di sebelah kanan pusat, dengan Orion di kiri atasnya.\""
+  "#| fig-alt: \"Round star chart on dark blue with constellation lines. The large white star Sirius is just below the centre, with Orion above it to the right and its orange star Betelgeuse. Canopus is further down, and the small cross of Crux is near the lower left edge.\"": "#| fig-alt: \"Peta bintang bundar dengan latar biru tua dan garis-garis rasi. Bintang Sirius yang putih dan besar ada tepat di bawah pusat, dengan Orion di kanan atasnya beserta bintang jingganya, Betelgeuse. Canopus ada lebih jauh ke bawah, dan salib kecil Crux ada di dekat tepi kiri bawah.\""
+  "#| fig-alt: \"Round star chart without lines. Sirius is the largest dot, at the edge in the lower left. Orion stands above and to the right of it, low in the sky. The brightest star near the centre is the pale yellow Capella.\"": "#| fig-alt: \"Peta bintang bundar tanpa garis. Sirius adalah titik terbesar, di tepi kiri bawah. Orion ada di kanan atasnya, rendah di langit. Bintang paling terang di dekat pusat adalah Capella yang kuning pucat.\""
+  "#| fig-alt: \"An oval map of the sky with thousands of light blue dots. They are dense along the horizontal line through the middle, most of all on the right half, and there are fewer towards the top and bottom. A small dense group lies below the line near the right edge.\"": "#| fig-alt: \"Peta langit berbentuk oval dengan ribuan titik biru muda. Titik-titik itu rapat di sepanjang garis mendatar di tengah, terutama di paruh kanan, dan makin sedikit ke arah atas dan bawah. Sebuah kelompok kecil yang rapat terletak di bawah garis di dekat tepi kanan.\""
+  "#| fig-alt: \"A round map with four rings. The Sun is the pale yellow dot in the centre, with the stars of Alpha Centauri close by to the lower left. Most dots are small and orange. The white dots of Sirius, above the centre, and Altair, at the bottom right, are larger.\"": "#| fig-alt: \"Peta bundar dengan empat cincin. Matahari adalah titik kuning pucat di pusat, dengan bintang-bintang Alpha Centauri di dekatnya, di kiri bawah. Sebagian besar titik kecil dan berwarna jingga. Titik putih Sirius, di atas pusat, dan Altair, di kanan bawah, lebih besar.\""
+cells:
+  - n: 0
+    en: "fdb4948864e8"
+    id: |-
+      ---
+      title: "Bab 3: Peta langit malam"
+      glance:
+        story: "Bagian I, Tempat. Bab 2 menunjukkan bagaimana posisi di Bumi digambar pada peta datar. Cara yang sama berlaku untuk posisi di langit, yang juga dinyatakan dengan dua sudut"
+        build: "Peta bintang untuk langit di atas Jakarta pada tengah malam Tahun Baru, peta yang sama untuk tempat dan waktu mana pun, peta Bima Sakti, dan peta bintang-bintang yang terdekat dengan Matahari"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell"
+        time: "Perintah-perintahnya memerlukan sekitar satu menit saat diuji, termasuk unduhan sebesar 14 MB"
+        level: "Pemula; beberapa baris memakai trigonometri tingkat sekolah, yang dijelaskan di sini"
+      ---
+  - n: 1
+    en: "94fc4b3cba4d"
+    id: |-
+      # Bab 3: Peta langit malam
+
+      Posisi setiap bintang di langit dinyatakan dengan dua sudut. Keduanya dipakai seperti bujur dan lintang, sehingga GDAL dapat mengolah bintang-bintang sebagai layer peta. Bab ini mengambil tabel berisi 119.614 bintang, yang tidak memuat geometri, lalu membuat peta langit malam di atas Jakarta dari tabel itu.
+
+      Setelah bintang-bintang menjadi titik, tabel yang sama dapat menjawab pertanyaan lain. Ke arah mana letak Sirius? Dari lintang berapa bintang yang terlihat paling banyak? Di mana Bima Sakti? Bintang mana yang terdekat dengan Matahari?
+  - n: 2
+    en: "5cf0e2cc72e5"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - mengubah tabel tanpa geometri menjadi layer titik, dengan sistem koordinat yang bukan untuk Bumi;
+      - membaca CSV terkompresi dari web, dan memberi angka-angkanya tipe yang benar;
+      - memakai proyeksi peta untuk data yang tidak berada di Bumi;
+      - menggambar simbol dengan ukuran dan warna dari atribut, memakai *buffer*;
+      - menulis kueri yang mudah diubah, dengan semua masukannya di satu tempat;
+      - menguji sebuah perhitungan dengan nilai dari sumber resmi, dan menjelaskan selisih yang tersisa.
+  - n: 3
+    en: "abdf2f87922f"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch03`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch03). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "1f494856db2f"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). File `bright.csv` berisi 1.615 bintang paling terang, sebagian kecil dari katalog di bagian 1 (ledger L17). Setiap baris memuat nama, rasi bintang, posisi di langit sebagai `lon` dan `lat`, dan kecerahan. File ini tidak memiliki geometri, hanya kolom-kolom berisi teks dan angka:
+  - n: 7
+    en: "8140cc3b57b9"
+    id: |-
+      `make-point` mengambil dua kolom dan membuat titik dari setiap baris tabel. Baris-baris berikutnya membuat grid untuk seluruh langit, dan menghitung bintang dalam jarak 10 derajat dari setiap sel:
+  - n: 10
+    en: "7f060deaceb7"
+    id: |-
+      Baris kedua membuat sel tanpa bintang tetap hitam. Tanpa baris itu, sel-sel tersebut menjadi transparan.
+
+      **Periksa sebelum lanjut.** Sebuah pita terang berbentuk gelombang melintasi gambar. Pita itu menunjukkan tempat di langit dengan banyak bintang yang berdekatan. Inilah **Bima Sakti**, yang dihitung dengan beberapa perintah pendek dari sebuah file teks.
+
+      Selebihnya, bab ini membuat titik-titik seperti itu dari seluruh katalog, dan memakainya untuk pertanyaan yang lebih sulit.
+  - n: 11
+    en: "8c73aba580b4"
+    id: |-
+      ## 1. Katalog dari web
+
+      [Katalog HYG](https://codeberg.org/astronexus/hyg) menggabungkan bintang-bintang dari tiga katalog yang lebih lama: Hipparcos, Yale Bright Star Catalog, dan katalog Gliese untuk bintang-bintang dekat. Katalog ini berupa file CSV yang dikompresi dengan gzip, dengan lisensi CC BY-SA 4.0 (ledger L17).
+
+      **Baris berikutnya mengunduh sekitar 14 MB.** Saat diuji, unduhan itu selesai dalam kurang dari satu menit.
+  - n: 13
+    en: "8f8b46bf176c"
+    id: |-
+      Ada tiga hal baru di sini:
+
+      - `/vsigzip/` mengekstrak file `.gz` saat dibaca, seperti yang dilakukan `/vsizip/` untuk zip;
+      - `CSV:` di awal menyebutkan formatnya, karena GDAL tidak mengenalinya dari akhiran `.csv.gz`;
+      - `-oo` meneruskan opsi kepada format yang sedang **dibaca**. File CSV hanya berisi teks. Dengan `AUTODETECT_TYPE=YES`, GDAL memeriksa nilai-nilainya dan menyimpan angka sebagai angka.
+
+      Hal terakhir itu penting untuk langkah-langkah berikutnya. Sebagai teks, "10" berada sebelum "9", dan perbandingan seperti `mag<6` akan membandingkan huruf. Sekarang tampilkan bintang-bintang paling terang, dengan `id>0` untuk mengecualikan Matahari:
+  - n: 15
+    en: "f945810c66a9"
+    id: |-
+      **Periksa sebelum lanjut.** Inilah kolom-kolom yang dipakai bab ini (ledger L17):
+
+      | Kolom | Artinya |
+      |---|---|
+      | `proper`, `con` | nama bintang, jika ada, dan rasinya |
+      | `dec` | deklinasi: derajat di utara atau selatan ekuator langit, seperti lintang |
+      | `ra` | asensio rekta: sudut mengelilingi langit, seperti bujur, tetapi dihitung dalam jam dari 0 sampai 24 |
+      | `mag` | magnitudo, yaitu seberapa terang bintang itu terlihat. **Makin kecil makin terang:** Sirius ada di baris pertama, dengan angka negatif |
+      | `ci` | indeks warna, yaitu magnitudo biru dikurangi magnitudo visual. Karena angka yang lebih kecil berarti lebih terang, `ci` yang kecil berarti bintang biru, dan yang besar berarti bintang jingga atau merah |
+      | `dist` | jarak dalam parsek; satu parsek adalah 3,262 tahun cahaya |
+  - n: 16
+    en: "c2d4c9145200"
+    id: |-
+      ## 2. Dari tabel ke titik
+
+      Untuk memakai asensio rekta sebagai bujur, ubah jam menjadi derajat: 24 jam adalah 360 derajat, jadi satu jam adalah 15 derajat. Lalu ubah hasilnya ke rentang yang biasa, dari -180 sampai 180.
+  - n: 18
+    en: "3784f88f09bc"
+    id: |-
+      Baris pertama mempertahankan bintang yang lebih terang dari magnitudo 6, batas yang dipilih untuk bab ini. Baris kedua menambahkan garis-garis yang menghubungkan bintang menjadi rasi, dari proyek [d3-celestial](https://github.com/ofrohn/d3-celestial), yang koordinatnya sudah mengikuti aturan yang sama (ledger L18).
+
+      **Garis yang melewati 180 derajat.** Rasi yang melewati 180 derajat akan digambar dengan garis yang melintasi seluruh peta. `-wrapdateline` memotong garis seperti itu pada 180 derajat. Opsi ini hanya memeriksa bentuk yang dekat dengan garis tersebut, secara bawaan dalam jarak 10 derajat, dan `-datelineoffset 40` memperbesar jarak itu (ledger L25). Dengan nilai bawaan, enam dari delapan garis rasi yang melewatinya tidak terpotong. Opsi ini bekerja saat proyeksi ulang, sehingga barisnya menyebutkan sistem koordinat yang sama sebagai sumber dan tujuan.
+
+      **Sistem koordinat untuk langit.** `+proj=longlat +R=1000 +no_defs` menyatakan bujur dan lintang pada bola dengan jari-jari 1.000. Langit tidak memiliki jari-jari. Angka itu dipilih hanya karena membuat langkah-langkah berikutnya mudah dibaca. Jangan memberi data seperti ini label EPSG:4326: sebuah program akan menggambar Sirius di Samudra Hindia, di sebelah selatan Sumatra, pada 101 BT 17 LS.
+
+      Sekarang gambar seluruh langit seperti peta dunia:
+  - n: 21
+    en: "c1bf0aefd70b"
+    id: |-
+      Pipeline ini sama dengan yang di Bab 1, dengan tiga tambahan:
+
+      - **Simbol adalah *buffer*.** `st_buffer` membuat cakram di sekeliling setiap bintang. Jari-jarinya dihitung dari magnitudo, sehingga bintang yang lebih terang menjadi lebih besar. Dengan `order by mag desc`, bintang redup digambar lebih dulu dan bintang terang di atasnya.
+      - **Tepi yang halus.** Gambarnya dibuat tiga kali lebih besar daripada yang diperlukan, dan `resize ... -r average` memperkecilnya di akhir. Setiap sel akhir menjadi rata-rata dari sembilan sel, sehingga tepinya tidak bergerigi.
+      - **`materialize`** menyelesaikan gambar berwarna sebelum langkah berikutnya dimulai. Tanpa langkah ini, GDAL memperkecil layer berisi nomor kelas lebih dulu, lalu mewarnai hasilnya. Rata-rata bintang putih (4) dan langit gelap (1) kemudian bukan warna di antara keduanya, melainkan kelas 2 atau 3, yang memiliki warna untuk hal lain (ledger L28).
+
+      Dengan `--init 1`, semua sel mula-mula berwarna biru tua, yaitu warna langit. Timur ada di kanan, seperti pada bola langit yang dilihat dari luar. Di bagian 4, timur ada di kiri. Warna-warna dalam `sky.txt` mengikuti indeks warna dalam lima tingkat, dari biru sampai jingga. Warna itu dipilih untuk gambar ini, dan bukan warna yang akan dilihat mata Anda.
+  - n: 22
+    en: "aeadaaedf480"
+    id: |-
+      ## 3. Titik langit mana yang tepat di atas Anda?
+
+      Langit tampak berputar sepanjang malam, sehingga sebuah peta bintang memerlukan tempat dan waktu. Astronom menggabungkan keduanya dalam satu angka, yaitu **waktu sideris lokal**. Angka ini adalah asensio rekta bintang-bintang yang berada di meridian Anda pada saat itu. Meridian adalah garis di langit dari utara ke selatan melalui titik yang tepat di atas Anda. Waktu sideris dan lintang Anda bersama-sama memberikan posisi titik tersebut.
+
+      US Naval Observatory (USNO) menerbitkan rumusnya (ledger L19). SQLite dapat menghitungnya, karena `julianday()` menghitung hari, dan memakai waktu dalam UTC (ledger L20). Tengah malam Tahun Baru di Jakarta, yang tujuh jam lebih cepat daripada UTC, adalah pukul 17:00 UTC pada 31 Desember:
+  - n: 24
+    en: "cf1ba63d37d3"
+    id: |-
+      **Periksa sebelum lanjut.** Kalkulator USNO sendiri memberikan 6 jam 47 menit 44,3 detik untuk tempat dan waktu yang sama (ledger L19), yaitu 6,7956 jam. Hasil baris ini sama di keempat desimalnya.
+
+      Jadi, titik yang tepat di atas Jakarta memiliki asensio rekta 101,93 derajat. Deklinasinya adalah lintang Jakarta, -6,2.
+  - n: 25
+    en: "ac4207b79f70"
+    id: |-
+      ## 4. Langit di atas Jakarta
+
+      Bintang-bintang dapat digambar pada sebuah bola, seperti tempat-tempat digambar pada bola dunia. Peta bintang untuk satu tempat adalah peta dari bola itu, dengan titik yang tepat di atas tempat tersebut sebagai pusatnya. Titik ini disebut zenit. Proyeksi stereografik (`+proj=stere`) yang berpusat di zenit membuat peta seperti itu, dan cakrawala menjadi lingkaran di sekelilingnya:
+  - n: 27
+    en: "927f53c4ea05"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `+lat_0=-6.2 +lon_0=101.93` | pusat peta bintang: lintangnya, dan waktu sideris dalam derajat dari bagian 3 |
+      | `+R=1000` | bola yang sama seperti sebelumnya. Dalam proyeksi ini, titik yang berjarak 90 derajat dari pusat terletak pada dua kali jari-jari, sehingga cakrawala adalah lingkaran dengan jari-jari 2.000 |
+      | `+axis=wnu` | x dihitung ke arah barat (ledger L20) |
+
+      Bagian terakhir itu penting. Peta menampilkan daratan dari atas, dengan timur di kanan. Kita melihat langit dari **bawah**. Jika Anda berbaring telentang dengan kepala ke arah utara, timur ada di sebelah kiri Anda. Tanpa `+axis=wnu`, setiap rasi akan terbalik seperti di cermin.
+
+      Sekarang gambar langit sebagai cakram, garis-garis rasi yang dipotong di cakrawala, dan bintang-bintang di dalamnya:
+  - n: 30
+    en: "ff1bb933cea8"
+    id: |-
+      **Periksa sebelum lanjut.** Pusatnya adalah titik yang tepat di atas, tepinya adalah cakrawala, utara ada di atas, dan **timur ada di kiri**. Sirius, titik terbesar, ada di dekat pusat. Orion ada di kanan atasnya. Canopus adalah titik putih besar yang lebih jauh ke bawah, dan Salib Selatan berada rendah di tenggara, di kiri bawah.
+
+      Peta ini hanya menampilkan bintang. Planet dan Bulan berubah posisi di antara bintang-bintang, dan tidak ada dalam katalog. Pada malam itu Mars dan Jupiter juga berada di atas cakrawala (ledger L21).
+  - n: 31
+    en: "024e106165bf"
+    id: |-
+      ## 5. Ke arah mana letak Sirius?
+
+      Untuk menemukan sebuah bintang di langit, Anda memerlukan dua angka: **ketinggiannya** di atas cakrawala, dan **azimutnya**, yaitu arah kompas yang dihitung dari utara ke arah timur. Keduanya dihitung dengan trigonometri pada bola, dari deklinasi `d`, lintang `p`, dan sudut jam `h`, yaitu sudut yang sudah ditempuh bintang setelah melewati meridian:
+  - n: 33
+    en: "a84598af5760"
+    id: |-
+      Kueri di dalam memberi nama `d`, `h`, dan `p`, sehingga kueri di luar tampak hampir seperti rumus di buku pelajaran. SQLite juga mengizinkan nama yang diberikan di bagian `select`, di sini `altitude`, dipakai di bagian `where`.
+
+      **Apakah hasilnya benar?** USNO menyediakan ketinggian dan azimut bintang-bintang navigasi untuk tempat dan menit mana pun. File `usno.csv` berisi nilainya untuk tempat dan menit ini, untuk 28 bintang di atas cakrawala (ledger L21). Muat file itu, lalu ukur sudut di langit antara posisi dari bab ini dan posisi dari USNO:
+  - n: 35
+    en: "300217b01299"
+    id: |-
+      **Periksa sebelum lanjut.** Semua 28 nama ditemukan, dan selisih terbesarnya 0,38 derajat. Ini cukup teliti untuk menemukan sebuah bintang. Tetapi selisih itu jauh lebih besar daripada pembulatan angkanya, jadi pasti ada penyebab lain.
+
+      Katalog memberikan posisi untuk tahun 2000, sedangkan USNO memberikannya untuk tanggal yang diminta. Di antara kedua waktu itu, arah ekuator Bumi berubah perlahan, yang disebut presesi (ledger L22), dan grid asensio rekta dan deklinasi ikut berputar. Jika posisi dari katalog diubah lebih dulu ke tanggal tersebut, selisih terbesarnya 0,008 derajat (ledger L22). Jadi, rumusnya benar, dan selisih itu berasal dari tanggal koordinat yang berbeda. Bab ini tidak memperbaikinya, karena selisih itu terlalu kecil untuk berpengaruh pada peta bintang.
+  - n: 36
+    en: "ef42bb0afff3"
+    id: |-
+      ## 6. Tempat mana pun, malam mana pun
+
+      Bagian 3 dan 4 memerlukan tiga langkah, dan sebuah angka disalin secara manual dari satu langkah ke langkah berikutnya. Baris berikut mengerjakan semuanya: waktu sideris, proyeksi, dan penggambaran. Tempat dan waktunya ada di awal kueri, sehingga mudah diubah. Contoh ini untuk Reykjavik, pada pukul 23:00 UTC tanggal 21 Desember 2026:
+  - n: 39
+    en: "32b8b78512dc"
+    id: |-
+      Kuerinya terdiri dari beberapa langkah, dan `with` memberi setiap langkah sebuah nama:
+
+      1. `place` berisi ketiga masukan: lintang, bujur, dan waktu dalam UTC.
+      2. `now` mengubahnya menjadi lintang dalam radian dan waktu sideris.
+      3. `s` menambahkan sudut jam setiap bintang.
+      4. `z` menghitung posisi setiap bintang pada bola di sekeliling Anda: `x` ke arah barat, `y` ke arah utara, dan `up` ke arah zenit.
+      5. `select` yang terakhir memproyeksikan bola itu ke peta datar. Pembagian dengan `1+up` adalah proyeksi stereografik, sama dengan yang dipakai PROJ di bagian 4, dan `up>0` mempertahankan yang berada di atas cakrawala.
+
+      **Periksa sebelum lanjut.** Sirius berada tinggi di langit Jakarta. Di Reykjavik, Sirius berada di cakrawala, dan Orion rendah di langit.
+
+      Ganti ketiga masukan itu dengan tempat dan waktu pilihan Anda sendiri, misalnya malam berikutnya ketika Anda berada di luar ruangan. Ingat bahwa waktunya dalam UTC: untuk WIB kurangi tujuh jam, untuk WITA delapan, dan untuk WIT sembilan.
+  - n: 40
+    en: "524f9625879a"
+    id: |-
+      ## 7. Di mana di Bumi bintang yang terlihat paling banyak?
+
+      Setiap bintang yang dapat terbit di suatu tempat terbit sekali sehari. Dari lintang `p` di utara, sebuah bintang terbit jika deklinasinya lebih besar dari `p-90`, dan tidak pernah terbenam jika deklinasinya lebih besar dari `90-p`. Sebuah kueri rekursif kecil membuat daftar lintang, dan dua perhitungan memberikan angka untuk setiap lintang:
+  - n: 42
+    en: "957b6dd9e05b"
+    id: |-
+      **Periksa sebelum lanjut.** Di khatulistiwa, setiap bintang terbit, dan tidak ada yang berada di atas cakrawala sepanjang hari. Di kutub, sekitar separuh bintang tidak pernah berada di atas cakrawala, dan yang lain tidak pernah terbenam. Hitungan ini mengabaikan pohon, gunung, dan kabut di dekat cakrawala.
+
+      Jakarta terletak pada 6,2 derajat lintang selatan, sehingga hanya bintang-bintang dalam lingkaran kecil di sekeliling kutub langit utara yang tidak pernah terlihat di sana. Mana yang paling terang di antaranya?
+  - n: 44
+    en: "7c0513765f84"
+    id: |-
+      Bintang paling terang yang tidak pernah terlihat dari Jakarta adalah Polaris, Bintang Utara.
+  - n: 45
+    en: "0c4ca09ca8b1"
+    id: |-
+      ## 8. Di mana Bima Sakti?
+
+      Bima Sakti adalah pita bintang yang melintasi langit: cakram galaksi kita sendiri, dilihat dari dalam (ledger L24). Pada peta di bagian 2, pita itu melengkung, karena peta tersebut mengikuti ekuator Bumi. Untuk menggambarnya sebagai pita lurus, pakai grid dengan bidang galaksi sebagai ekuatornya.
+
+      PROJ dapat memutar bola sebelum proyeksi, dengan `+proj=ob_tran` (ledger L23). Untuk itu diperlukan posisi kutub lama dalam grid yang baru. Posisi kutub utara galaksi, yaitu asensio rekta 192,85948 dan deklinasi 27,12825, berasal dari dokumentasi misi Gaia milik ESA (ledger L23). Mula-mula uji dengan hasil yang sudah diketahui: titik itu harus memperoleh lintang 90.
+  - n: 47
+    en: "e98dd955e478"
+    id: |-
+      Angka kedua adalah 90, seperti yang diharapkan. Sebelum menggambar, hitung sebuah tabel. Untuk setiap warna bintang, berapa persen yang terletak dalam jarak 10 derajat dari bidang galaksi? Jika bintang tersebar merata, angkanya 17,4 persen, yaitu sinus dari 10 derajat.
+  - n: 49
+    en: "a011bdab2ee4"
+    id: |-
+      **Periksa sebelum lanjut.** Bintang biru terkonsentrasi di dekat bidang itu: hampir separuhnya terletak dalam jalur yang mencakup sekitar seperenam langit. Bintang kuning dan jingga dalam katalog ini tersebar hampir merata. Karena itu, peta berikutnya hanya menampilkan bintang biru, dalam proyeksi Mollweide, yang merupakan proyeksi sama luas:
+  - n: 52
+    en: "f942dc626834"
+    id: |-
+      **Periksa sebelum lanjut.** Garis lurus itu adalah bidang galaksi, dan bintang biru paling rapat di dekatnya. Kelompok rapat di bawah garis di dekat tepi kanan adalah Orion (ledger L26).
+
+      **Peta ini juga bergantung pada katalognya.** HYG berisi bintang-bintang dari tiga katalog, bukan semua bintang yang ada. Daerah kosong dalam gambar ini bisa berarti daerah dengan sedikit bintang, atau daerah yang kurang lengkap dalam katalog-katalog lama. Tabel dan gambar ini hanya menjelaskan katalog tersebut.
+  - n: 53
+    en: "acba7434cfc1"
+    id: |-
+      ## 9. Bintang-bintang yang terdekat dengan Matahari
+
+      Sampai di sini, peta-petanya hanya memakai arah setiap bintang. Katalog itu juga memuat jarak sebagian besar bintang, dan memberikan `x`, `y`, dan `z` dalam parsek dengan Matahari sebagai pusat. Jadi, sumbu sebuah peta juga dapat dinyatakan dalam tahun cahaya. Mula-mula tampilkan bintang-bintang terdekat:
+  - n: 55
+    en: "cb51a367cbdf"
+    id: |-
+      **Periksa sebelum lanjut.** Sebagian besar bintang terdekat terlalu redup untuk peta di bagian 4: hanya 19 dari 108 yang lebih terang dari magnitudo 6. Sekarang gambar petanya, dilihat dari atas kutub utara, dengan sebuah cincin setiap lima tahun cahaya:
+  - n: 58
+    en: "686d4f1d3f15"
+    id: |-
+      Matahari adalah titik di tengah, karena kali ini `id>0` tidak dipakai. Ukurannya berasal dari `absmag`, yaitu seberapa terang sebuah bintang akan terlihat dari jarak tetap 10 parsek, sehingga ukuran itu menunjukkan bintangnya sendiri, bukan kedekatannya. Titik abu-abu tidak memiliki indeks warna dalam katalog.
+
+      **Periksa sebelum lanjut.** Peta memiliki dua dimensi, sedangkan ruang memiliki tiga. Bintang yang jauh di atas atau di bawah bidang peta tampak lebih dekat ke pusat daripada yang sebenarnya. Sirius berjarak 8,6 tahun cahaya, dan di peta letaknya sedikit lebih dekat ke Matahari daripada jarak itu.
+  - n: 59
+    en: "f90444430cfe"
+    id: |-
+      ## Coba sendiri
+
+      - **Langit di atas kota Anda.** Ganti `place` di bagian 6. Untuk lintang selatan, tulis tanda minus, seperti `-6.2`.
+      - **Satu rasi.** Tambahkan `and con='Sco'` ke kueri di bagian 2, dan gambar Scorpius saja.
+      - **Lebih banyak bintang di sekitar Matahari.** Ganti 20 menjadi 50 tahun cahaya di bagian 9, beserta cakupannya.
+      - **Peta yang terbalik seperti di cermin.** Hilangkan `+axis=wnu` di bagian 4, lalu bandingkan dengan langit di luar.
+  - n: 60
+    en: "5f5c055d3668"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini. Pengujian terakhir membandingkan dua cara membuat peta bintang: PROJ di bagian 4, dan rumus-rumus dari bagian 6 dengan pusat yang sama.
+  - n: 62
+    en: "b811b1574f1a"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | Tidak ada bintang dalam gambar, atau urutan bintangnya salah | Angka-angkanya dibaca sebagai teks | Tambahkan `-oo AUTODETECT_TYPE=YES` ke baris pertama |
+      | Rasi-rasinya terbalik seperti di cermin | x dihitung ke arah timur, seperti pada peta daratan | Tambahkan `+axis=wnu` (bagian 4) |
+      | Peta bintang terputar beberapa jam | Waktunya waktu lokal, bukan UTC | Kurangi dengan selisih antara waktu Anda dan UTC, misalnya 7 jam untuk WIB |
+      | `The given file is not recognized` untuk alamat `.csv.gz` | GDAL tidak mengenali formatnya | Pertahankan `CSV:` di depan alamat |
+      | Proyeksi ulang melaporkan titik di luar proyeksi | Titik yang tepat berseberangan dengan pusat tidak memiliki posisi di peta stereografik | Pertahankan hanya bintang yang Anda perlukan dengan `where` pada deklinasinya |
+  - n: 63
+    en: "c5ed4ede7268"
+    id: |-
+      ## Selanjutnya
+
+      Dalam bab ini, sumbu petanya adalah dua sudut di langit, dan di bagian 9 sumbunya adalah jarak dalam tahun cahaya. Di [Bab 4: Gempa bumi menurut kedalaman](04-earthquakes-by-depth.ipynb), sumbu y adalah kedalaman, dan data gempa bumi dari web menampilkan lempeng di bawah Jawa dari samping.
+
+      Data bintang: [HYG v4.4](https://codeberg.org/astronexus/hyg) oleh astronexus, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Peta bintang di halaman ini dibuat dari data tersebut dan berlisensi sama. Garis rasi: [d3-celestial](https://github.com/ofrohn/d3-celestial), hak cipta 2015 Olaf Frohn, BSD 3-Clause.

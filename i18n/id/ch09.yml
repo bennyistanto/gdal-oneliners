@@ -1,0 +1,252 @@
+# Bab 9, edisi Bahasa Indonesia. Build: python tools/i18n.py build 9
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch09.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 9
+source: en/09-relief-with-profile-lines.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"A grey relief of Java and the sea floor. The volcanoes stand in a row like small bumps, and in the south the floor of the ocean falls in folds.\"": "#| fig-alt: \"Relief Jawa dan dasar laut dalam warna abu-abu. Gunung-gunung api berderet seperti tonjolan kecil, dan di selatan dasar samudra menurun dalam lipatan-lipatan.\""
+  "#| fig-alt: \"Seventy pale lines on a dark background. Most run straight from left to right. In the middle they rise to pointed peaks, and where several mountains stand behind each other, many lines cross each other.\"": "#| fig-alt: \"Tujuh puluh garis pucat dengan latar gelap. Sebagian besar membentang lurus dari kiri ke kanan. Di tengah, garis-garis itu naik menjadi puncak yang runcing, dan di tempat beberapa gunung berdiri di belakang satu sama lain, banyak garis saling memotong.\""
+  "#| fig-alt: \"Java as bright lines on black. The flat land in the north is a set of almost straight blue-green lines. The volcanoes rise from it in violet, orange and pale yellow, one behind the other, and each hides what lies behind it. Faint lines mark the sea.\"": "#| fig-alt: \"Jawa sebagai garis-garis terang dengan latar hitam. Lahan datar di utara berupa garis-garis biru kehijauan yang hampir lurus. Gunung-gunung api menjulang darinya dalam warna ungu, jingga, dan kuning pucat, satu di belakang yang lain, dan masing-masing menutupi yang ada di belakangnya. Garis-garis samar menandai laut.\""
+  "#| fig-alt: \"Eight layers of mountain silhouettes before a pale orange sky. The farthest layer is pink and faint, and each nearer one is a darker violet, until the last one at the bottom is almost black. Pointed volcanoes rise from most layers.\"": "#| fig-alt: \"Delapan lapisan siluet pegunungan di depan langit jingga pucat. Lapisan terjauh berwarna merah muda dan samar, dan setiap lapisan yang lebih dekat berwarna ungu yang lebih gelap, sampai lapisan terakhir di bawah yang hampir hitam. Gunung-gunung api yang runcing menjulang dari sebagian besar lapisan.\""
+  "#| fig-alt: \"The same kind of drawing with people in place of heights. A very high pale yellow peak of lines is in the north-west, at Jakarta. Smaller peaks are at Bandung, Semarang, Yogyakarta, Surakarta, Surabaya and Malang. Between them the lines go up and down everywhere, and they are straight only over the sea.\"": "#| fig-alt: \"Jenis gambar yang sama dengan jumlah penduduk sebagai pengganti ketinggian. Puncak garis yang sangat tinggi dan berwarna kuning pucat ada di barat laut, di Jakarta. Puncak yang lebih kecil ada di Bandung, Semarang, Yogyakarta, Surakarta, Surabaya, dan Malang. Di antaranya, garis-garisnya naik dan turun di mana-mana, dan hanya lurus di atas laut.\""
+  "#| fig-alt: \"A dark blue skyline of mountains above a thin line, and a red-brown shape below it. The two shapes do not match: the deepest point of the lower one lies under a low part of the mountains in the west, and a second one under a gap in the east.\"": "#| fig-alt: \"Siluet pegunungan berwarna biru tua di atas sebuah garis tipis, dan bentuk berwarna cokelat kemerahan di bawahnya. Kedua bentuk itu tidak cocok: titik terdalam bentuk yang di bawah terletak di bawah bagian pegunungan yang rendah di barat, dan yang kedua di bawah sebuah celah di timur.\""
+  "#| fig-alt: \"Three silhouettes inside each other on cream paper. The outermost, pale one has two pointed peaks, at the left and at the right, with a wide flat valley between them. The middle grey one follows it at less than half the height, and the dark blue one at the bottom is low and almost flat.\"": "#| fig-alt: \"Tiga siluet yang saling bertumpuk dengan latar krem. Yang terluar dan pucat memiliki dua puncak runcing, di kiri dan di kanan, dengan lembah datar yang lebar di antaranya. Yang tengah berwarna abu-abu mengikutinya pada ketinggian kurang dari setengahnya, dan yang biru tua di bawah rendah dan hampir datar.\""
+  "#| fig-alt: \"Forty lines on black, from pale yellow at the top over orange and violet to blue-green at the bottom. In the middle of the picture they are almost level and evenly spaced, with small dips below each other. At both sides they rise, cross and lie close together.\"": "#| fig-alt: \"Empat puluh garis dengan latar hitam, dari kuning pucat di atas melalui jingga dan ungu sampai biru kehijauan di bawah. Di tengah gambar, garis-garisnya hampir mendatar dan jaraknya merata, dengan lekukan kecil di bawah satu sama lain. Di kedua sisi, garis-garis itu naik, saling memotong, dan berdekatan.\""
+  "# The sum of people must not change when the grid changes": "# Jumlah penduduk tidak boleh berubah ketika gridnya berubah"
+cells:
+  - n: 0
+    en: "31671bae9adb"
+    id: |-
+      ---
+      title: "Bab 9: Relief dengan garis profil"
+      glance:
+        story: "Bagian IV, Permukaan. Bab 8 membuat raster dari bentuk. Bab ini membuat tabel dari raster, dan menggambar pegunungan dengan tabel itu"
+        build: "Pegunungan Jawa yang digambar dengan garis saja, siluetnya dalam delapan lapisan, gambar yang sama dengan jumlah penduduk, dan ketinggian sebuah gunung api menurut arah dari puncaknya"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Bab 5 menjelaskan `lag` dan `over`"
+        time: "Perintah-perintahnya memerlukan kurang dari dua menit saat diuji, termasuk unduhan sebesar 23 MB. Dengan salinan di folder, bab ini dapat dikerjakan tanpa koneksi, kecuali bagian 4"
+        level: "Menengah; sebuah raster menjadi tabel, dan selanjutnya dikerjakan dengan SQL"
+      ---
+  - n: 1
+    en: "c14d092ed02c"
+    id: |-
+      # Bab 9: Relief dengan garis profil
+
+      Pegunungan di peta biasanya digambar dengan bayangan, dengan garis kontur, atau dengan warna untuk ketinggiannya. Bab ini tidak memakai satu pun dari cara itu. Bab ini menggambar pegunungan Jawa dengan tujuh puluh garis dari barat ke timur.
+
+      Caranya adalah memperlakukan raster secara berbeda. Bagi sebagian besar program, raster adalah gambar. Namun, raster juga sebuah **tabel**: satu baris untuk setiap sel, dengan tempat dan nilainya. Dalam sebuah tabel, SQL dapat mengurutkan, mengelompokkan, dan menggabungkan sel-selnya, dan membuat gambar yang tidak memiliki perintah dalam program raster.
+  - n: 2
+    en: "b1f6aeb50f61"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - mengubah raster menjadi tabel, dengan nomor baris dan kolom untuk setiap sel;
+      - menggambar relief dengan garis saja, dan menyembunyikan bagian yang ada di belakang gunung;
+      - membuat siluet dari sel tertinggi di setiap kolom;
+      - memakai garis yang sama untuk angka yang sama sekali berbeda, misalnya jumlah penduduk;
+      - menggambar penampang melalui sebuah jalur lahan yang lebar: tertinggi, rata-rata, dan terendah;
+      - membaca raster di sepanjang kurva apa pun dengan menggabungkan tabel, dan menggambar ketinggian di sekeliling gunung api menurut arah.
+  - n: 3
+    en: "95f9013e2056"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch09`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch09). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "f34672352fe4"
+    id: |-
+      ## Pemanasan
+
+      Mula-mula beberapa perintah pendek, dalam bentuk yang dikenal dari [Bab 0](00-one-command-one-file.ipynb). Folder ini berisi relief Jawa dan laut di sekitarnya. `-z 4` membuat semua ketinggian empat kali lebih besar, sehingga bayangannya cukup kuat untuk daerah seluas ini:
+  - n: 8
+    en: "e2cab66986e7"
+    id: |-
+      Itu cara yang biasa untuk menggambar relief: setiap sel menjadi bintik abu-abu. Namun, apa isi filenya? Buat filenya sangat kecil, 6 kolom dan 2 baris, lalu cetak:
+  - n: 10
+    en: "1358b3d32e47"
+    id: |-
+      **Periksa sebelum lanjut.** Dua belas sel menjadi dua belas baris, dan setiap baris berisi tiga angka: timur, utara, dan ketinggian. Raster adalah sebuah **tabel**. Baris kedua gridnya dimulai di baris ketujuh tabel, dan letaknya lebih dalam, karena mencakup samudra di selatan.
+
+      Tabel tidak berisi terang dan bayangan, tetapi dapat diurutkan, dikelompokkan, dan digabungkan. Bab ini menggambar Jawa dari tabel seperti itu, dengan garis saja.
+  - n: 11
+    en: "fdf14fd1714f"
+    id: |-
+      ## 1. Raster adalah sebuah tabel
+
+      Reliefnya berasal dari ETOPO 2022 (ledger L58), dengan satu sel setiap 30 detik busur, atau sekitar 900 m. Baris pertama mengambil Jawa dari file global. Baris kedua mengubahnya menjadi raster dengan **70 baris** dan 1000 kolom:
+  - n: 13
+    en: "3a0f1702c213"
+    id: |-
+      `-r max` mempertahankan nilai **tertinggi** di dalam setiap sel baru. Dengan nilai rata-rata, puncak yang sempit akan menjadi terlalu rendah.
+
+      Baris ketiga adalah langkah dari gambar ke tabel. `as-features` menulis satu baris untuk setiap sel, dengan nomor baris dan kolomnya, letak titik tengahnya, dan nilainya, di sini dalam `band_1`. `--geometry-type none` tidak menyertakan bentuknya, karena kedua koordinat itu sudah cukup.
+
+      **Jika servernya tidak dapat dihubungi,** pakai salinan di dalam folder: `offline_java.tif` untuk `java.tif` di sini, `offline_swath.tif` untuk `swath.tif` di bagian 7, dan `offline_semeru.tif` untuk `semeru.tif` di bagian 8.
+  - n: 14
+    en: "d35b5c7e82aa"
+    id: |-
+      ## 2. Tujuh puluh garis
+
+      Untuk setiap baris dari 70 baris, sambung sel-selnya menjadi garis dari barat ke timur. Namun, geser setiap titik ke atas sesuai ketinggiannya. Satu meter menjadi 0,00017 derajat:
+  - n: 17
+    en: "23626b2f6e2e"
+    id: |-
+      Kueri sepanjang dua baris sudah cukup untuk menampilkan pegunungannya. `max(band_1,0)` menempatkan dasar laut pada nol.
+
+      **Periksa sebelum lanjut.** Ada satu hal yang salah. Garis-garisnya saling memotong. Sisi depan sebuah gunung tidak menyembunyikan bagian yang ada di belakangnya.
+
+      Penyelesaiannya adalah menggambar dari belakang ke depan, sehingga setiap bagian baru menutupi yang ada di belakangnya. Baris-baris utara digambar lebih dulu. Di bawah setiap garis, gambar sebuah permukaan dengan warna **latar belakang**, sampai ke bawah garis berikutnya. Permukaan ini menutupi semua yang sudah digambar di sana. Jika setiap garis juga dipotong menjadi ruas-ruas pendek, setiap ruas dapat memiliki warna menurut ketinggiannya:
+  - n: 20
+    en: "5ae042f86333"
+    id: |-
+      | Bagian | Artinya |
+      |---|---|
+      | `order by row, k` | urutan menggambar: dari utara ke selatan, dan di setiap baris mula-mula permukaannya (`k` bernilai 0), lalu garisnya (`k` bernilai 1) |
+      | `makepolygon(makeline(g))` | permukaannya: garis itu, lalu tiga sudut yang letaknya 0,3 derajat lebih bawah, dengan nomor 99998, 99999, dan -1 |
+      | `lag(h)`, `lag(x)` | tetangga di sebelah kiri. Dua tetangga membentuk satu ruas garis yang pendek, seperti di [Bab 5](05-storm-tracks-from-points.ipynb) |
+      | `min(9, 2+h/400)` | warna baru setiap 400 m. Kelas 1 adalah laut |
+
+      Gambar seperti ini menjadi terkenal melalui sampul album tahun 1979, *Unknown Pleasures* dari Joy Division. Gambar itu menampilkan denyut radio sebuah bintang, dicetak oleh komputer, dari sebuah disertasi doktor tahun 1970 (ledger L78). Di sana, setiap garis adalah satu saat. Di sini, setiap garis adalah satu jalur di Jawa.
+  - n: 21
+    en: "3b8892098158"
+    id: |-
+      ## 3. Siluet dalam delapan lapisan
+
+      Dari sebuah kapal di Samudra Hindia, dengan pandangan ke utara, hanya titik tertinggi di setiap arah yang terlihat. Dalam tabel, ini adalah `group by`: **sel tertinggi di setiap kolom**.
+
+      Satu siluet untuk seluruh pulau akan menampilkan sedikit rincian. Jadi, potong Jawa menjadi delapan jalur dari utara ke selatan, ambil siluet masing-masing, lalu isi dengan warna. Jalur yang jauh pucat, dan yang dekat gelap, seperti pegunungan sering terlihat dalam kabut tipis:
+  - n: 24
+    en: "b2408a196b0c"
+    id: |-
+      `row/50` membagi bilangan bulat, dan menghasilkan 0 untuk 50 baris pertama, 1 untuk 50 baris berikutnya, dan seterusnya. Inilah nomor jalurnya. `-0.32*(row/50)` meletakkan setiap jalur sedikit lebih rendah daripada jalur di belakangnya.
+
+      **Periksa sebelum lanjut.** Ini bukan pemandangan dari tempat yang nyata. Panjang Jawa sekitar seribu kilometer, dan tidak ada kapal yang dari sana seluruh pulau ini terlihat. Ini gambar dengan ketinggian yang nyata, dan untuk banyak keperluan itu sudah cukup. [Bab 12](12-visible-from-a-summit.ipynb) menghitung apa yang benar-benar terlihat dari sebuah tempat.
+  - n: 25
+    en: "0dfb1d697742"
+    id: |-
+      ## 4. Berapa ketinggian puncak yang sebenarnya?
+
+      Ketinggian dalam sebuah gambar bisa salah, jadi periksa beberapa di antaranya. Natural Earth memiliki daftar gunung dengan nama dan ketinggian, dan empat di antaranya terletak di dalam jendela kita. Untuk setiap gunung, ambil sel tertinggi dalam jarak 0,03 derajat:
+  - n: 27
+    en: "260fcd244449"
+    id: |-
+      **Periksa sebelum lanjut.** Semeru, Ciremay, dan Merapi 150 sampai 320 m terlalu rendah. Sel sebesar 900 m memberikan satu ketinggian untuk satu bagian gunung, dan sebuah puncak lebih kecil daripada itu. Ini berlaku untuk setiap relief: **sel yang kasar membuat puncak terlalu rendah**. Untuk gambarnya, hal ini tidak menjadi masalah. Untuk pertanyaan tentang ketinggian, pakai data yang lebih halus, seperti di bagian 7 dan 8.
+
+      Krakatau berbeda. Selisihnya 700 m, dan ukuran sel tidak menjelaskannya. Sel tertinggi di kelompok pulau ini, dengan 428 m, terletak 5,5 km di tenggara titik dalam daftar itu. Jadi, nama dan ketinggian dalam daftar itu tampaknya berasal dari dua tempat yang berbeda. Sebuah pemeriksaan dapat menemukan kesalahan di kedua dataset.
+  - n: 28
+    en: "bff57c468f55"
+    id: |-
+      ## 5. Gambar yang sama dengan jumlah penduduk
+
+      Kueri dari bagian 2 tidak memerlukan ketinggian. Kueri itu bekerja dengan angka apa pun. `people.tif` berisi jumlah penduduk di setiap sel, menurut perkiraan WorldPop untuk tahun 2025 (ledger L79). Buat lagi 70 baris, tetapi kini dengan **jumlah**:
+  - n: 31
+    en: "4dd53d56a752"
+    id: |-
+      **Periksa sebelum lanjut.** Puncak tertinggi dalam gambar ini adalah Jakarta. Bandingkan kedua gambar. Di tempat gambar pertama memiliki puncak, gambar ini sebagian besar rendah, dan jumlah penduduk yang tinggi terletak di antara gunung-gunung dan di pantai utara. Hampir tidak ada tempat di pulau ini yang garisnya datar.
+
+      **Cara file ini dibuat.** Perkiraan untuk Indonesia berupa file sebesar 6 MB, dengan sel sekitar 1 km. Servernya tidak mengizinkan GDAL membaca sebagian file, sehingga file itu harus diunduh seluruhnya ([filenya](https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/IDN/v1/1km_ua/constrained/idn_pop_2025_CN_1km_R2025A_UA_v1.tif)). Baris ini memotong Jawa, dan memberinya grid dari bagian 3:
+
+      ```
+      gdalwarp -te 104.9 -9 114.7 -5.7 -ts 1176 396 -r sum -srcnodata -99999 -dstnodata none idn_pop_2025_CN_1km_R2025A_UA_v1.tif people.tif
+      ```
+
+      `-r sum` membagi penduduk setiap sel lama di antara sel-sel baru, dan tidak ada yang hilang. Dengan `-r average`, jumlah totalnya akan salah. WorldPop menyebut rilis ini versi alfa. Datanya membagikan angka dari wilayah yang lebih besar dengan bantuan citra satelit, sehingga satu sel adalah perkiraan, bukan hasil sensus.
+  - n: 32
+    en: "10845cece179"
+    id: |-
+      ## 6. Pegunungan di atas, penduduk di bawah
+
+      Kedua tabel memiliki 1176 kolom yang sama. Jadi, gabungkan keduanya, dengan garis dasar di antaranya. Ke atas, titik tertinggi di setiap kolom, dan ke bawah, seluruh penduduk di kolom yang sama:
+  - n: 35
+    en: "a8e8151cce3c"
+    id: |-
+      Bentuk yang di bawah menunjukkan angka yang berbeda dari yang di atas. Titik terdalamnya adalah kolom yang melewati Jakarta, dengan lebih dari 900.000 orang di sebuah jalur yang lebarnya hanya 900 m. Yang kedua di timur adalah Surabaya.
+
+      Gambar seperti ini memerlukan penjelasan tentang angka-angkanya. Ke atas adalah nilai **maksimum**, dan ke bawah adalah **jumlah**. Seribu meter ke atas sama panjangnya dengan 250.000 orang ke bawah.
+  - n: 36
+    en: "4b9eb69b3815"
+    id: |-
+      ## 7. Penampang melalui sebuah jalur lahan
+
+      Baris untuk pekerjaan sehari-hari. Profil ketinggian yang biasa mengikuti satu garis di peta, dan semua yang ada di samping garis itu hilang. Sebuah **jalur** menampilkan lebih banyak. Ambil 110 km dari barat ke timur dan 30 km dari selatan ke utara, dengan gunung api Merapi dan Merbabu di satu ujung dan Lawu di ujung lain, lalu hitung tiga angka untuk setiap kolom:
+  - n: 39
+    en: "ec38cf67069b"
+    id: |-
+      Relief di sini adalah model Copernicus dengan sel 30 m (ledger L80). `gdalwarp` menggabungkan dua tile tanpa opsi tambahan.
+
+      | Siluet | Artinya |
+      |---|---|
+      | pucat | titik tertinggi dalam 30 km dari selatan ke utara |
+      | abu-abu | rata-rata |
+      | gelap | titik terendah |
+
+      **Periksa sebelum lanjut.** Di kedua ujungnya, ketiganya berjauhan: gunung yang curam di sebelah lahan yang rendah. Di tengah, ketiganya berdekatan, dan lahannya datar dari selatan ke utara. Itulah dataran di sekitar Kota Surakarta. Satu garis saja tidak dapat menunjukkan hal ini.
+
+      Puncak pucat di kiri terdiri dari dua gunung. Jarak antara Merbabu dan Merapi kurang dari 10 km, yang satu di belakang yang lain, dan jalur ini mempertahankan yang lebih tinggi.
+
+      Daftar dari bagian 4 mencantumkan 2.968 m untuk Merapi, dan relief ini 2.907. Selnya di sini sudah cukup kecil, sehingga bukan itu penyebabnya. Merapi adalah gunung api aktif yang puncaknya berubah, dan daftar itu tidak menyebutkan tahun angkanya. Kami tidak menemukan sumber yang menjelaskan selisih ini.
+  - n: 40
+    en: "71406513dc40"
+    id: |-
+      ## 8. Ketinggian di sekeliling gunung api
+
+      Gambar ini memerlukan tabelnya. Ambil sebuah lingkaran di sekeliling Gunung Semeru, gunung tertinggi di Jawa, 200 m dari puncaknya, lalu baca ketinggian di setiap langkah. Setelah itu ambil lingkaran 400 m, dan seterusnya, sampai 8 km. Gambar setiap lingkaran sebagai garis, dengan **arah** pada sumbu x dan ketinggian pada sumbu y.
+
+      Mula-mula relief di sekitar gunung itu, dalam sel 20 m, dan sebagai tabel:
+  - n: 42
+    en: "11d77ca973f8"
+    id: |-
+      3.672 m, sedangkan daftar dari bagian 4 mencantumkan 3.676. Dengan sel yang kecil, ketinggian puncaknya hampir benar.
+
+      Sekarang lingkaran-lingkarannya. Untuk setiap jari-jari dan setiap derajat, sinus dan kosinus memberikan letaknya. Langkah berikutnya adalah yang paling penting di bab ini: **untuk membaca raster di sebuah tempat, gabungkan tabelnya menurut baris dan kolom.** Barisnya adalah jarak dari tepi atas dibagi 20 m, dan kolomnya adalah jarak dari tepi kiri:
+  - n: 45
+    en: "171baa1cd038"
+    id: |-
+      **Cara membacanya.** Sumbu x adalah arah seperti pada kompas: utara ada di kedua tepi, timur di seperempat, selatan di tengah, dan barat di tiga perempat. Garis teratas adalah lingkaran yang paling dekat dengan puncak, dan setiap garis berikutnya 200 m lebih jauh.
+
+      **Periksa sebelum lanjut.**
+
+      - Kerucut yang sempurna akan menghasilkan garis lurus yang mendatar. Di **selatan dan tenggara**, bentuk Semeru mendekatinya.
+      - Lekukan kecil yang berderet ke bawah adalah **alur** di lereng. Setiap alur mulai di suatu tempat di lereng, dan semua lingkaran di bawahnya melintasinya pada arah yang sama.
+      - Di **utara**, garis-garisnya naik dan saling memotong. Di sana tidak ada lereng yang turun ke dataran: gunung ini menyambung dengan gunung-gunung berikutnya. Di tempat lingkaran luar lebih tinggi daripada lingkaran dalam, jalur dari puncak naik lagi.
+
+      Seberapa curam lerengnya? Jarak antarlingkaran 200 m, sehingga jarak antargaris menunjukkannya:
+  - n: 47
+    en: "57713c338499"
+    id: |-
+      Sisi selatan paling curam pada jarak 1 sampai 2 km dari puncak, dengan 32 derajat. Dari sana, lerengnya semakin landai di setiap langkah, sampai 9 derajat di kakinya. Inilah yang memberikan bentuk gunung api di bagian 2, dengan puncak yang runcing dan kaki yang lebar.
+  - n: 48
+    en: "b2e9e9bc898b"
+    id: |-
+      ## Coba sendiri
+
+      - **Empat puluh garis, atau dua ratus.** Ganti 70 di bagian 1, dan lebar garis di bagian 2.
+      - **Pandangan dari utara.** Balikkan urutan menggambarnya, dengan `order by -row, k`, dan geser titik-titiknya ke atas dengan cara yang sama. Gunung mana yang kini tersembunyi?
+      - **Pulau Anda sendiri.** Pilih jendela lain di bagian 1, dan pakai angka-angkanya juga untuk cakupan gambarnya.
+      - **Angka lain.** Hujan, cahaya di malam hari, atau harga beras: setiap raster dapat digambar dengan tujuh puluh garis.
+      - **Gunung api lain.** Tambora di Sumbawa memiliki kawah yang besar. Lingkaran-lingkaran pertamanya lebih rendah daripada yang berikutnya. Anda memerlukan tile untuk tempat itu, zona UTM yang benar, dan angka sudut dari jendela Anda.
+  - n: 49
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 51
+    en: "d9b0715c5b19"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | Garis yang bolak-balik melintasi seluruh gambar | Sel-selnya tidak diurutkan sebelum `makeline` | `order by row, col` dalam subkueri |
+      | `Range downloading not supported by this server` | Servernya hanya memberikan file utuh | Unduh filenya dengan peramban lebih dulu |
+      | `Invalid value 'max' for string argument 'resampling'` | `resize` dalam pipeline tidak mendukung `max` dan `sum` | `gdalwarp -r max` |
+      | Jumlah penduduk yang jauh terlalu kecil atau terlalu besar | `average` dan bukan `sum` | `-r sum` |
+      | Celah dalam garis-garis di sekeliling gunung api | Beberapa titik lingkarannya berada di luar raster | Jendela yang lebih besar, atau satu tile lagi |
+      | Bentuk-bentuknya terisi dengan cara yang aneh | Sudut-sudut permukaannya tidak berada di akhir | Nomor kolom yang besar, dan -1 untuk sudut pertama |
+  - n: 52
+    en: "5d44e5e4dd86"
+    id: |-
+      ## Selanjutnya
+
+      Di bab ini, garis-garis dengan jarak yang sama menunjukkan ketinggian. [Bab 10: Garis kontur dengan terang dan bayangan](10-contour-lines-with-light-and-shade.ipynb) memakai cara sebaliknya: garis-garis dengan ketinggian yang sama menunjukkan bentuknya.
+
+      Relief: ETOPO 2022, [doi:10.25921/fd45-gt74](https://doi.org/10.25921/fd45-gt74); dan Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Penduduk: [WorldPop](https://www.worldpop.org/), perkiraan untuk 2025, rilis R2025A v1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Puncak: [Natural Earth](https://www.naturalearthdata.com/), di domain publik.

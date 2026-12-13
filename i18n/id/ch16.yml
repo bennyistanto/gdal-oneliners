@@ -1,0 +1,585 @@
+# Bab 16, edisi Bahasa Indonesia. Build: python tools/i18n.py build 16
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch16.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 16
+source: en/16-repeating-and-sharing.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"The shaded relief of land and sea floor around Indonesia, in grey, read from a file of 182 bytes\"": "#| fig-alt: \"Relief daratan dan dasar laut di sekitar Indonesia dengan bayangan, dalam abu-abu, dibaca dari file sebesar 182 byte\""
+  "#| fig-alt: \"Dark map of Indonesia and the seas around it. The earthquakes of one month are drawn as groups of rings: pale blue for the first days, bright gold for the last. The largest rings are near Timor and in the Banda Sea, and a bright cluster lies between Sulawesi and the Philippines\"": "#| fig-alt: \"Peta gelap Indonesia dan laut di sekitarnya. Gempa-gempa selama satu bulan digambar sebagai kelompok cincin: biru pucat untuk hari-hari pertama, emas terang untuk yang terakhir. Cincin terbesar ada di dekat Timor dan di Laut Banda, dan sekelompok cincin yang terang terletak di antara Sulawesi dan Filipina\""
+  "#| fig-alt: \"The same map for the weeks around 26 December 2004. Eight very large rings around the north of Sumatra reach to the Malay Peninsula. West and north of Aceh, hundreds of smaller rings cover each other completely\"": "#| fig-alt: \"Peta yang sama untuk minggu-minggu di sekitar 26 Desember 2004. Delapan cincin yang sangat besar di sekitar utara Sumatra mencapai Semenanjung Malaya. Di barat dan utara Aceh, ratusan cincin yang lebih kecil saling menutupi sepenuhnya\""
+  "#| fig-alt: \"The same map with the earthquakes of the 30 days before this page was made\"": "#| fig-alt: \"Peta yang sama dengan gempa-gempa dari 30 hari sebelum halaman ini dibuat\""
+  "#| fig-alt: \"The volcano Tambora from above: a wide cone with hundreds of fine valleys running down to the dark sea, and in its middle a round crater several kilometres wide with steep walls and a flat floor\"": "#| fig-alt: \"Gunung api Tambora dari atas: kerucut yang lebar dengan ratusan lembah halus yang turun ke laut yang gelap, dan di tengahnya kawah bulat selebar beberapa kilometer dengan dinding curam dan dasar yang datar\""
+  "#| fig-alt: \"A sheet with 72 square reliefs in six rows, each with one volcano in the middle and all at the same scale: sharp cones with white tops, wide craters, craters with lakes, and small round islands in a black sea\"": "#| fig-alt: \"Selembar gambar dengan 72 relief berbentuk persegi dalam enam baris, masing-masing dengan satu gunung api di tengahnya dan semuanya dalam skala yang sama: kerucut tajam dengan puncak putih, kawah yang lebar, kawah dengan danau, dan pulau-pulau bulat kecil di laut yang hitam\""
+  "#| fig-alt: \"Three strips of small squares, one strip for each year from December to November, with a column for each week. Most squares are blue or green. After some bright squares, the colours fade downwards and to the right over days and weeks. A few places are empty\"": "#| fig-alt: \"Tiga jalur persegi kecil, satu jalur untuk setiap tahun dari Desember sampai November, dengan satu kolom untuk setiap minggu. Sebagian besar persegi biru atau hijau. Setelah beberapa persegi yang terang, warnanya menjadi lebih gelap ke bawah dan ke kanan selama berhari-hari dan berminggu-minggu. Beberapa tempat kosong\""
+  "#| fig-alt: \"The dark map of Padang from Chapter 15, coloured from purple at the beach to light blue inland by the minutes to a safe place, with the thin grey borders of the villages and 23 white dots for the shelters\"": "#| fig-alt: \"Peta gelap kota Padang dari Bab 15, diwarnai dari ungu di pantai sampai biru muda di bagian dalam menurut menit ke tempat aman, dengan batas kelurahan abu-abu yang tipis dan 23 titik putih untuk selternya\""
+cells:
+  - n: 0
+    en: "1ee293328e23"
+    id: |-
+      ---
+      title: "Bab 16: Mengulang dan membagikan pekerjaan"
+      glance:
+        story: "Bagian VII, Mengulang dan membagikan. Hasil Bab 15 diperlukan lagi bulan depan, untuk banyak file, dan di komputer orang lain. Bab ini menunjukkan cara mengulang dan membagikan pekerjaan"
+        build: "Peta gempa 30 hari terakhir yang selalu mutakhir; seluruh Indonesia dalam file sebesar 260 kB; selembar gambar dengan 72 gunung api, dibuat oleh satu baris yang menulis baris; kalender yang dibuat dari seribu file; dan satu file dengan semua hasil Bab 15, dengan pengujian tentang apa yang berubah dalam format lain"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Bab 15 membuat hasil-hasil yang dimasukkan ke dalam satu file itu; salinannya ada di dalam folder"
+        time: "Perintah-perintahnya memerlukan sekitar empat menit saat diuji. Unduhannya sekitar 500 MB, hampir semuanya untuk bagian 4, yang memiliki salinan sebesar 2 MB untuk pembaca dengan koneksi lambat. Ruang kosong sekitar 150 MB"
+        level: "Mudah sampai menengah; kueri yang lebih panjang ada di dalam file, dengan komentar"
+      ---
+  - n: 1
+    en: "117c9272a368"
+    id: |-
+      # Bab 16: Mengulang dan membagikan pekerjaan
+
+      Tabel dari Bab 15 mungkin diperlukan lagi bulan depan, dengan angka-angka baru.
+
+      Sampai sekarang, setiap baris hanya harus berjalan sekali, di komputer ini, ketika Anda melihatnya. Jika orang lain memakai hasilnya, baris-baris itu harus melakukan lebih banyak. Baris itu harus berjalan **lagi** bulan depan, berjalan untuk **seribu** file, dan berjalan untuk **orang lain**, di komputer lain.
+
+      Bab ini tidak berisi jenis analisis baru. Bab ini menunjukkan cara menyimpan, mengulang, dan membagikan baris-baris yang sudah Anda miliki.
+  - n: 2
+    en: "7532cf39d864"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - menyimpan sebuah perintah sebagai pengganti hasilnya, sehingga hasilnya selalu mutakhir;
+      - membuat komputer menghasilkan peta setiap pagi, dan mempertahankan peta lama jika ada galat;
+      - memakai ratusan file di sebuah server sebagai satu file;
+      - membuat satu baris menulis seratus baris lain, dan menjalankannya delapan sekaligus;
+      - membagi sebuah tabel menjadi seribu file dan menggabungkannya lagi, tanpa perulangan;
+      - memasukkan raster dan tabel ke dalam satu file, atau ke dalam situs web kecil;
+      - menguji apa yang berubah ketika data Anda dikonversi ke format lain;
+      - menyebutkan pekerjaan yang tidak dilakukan GDAL, dan program yang melakukannya.
+  - n: 3
+    en: "cebcb49ecd06"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch16`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch16). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "f61b0f2d7784"
+    id: |-
+      ## Pemanasan: file yang berisi perintah
+
+      `relief.tif` adalah daratan dan dasar laut di sekitar Indonesia. Buat bayangan reliefnya, dua kali. Perbedaan kedua baris ini adalah nama hasilnya (`-z 2` menggambar semua ketinggian dua kali lebih tinggi):
+  - n: 8
+    en: "e1bbf4a718f1"
+    id: |-
+      File kedua lebih dari 9.000 kali lebih kecil. Ukurannya terlalu kecil untuk sebuah gambar. Lihat isi filenya:
+  - n: 10
+    en: "120e3d903996"
+    id: |-
+      Tidak ada gambar. File ini berisi **perintahnya**. (`/vsistdout/` adalah layar, jadi `gdal vsi copy` dapat menampilkan file teks apa pun, di shell mana pun.)
+
+      Setiap program yang memakai GDAL 3.11 atau yang lebih baru dapat membuka file ini dengan cara yang sama seperti TIFF (ledger L155). Pada saat itu, perintahnya dijalankan, dan hanya untuk bagian yang diperlukan. Inilah hasilnya:
+  - n: 12
+    en: "83b078c49c59"
+    id: |-
+      **Periksa sebelum lanjut.** TIFF berisi sebuah **hasil**. File `.gdalg.json` berisi **perintah** yang membuat hasilnya. Bab ini menyebutnya **file perintah**. (Dalam keluaran yang tercetak, namanya *recipe*.) Sebuah hasil langsung terbuka, tetapi menjadi tidak mutakhir. File perintah memerlukan waktu setiap kali dibuka, tetapi hasilnya selalu baru. File ini juga memerlukan masukannya: tanpa `relief.tif` di folder yang sama, file perintah ini tidak berfungsi.
+
+      | | hasil (`.tif`) | file perintah (`.gdalg.json`) |
+      |---|---|---|
+      | ukuran | semua sel | beberapa ratus byte |
+      | ketika masukannya berubah | salah, tanpa pesan | benar |
+      | kecepatan | cepat | perhitungannya dilakukan lagi setiap kali |
+      | dapat dikirim sendirian | ya | hanya bersama masukannya, atau jika masukannya ada di server |
+  - n: 13
+    en: "f0c9a7be9955"
+    id: |-
+      ## 1. Peta yang selalu mutakhir
+
+      Layanan gempa dari USGS menjawab permintaan dalam bentuk sebuah alamat (Bab 1). Peta di bagian ini menampilkan setiap gempa dalam sebulan sebagai sekelompok cincin di atas laut yang gelap. Gempa yang kuat memiliki cincin yang lebih banyak dan lebih besar. Yang baru terang, dan yang lebih lama lebih gelap.
+
+      Peta ini hanya dibuat dari file perintah. Mula-mula latar belakangnya. Satu file perintah memberikan warnanya, satu memberikan bayangannya, dan satu menempatkan bayangan di atas warna:
+  - n: 15
+    en: "232405b7596e"
+    id: |-
+      `light.txt` mengubah bayangan relief menjadi lapisan yang sebagian transparan: hitam dan hampir tidak tembus pandang di bagian yang teduh, dan berwarna hangat serta hampir transparan di sisi yang terkena cahaya. Lihat baris terakhir. Masukannya adalah file perintah, dan keluarannya juga file perintah. **File perintah dapat memakai file perintah lain.**
+
+      Berikutnya, gempa-gempa bulan November 2026, dan cincinnya:
+  - n: 17
+    en: "f1d2dd5872d8"
+    id: |-
+      **Tanpa koneksi,** tulis `offline_november.geojson` sebagai pengganti alamat di dalam tanda kutip.
+
+      File perintah pertama melakukan satu hal kecil: mengambil tiga kolom dan memberikan nama `quakes` kepada tabelnya. Semua yang lain membaca `quakes`, dan tidak berisi alamat datanya. Ini penting untuk langkah-langkah berikutnya.
+
+      `rings.sql` menggambar cincinnya:
+
+      ```sql
+      select
+        -- 31 for the newest earthquake, and one less for each day before it
+        31 - (last - time) / 86400000.0 fresh,
+        -- a ring: the edge of a circle, made 0.024 degrees wide, and wider for the strong ones
+        st_buffer(st_exteriorring(st_buffer(geometry, value * size, 16)), 0.012 + 0.004 * (mag - 4)) geom
+      from
+        (select mag, time, geometry, max(time) over () last, 0.22 * pow(1.75, mag - 4) size from quakes),
+        json_each(json_array(0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6))
+      -- magnitude 4 has two rings, and each magnitude more has about two more
+      where value <= 0.4 + (mag - 4) * 0.45
+      order by time, value
+      ```
+
+      Terakhir, dua file perintah yang menggambar cincinnya dan menempatkannya di atas latar belakang. Lalu satu-satunya baris yang benar-benar membuat gambar:
+  - n: 20
+    en: "e6ec5fd72bd6"
+    id: |-
+      Peringatan itu menyatakan bahwa `rasterize` tidak dapat bekerja sebagian demi sebagian, sehingga seluruh pekerjaannya dilakukan ketika file perintahnya dibuka. Untuk gambar seukuran ini, hal itu tidak menjadi masalah.
+
+      `rasterize` menggambar dua kali lebih besar daripada yang diperlukan, dan `resize` mengecilkan hasilnya lagi. Ini memberikan tepi yang halus kepada cincin-cincin yang tipis.
+  - n: 23
+    en: "c115c22d7692"
+    id: |-
+      **Periksa sebelum lanjut.** Sebagian besar gempa bulan ini terjadi di timur: dari Sumbawa sampai Laut Banda, dan di antara Sulawesi dan Halmahera. Garis gelap di dasar laut di selatan pulau-pulau adalah palungnya. Diagram ini menunjukkan ketergantungan antarfile. Setiap nama tanpa titik adalah file perintah sebesar beberapa ratus byte:
+
+      ```text
+      relief.tif --+--> colour --+
+                   |             +--> ground --+
+                   +--> light ---+             |
+                                               +--> today --> a picture
+      the server ----> quakes --> rings --> drops
+      ```
+
+      ### Alamat lain, peta lain
+
+      Hanya file perintah pertama di baris bawah yang berisi alamatnya. Jadi, tulis lagi file yang ini, dengan minggu-minggu di sekitar 26 Desember 2004, lalu buat gambarnya. Enam yang lain tidak Anda ubah:
+  - n: 26
+    en: "2cdd7584f0e5"
+    id: |-
+      Cincin-cincin besar itu adalah gempa bermagnitudo 9,1 di lepas pantai Sumatra. Dalam 25 hari setelahnya, lebih dari 600 gempa lain bermagnitudo 4 atau lebih menyusul di barat laut peta ini saja (ledger L158).
+
+      ### Hilangkan tanggalnya
+
+      Langkah berikutnya membuat peta yang selalu mutakhir. Jika alamatnya tidak berisi tanggal, layanan itu memberikan **30 hari terakhir** (ledger L29). Harinya berbeda setiap pagi, sehingga jawabannya selalu baru:
+  - n: 29
+    en: "c7589e14057b"
+    id: |-
+      Gambar ini menampilkan 30 hari sebelum halaman ini dibuat. Jika Anda menjalankan kedua baris itu, Anda mendapat 30 hari terakhir sebelum hari ini. Setelah itu, Anda tidak memerlukan baris pertama lagi. `today.gdalg.json` **adalah** peta 30 hari terakhir, hari ini, bulan depan, dan tahun depan. Seret file itu ke QGIS: jika QGIS Anda memiliki GDAL 3.11 atau yang lebih baru, file itu seharusnya terbuka seperti raster lainnya.
+
+      **Data November masih dapat berubah.** Gambar bulan November berubah di antara dua kali pembuatan pada pagi hari 4 Desember. USGS telah merevisi sebuah gempa di selatan Jawa, dan satu kelompok cincin sedikit berbeda. Dalam satu malam itu, USGS merevisi dua belas gempa bulan November di kotak peta ini (ledger L163). File perintah memberikan data yang telah dikoreksi, tanpa pekerjaan tambahan.
+
+      **Batas cara ini.** Peta yang langsung dari server bergantung pada servernya. Peta ini juga tidak menyimpan masa lalu: sebulan kemudian, Anda tidak dapat menampilkan peta hari ini. Jika Anda perlu membuktikan apa yang ditampilkannya, simpan juga hasilnya, dengan tanggal dalam namanya.
+  - n: 30
+    en: "bfa169e4e4b0"
+    id: |-
+      ## 2. Gambar baru setiap pagi pukul enam
+
+      File perintah memberikan hasil baru ketika seseorang membukanya. Namun, kebanyakan orang memerlukan gambar biasa. Jadi, sebaiknya sebuah komputer membuat gambarnya setiap pagi. Setiap sistem memiliki program untuk itu, dan program itu memerlukan satu file kecil.
+
+      Pertanyaan terpenting adalah: **apa yang terjadi jika ada galat?** Servernya mungkin tidak menjawab, atau disknya mungkin penuh. Jika baris Anda menulis langsung ke `today.jpg`, hasilnya hanya setengah gambar, dan gambar yang baik dari kemarin hilang. Jadi, file ini melakukannya dalam dua langkah: mula-mula membuat gambar baru dengan nama lain, dan hanya jika itu berhasil, gambar lama diganti.
+
+      Bagaimana file ini memeriksa bahwa langkah itu berhasil? Setiap program mengembalikan sebuah angka ketika selesai, yaitu **exit code**: 0 berarti tidak ada galat. Kedua file ini ada di dalam folder:
+
+      ::: {.panel-tabset}
+
+      ## Windows: morning.bat
+
+      ```bat
+      @echo off
+      rem go to the folder of this file
+      cd /d "%~dp0"
+      rem make a new picture; the old one stays until the new one is complete
+      gdal raster convert today.gdalg.json new.jpg --overwrite --quiet
+      if errorlevel 1 (
+        echo %date% %time% FAILED, the old picture stays >> morning.log
+        exit /b 1
+      )
+      move /y new.jpg today.jpg >nul
+      echo %date% %time% new picture >> morning.log
+      ```
+
+      `if errorlevel 1` berarti: jika exit code-nya 1 atau lebih. `%~dp0` adalah folder file itu.
+
+      ## macOS dan Linux: morning.sh
+
+      ```bash
+      #!/bin/sh
+      # go to the folder of this file
+      cd "$(dirname "$0")" || exit 1
+      # make a new picture; the old one stays until the new one is complete
+      if gdal raster convert today.gdalg.json new.jpg --overwrite --quiet
+      then
+        mv new.jpg today.jpg
+        echo "$(date) new picture" >> morning.log
+      else
+        echo "$(date) FAILED, the old picture stays" >> morning.log
+        exit 1
+      fi
+      ```
+
+      `if` memeriksa exit code-nya sendiri.
+
+      :::
+
+      Jalankan file itu sekali secara manual, dengan `.\morning.bat` atau `sh morning.sh`. Lalu uji sebuah galat: tulis alamat yang salah ke dalam file perintah `quakes`, dan jalankan lagi. Gambar lama harus tetap ada, dan `morning.log` harus berisi satu baris tentang galatnya. Kedua file telah diuji dengan cara ini.
+
+      Jika berhasil, tambahkan ke jadwal sistem. **Baris-baris ini mengubah pengaturan komputer Anda,** jadi notebook ini tidak menjalankannya:
+
+      ::: {.panel-tabset}
+
+      ## Windows
+
+      ```text
+      schtasks /create /tn "Earthquake map" /tr "C:\maps\morning.bat" /sc daily /st 06:00
+      ```
+
+      Untuk menghentikannya lagi: `schtasks /delete /tn "Earthquake map"`
+
+      ## macOS dan Linux
+
+      Tulis `crontab -e`, lalu tambahkan baris ini. Lima kolom pertama adalah menit, jam, tanggal, bulan, dan hari dalam seminggu:
+
+      ```text
+      0 6 * * * sh "$HOME/maps/morning.sh"
+      ```
+
+      Untuk menghentikannya lagi, hapus barisnya.
+
+      :::
+
+      (Bentuknya berasal dari manual Microsoft dan manual cron, ledger L160.)
+
+      **Kesalahan yang umum.** Terminal Anda dapat menemukan GDAL, karena environment-nya aktif. Program yang terjadwal mulai tanpa environment ini. Jika `morning.log` berisi FAILED setiap hari, tetapi filenya berfungsi ketika dijalankan secara manual, inilah penyebabnya. Dengan conda, tambahkan satu baris sebelum `gdal`:
+
+      | Sistem | Baris |
+      |---|---|
+      | Windows | `call "%USERPROFILE%\miniforge3\Scripts\activate.bat" gdal-oneliners` |
+      | macOS, Linux | `. "$HOME/miniforge3/bin/activate" gdal-oneliners` |
+
+      Komputernya juga harus menyala pada pukul enam, dan tidak dalam mode tidur.
+  - n: 31
+    en: "f2bc9d86e4fa"
+    id: |-
+      ## 3. Seluruh Indonesia dalam satu file kecil
+
+      Tugas kedua adalah bekerja dengan banyak file. Bagian ini dimulai dengan file yang tidak ada di komputer Anda.
+
+      Relief yang dipakai sejak Bab 0, Copernicus GLO-30, ada di sebuah server dalam tile sebesar satu derajat. Di banyak bab, nama tile-nya diketik secara manual. Bab 14 memiliki cara yang lebih baik: sebuah **tabel file**, dengan satu baris untuk setiap file, namanya, dan kotak yang dicakupnya. GDAL membaca tabel seperti itu sebagai satu raster. Driver-nya bernama `GTI`.
+
+      Untuk beberapa file, GDAL dapat menulis tabelnya (`gdal driver gti create`). Perintah itu membuka setiap file dan membaca posisinya. Untuk seluruh Indonesia, filenya tidak perlu dibuka. Server itu memiliki daftar semua tile-nya, dan **nama tile-nya berisi posisinya**. Jadi, SQL dapat menulis tabelnya:
+  - n: 33
+    en: "7fc131b22875"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `CSV:/vsicurl/...tileList.txt` | daftar di server, dibaca sebagai tabel dengan satu kolom, `field_1` |
+      | `substr(field_1,31,3)` | tiga huruf dari posisi 31: bujurnya. Dalam `..._S01_00_E100_00_DEM` itu adalah `100` |
+      | `case ... when 'E' then 1 else -1 end` | barat dan selatan mendapat tanda minus |
+      | `-0.5/3600`, `+0.5/3600` | setengah sel ke barat, dan setengah sel ke utara. Lihat di bawah |
+      | `buildmbr(x,y,x+1,y+1)` | kotak tile itu, selebar satu derajat |
+      | `location` | nama kolom yang dibaca GDAL dalam tabel seperti ini |
+
+      **Mengapa setengah sel?** Tile `E118` tidak mulai pada 118 derajat. `gdalinfo` menunjukkan 117,99986, karena dalam relief ini **titik tengah** sel pertama terletak tepat pada derajat bulat. Versi pertama baris ini memakai derajat bulat. Petanya tampak benar. Namun, sel-sel di sepanjang setiap batas lalu termasuk dalam dua tile, dan GDAL kadang memakai yang satu dan kadang yang lain. Ketika baris yang sama dijalankan di empat shell, dua di antaranya memberikan satu kolom ketinggian yang lain pada 118 derajat, dengan selisih sampai 49 m. Jadi, buka satu file dari sebuah koleksi dengan `gdalinfo`, dan bandingkan sudutnya dengan tabel Anda.
+
+      Sekarang baca ukuran raster ini:
+  - n: 36
+    en: "8965c76b4ef9"
+    id: |-
+      Raster ini memiliki sepuluh miliar ketinggian, dari barat Sumatra sampai Papua, dalam file yang cukup kecil untuk sebuah surel. Belum ada satu pun di komputer Anda. Namun, Anda dapat memotong sebagian, dan tidak perlu mencari tile yang benar lebih dulu. Ini Tambora, di Sumbawa:
+  - n: 39
+    en: "13d09297fede"
+    id: |-
+      Baris kedua memiliki kurung siku. `[ ... ]` adalah pipeline di dalam pipeline lain. Bagian itu membuat lapisan bayangan dari bagian 1, dan `blend` menempatkannya di atas warnanya. `materialize` membuat GDAL menyelesaikan bagian ini lebih dulu.
+
+      **Pertahankan urutannya: potong dulu, lalu bayangan reliefnya.** File perintah "bayangan relief seluruh Indonesia" mudah ditulis. Namun, GDAL membuat bayangan relief baris demi baris, dan satu baris di sini sepanjang 46 derajat. Untuk jendela yang kecil, GDAL akan membuka tile dari Aceh sampai Papua.
+  - n: 40
+    en: "1f6b681f1135"
+    id: |-
+      ## 4. Satu baris yang menulis baris
+
+      Tambora adalah satu gunung api. Ada berapa semuanya? Smithsonian Institution menyimpan daftar untuk seluruh dunia, dengan semua gunung api yang aktif dalam Holosen, yaitu masa sejak zaman es terakhir. Servernya memberikan yang di Indonesia:
+  - n: 42
+    en: "86050231fb39"
+    id: |-
+      **Tanpa koneksi,** ganti nama `offline_volcanoes.csv` menjadi `volcanoes.csv`.
+
+      Tujuannya satu file relief untuk masing-masing gunung api. Ini memerlukan 101 baris, yang semuanya sama kecuali angkanya. Mengetiknya tidak praktis. Ada tiga cara:
+
+      1. Sebuah perulangan (*loop*), dalam bahasa shell Anda. Bab 0 menunjukkannya untuk beberapa file.
+      2. Satu baris GDAL yang menerima banyak file sekaligus. Ini ada di bagian berikutnya.
+      3. Satu baris yang menulis baris-baris lainnya. Ini cara yang paling berguna, dan belum banyak dikenal.
+
+      Bagi SQL, sebaris teks hanyalah sebuah nilai dalam tabel. Jadi, SQL dapat membuatnya, dengan `||`, yang menyambung teks:
+  - n: 45
+    en: "813389ddd09c"
+    id: |-
+      **Periksa sebelum lanjut.** Anda dapat membaca baris-barisnya sebelum menjalankannya. Ambil yang pertama, lalu coba sendirian. Jika benar, yang lain juga benar. Jika salah, Anda memperbaiki satu kueri, bukan 101 baris.
+
+      | Bagian | Fungsinya |
+      |---|---|
+      | `x-0.08`, `y+0.08` | sudut-sudut persegi di sekitar gunung api, selebar 0,16 derajat, sekitar 18 km |
+      | `crater-'||number||'.tif` | nama hasilnya berisi **nomor** gunung api. Lihat di bawah |
+      | `--lco HEADER=NO`, `SEPARATOR=TAB` | hanya baris-barisnya, tanpa judul, dan tanpa tanda kutip di sekelilingnya |
+      | `--lco LINEFORMAT=LF` | akhir baris seperti di macOS dan Linux. Windows membaca keduanya |
+
+      Mengapa nomor, dan bukan nama? Versi pertama memakai nama, dan menghasilkan **100** file dari 101 gunung api. Lihat jawaban di atas: ada 100 nama yang berbeda. Dua gunung api bernama Sumbing, satu di Jawa dan satu di Sumatra, dan file kedua menimpa yang pertama. Bagi programnya, ini bukan galat. **Untuk nama file, pakai nilai yang tidak dapat muncul dua kali, dan hitung jumlah filenya di akhir.**
+
+      ### Jalankan, delapan sekaligus
+
+      Sekarang jalankan baris-barisnya. Cara yang sederhana adalah satu demi satu. Namun, setiap baris sebagian besar waktunya menunggu server, dan selama waktu itu, baris lain dapat berjalan. Jadi, jalankan delapan sekaligus:
+
+      ::: {.panel-tabset}
+
+      ## bash dan zsh
+
+      ```bash
+      xargs -P 8 -I{} sh -c "{}" < jobs.csv
+      ```
+
+      `xargs` mengambil baris-barisnya, `-P 8` menjalankan delapan sekaligus. Satu demi satu: `sh jobs.csv`.
+
+      ## PowerShell 7
+
+      ```powershell
+      Get-Content jobs.csv | ForEach-Object -Parallel { Invoke-Expression $_ } -ThrottleLimit 8
+      ```
+
+      ## Windows PowerShell
+
+      ```powershell
+      Get-Content jobs.csv | ForEach-Object { Invoke-Expression $_ }
+      ```
+
+      Ini PowerShell 5.1 yang lebih lama, dengan jendela biru. Versi ini tidak memiliki `-Parallel`, jadi berjalan satu demi satu.
+
+      ## cmd
+
+      ```bat
+      for /f "delims=" %i in (jobs.csv) do @%i
+      ```
+
+      Ini juga berjalan satu demi satu. Di dalam file `.bat`, tulis `%%i` sebagai pengganti `%i`.
+
+      :::
+  - n: 47
+    en: "c80da70dac62"
+    id: |-
+      Di dalam notebook, sebuah fungsi Python kecil melakukan hal yang sama seperti perulangan ini. Keempat perulangan itu juga telah diuji, dan filenya sama. Satu demi satu memerlukan 6 menit, dan delapan sekaligus 52 detik (ledger L158). Dengan koneksi Anda, angkanya akan berbeda. Jangan menjalankan jauh lebih banyak dari delapan sekaligus, karena itu beban yang besar bagi server publik.
+
+      Sekarang 101 file ada di dalam folder. Buat satu gambar dari 72 gunung api yang terakhir meletus. Tabel file juga berguna untuk ini. Setiap baris mendapat tempat di lembarnya sebagai pengganti tempatnya di Bumi:
+  - n: 50
+    en: "452673bcc159"
+    id: |-
+      **Dengan koneksi lambat,** lewati seluruh bagian ini dan mulai di sini: `gdal raster convert offline_wall.tif wall.tif --overwrite`, lalu baris terakhir.
+  - n: 52
+    en: "69990fb013b6"
+    id: |-
+      **Periksa sebelum lanjut.** Setiap persegi memiliki ukuran yang sama di lapangan, dan warnanya berarti ketinggian yang sama di mana-mana. Gunung api yang terakhir meletus ada di baris teratas, dari kiri, dan yang lain menyusul dari kiri ke kanan dan dari atas ke bawah. Jika tahunnya sama, urutannya menurut abjad. Baca nama-namanya dalam urutan yang sama:
+  - n: 54
+    en: "36406e4a999d"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `vrt://file?outsize=240,240` | filenya, dikecilkan saat dibaca (Bab 14) |
+      | `a_ullr=...` | memberikan sudut baru kepada filenya: tempatnya di lembar itu. Satu persegi memiliki 240 sel, dan yang berikutnya mulai setelah 250 |
+      | `n-n/12*12`, `n/12` | kolom dan barisnya: 12 di setiap baris. (`%` lebih pendek, tetapi beberapa shell mengubahnya) |
+      | `row_number() over (order by ...)` | 1 untuk letusan terbaru, 2 untuk yang sebelumnya |
+
+      Setelah letusan berikutnya, daftar dari Smithsonian akan diperbarui. Jalankan lagi baris-baris di bagian ini, dan urutan gambarnya berubah.
+  - n: 55
+    en: "2c01a688d773"
+    id: |-
+      ## 5. Seribu file, tanpa perulangan
+
+      File-file di bagian sebelumnya berasal dari sebuah perulangan. Sering kali Anda tidak memerlukannya, karena GDAL sendiri menerima banyak file sekaligus.
+
+      Banyak arsip memiliki satu file untuk setiap hari. Bagian ini mula-mula membuat arsip seperti itu, lalu memakainya. `quakes.csv` berisi gempa selama tiga tahun dengan magnitudo 4,5 atau lebih, di kotak yang sama seperti di bagian 1. Satu baris menulis satu file untuk setiap hari:
+  - n: 58
+    en: "dadc65adf329"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `partition ... --field day` | satu file untuk setiap nilai di kolom `day` |
+      | `--scheme flat` | semua file dalam satu folder. Skema yang lain, `hive`, membuat satu folder untuk setiap nilai, dengan nama seperti `day=2026-11-01`. Beberapa basis data besar memakai bentuk ini |
+
+      Mengapa ada 999 file, padahal tiga tahun memiliki 1.096 hari? Gambar di akhir bagian ini menunjukkan sebabnya.
+
+      Sekarang kebalikannya: gabungkan lagi semua file di folder ini menjadi satu tabel:
+  - n: 60
+    en: "008ab2b69e3b"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `"days/*.csv"` | semua file di folder itu. **Pertahankan tanda kutipnya.** Dengan tanda kutip, GDAL mengganti tanda bintang dengan nama-nama filenya. Tanpa tanda kutip, bash dan zsh yang melakukannya, dan barisnya dapat menjadi terlalu panjang untuk sistemnya. Hal ini terjadi di sini dengan 999 file ini, di Git Bash |
+      | `--mode single` | semua baris ke dalam satu tabel |
+      | `--source-layer-field-name file` | satu kolom tambahan: nama file asal barisnya |
+
+      Ini tidak memerlukan perulangan. Cara ini juga berlaku untuk raster: `gdal raster mosaic "crater-*.tif" all.vrt` menempatkan file-file berdampingan, dan `gdal raster stack` menumpuknya. Pertahankan kolom dengan nama filenya. Jika ada kesalahan di salah satu dari seribu file itu, Anda memerlukan kolom ini untuk menemukannya.
+
+      **Satu gambar dari seribu file.** Setiap hari menjadi sebuah persegi, diwarnai menurut jumlah gempa di filenya. Kuerinya ada di `calendar.sql`:
+
+      ```sql
+      select n, buildmbr(week, row, week + 0.86, row + 0.86) geom
+      from (
+        select n,
+          -- the column: weeks since the Monday before the first day of the strip
+          cast((julianday(day) - julianday(first, 'weekday 0', '-6 days')) / 7 as integer) week,
+          -- the row: Monday is 0 and Sunday is 6; each year is 8.5 rows lower
+          -((strftime('%w', day) + 6) % 7) - 8.5 * year row
+        from (
+          -- all days of three years, also those without a file
+          with recursive calendar(day) as (
+            select '2023-12-01' union all select date(day, '+1 day') from calendar where day < '2026-11-30')
+          select calendar.day day, count(back.day) n,
+            strftime('%Y', calendar.day, '+1 month') - 2024 year,
+            (strftime('%Y', calendar.day, '+1 month') - 1) || '-12-01' first
+          from calendar left join back on back.day = calendar.day group by calendar.day))
+      ```
+  - n: 63
+    en: "ad42b904f048"
+    id: |-
+      **Periksa sebelum lanjut.** Setiap jalur adalah satu tahun, dari Desember sampai November. Setiap kolom adalah satu minggu, dengan Senin di atas. Persegi yang terang adalah hari-hari dengan gempa terbanyak. Lihat hari-hari setelahnya, ke bawah di kolomnya, lalu di kolom berikutnya: perseginya perlahan menjadi lebih gelap. Ini gempa-gempa susulannya. Semuanya terlihat tanpa rumus apa pun.
+
+      Gambar ini juga menunjukkan file yang tidak ada. Tempat yang kosong adalah hari-hari tanpa gempa bermagnitudo 4,5 di kotak ini, sehingga tidak ada file yang ditulis. Jumlahnya 97, dan 999 + 97 = 1.096. **Di dalam folder, hari tanpa kejadian dan file yang hilang tampak sama.** Kuerinya dapat menunjukkan perbedaannya hanya karena berisi daftar semua hari.
+
+      **File perintah berisi nama-nama file, bukan tanda bintangnya.** Anda dapat menulis `back.gdalg.json` sebagai pengganti `back.csv`. Namun, GDAL mengganti tanda bintang ketika *menulis* file perintahnya, dan memasukkan 999 nama ke dalamnya. File yang ditambahkan besok tidak ada di dalam file perintah itu. Untuk folder yang terus bertambah, jalankan lagi barisnya setiap kali.
+  - n: 64
+    en: "5e759361a188"
+    id: |-
+      ## 6. Satu file untuk wali kota
+
+      Tugas ketiga adalah membagikan hasilnya kepada orang lain. Kantor wali kota sebaiknya mendapat peta menit, tabel kelurahan, dan daftar selter, semuanya dari Bab 15. (Salinannya ada di dalam folder.) Itu tiga file, dengan yang keempat untuk menjelaskannya, dan salah satunya mudah hilang.
+
+      Sebuah **GeoPackage** dapat memuat semuanya. Tutorial ini memakainya untuk tabel sejak Bab 1. GeoPackage juga dapat memuat gambar:
+  - n: 67
+    en: "21196fb2a8ca"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `RASTER_TABLE=minutes` | nama gambarnya di dalam file |
+      | `TILE_FORMAT=WEBP` | kecil, tetapi dengan galat kecil. `PNG` tepat dan lebih besar. Bagian 7 mengukur galat ini |
+      | `overview add` | versi gambar yang lebih kecil, agar cepat terbuka |
+      | `--update` | memasukkan ini **ke dalam** filenya. `--overwrite` akan memulai file baru |
+      | `edit --metadata` | siapa, kapan, dari apa, dan untuk apa file ini **tidak** boleh dipakai. Sebuah file sering diteruskan tanpa surel Anda |
+
+      Apakah semuanya ada di dalamnya? Pengujian terbaik adalah membuat peta hanya dari file ini:
+  - n: 70
+    en: "c75e25a35266"
+    id: |-
+      Titik-titik putih adalah 23 selter dari sebuah penelitian tahun 2017 (Bab 15).
+
+      ### Peta untuk peramban
+
+      Kantor itu mungkin tidak memiliki QGIS. Namun, semua orang memiliki peramban. Satu baris memotong gambarnya menjadi tile-tile kecil dan menulis halaman yang menampilkannya di atas peta:
+  - n: 73
+    en: "df52845c10f4"
+    id: |-
+      Buka `web/leaflet.html` dengan klik ganda. Anda dapat menggeser dan memperbesar, menyembunyikan dan menampilkan gambarnya, dan memilih peta di belakangnya. Letakkan folder `web` di server web mana pun, dan semua orang dapat membukanya.
+
+      ![Halaman yang ditulis GDAL, di peramban. Peta di belakang gambar: © kontributor OpenStreetMap](../assets/ch16-web.jpg){fig-alt="Halaman web dengan peta jalan Sumatra Barat. Gambar gelap kota Padang terletak di atasnya, setengah transparan, dengan warnanya dari ungu sampai biru muda. Ada tombol untuk memperbesar, judul, dan daftar untuk memilih peta di belakangnya"}
+
+      Halaman ini memuat programnya dan peta jalan di belakang gambar Anda dari internet. Jadi, halaman ini memerlukan koneksi, bahkan dari disk Anda sendiri.
+
+      `gdal vsi sozip` menulis file zip biasa. File-file besar di dalamnya dikompresi dengan cara khusus, sehingga GDAL dapat membaca sebagian di tengahnya (ledger L157). Jadi, Anda dapat mengompresi GeoPackage yang besar, dan orang lain dapat membuka `padang.gpkg.zip` tanpa mengekstraknya.
+  - n: 74
+    en: "434baebbdd8e"
+    id: |-
+      ## 7. Apa yang berubah dalam format lain?
+
+      Beberapa orang memerlukan shapefile. Tabel Anda lalu dikonversi ke format lain, dan Anda sebaiknya memeriksa apa yang hilang. Ini dapat diukur. Konversikan kelurahan-kelurahannya ke lima format. Untuk pengujian ini, tabelnya mendapat nama kolom yang panjang, catatan yang kosong untuk sebagian besar barisnya, dan sebuah tanggal:
+  - n: 76
+    en: "60af11fb9baa"
+    id: |-
+      Shapefile memberikan peringatan tentang perubahannya: nama kolomnya hanya dapat terdiri dari 10 karakter (ledger L156). Format yang lain tidak memberikan peringatan tentang perubahan di tabelnya. Konversikan semuanya kembali, ke dalam satu file, masing-masing sebagai tabel dengan nama formatnya. Lalu tampilkan daftar kolomnya:
+  - n: 78
+    en: "74b5617803c7"
+    id: |-
+      Bandingkan daftarnya. (Peringatan yang panjang itu tentang shapefile. Format ini tidak memiliki tipe yang terpisah untuk satu area dan untuk beberapa area, dan GeoPackage memilikinya.) Lalu bandingkan bentuknya. `check.sql` membandingkan setiap bentuk dengan bentuk aslinya, dan juga catatannya:
+
+      ```sql
+      select format, count(*) villages,
+        max(1000 * hausdorffdistance(a.geom, b.geom)) moved_mm,
+        sum(st_npoints(b.geom)) - sum(st_npoints(a.geom)) points_more,
+        sum(a.remark is not b.remark) remarks_changed
+      from home a join (
+        select 'fgb' format, name, remark, geom from fgb union all
+        select 'geojson', name, remark, geom from geojson union all
+        select 'kml', name, remark, geom from kml union all
+        select 'shp', name, remark, geom from shp) b on a.name = b.name
+      group by format
+      ```
+  - n: 80
+    en: "8be8a85e5ba4"
+    id: |-
+      **Periksa sebelum lanjut.** Bentuknya hampir tidak berubah. Perubahan yang penting ada di tabelnya:
+
+      | Format | Yang terjadi pada tabelnya | Yang terjadi pada bentuknya |
+      |---|---|---|
+      | Shapefile `.shp` | `people_lowest` menjadi `people_low`, dan `people_highest` menjadi `people_hig`. Setiap teks memiliki ruang untuk 80 karakter. Formatnya terdiri dari beberapa file: kirim semuanya, atau tidak akan berfungsi | tidak ada |
+      | GeoJSON `.geojson` | tidak ada | disimpan dalam derajat dengan 7 desimal, seperti ketentuan standarnya. Di sini hal itu menggesernya 0,2 mm. (Pergeserannya dapat mencapai sekitar 8 mm. Bentuk aslinya sudah memiliki 7 desimal) |
+      | KML `.kml` | 11 kolom baru milik KML, `name` menjadi `Name`, dan tanggalnya menjadi teks | disimpan dalam derajat. Perubahannya terlalu kecil untuk menjadi penting |
+      | FlatGeobuf `.fgb` | tanggalnya menjadi tanggal dengan waktu | tidak ada |
+      | CSV `.csv` | semua kolom menjadi teks | **hilang**, tanpa peringatan. `--lco GEOMETRY=AS_WKT` akan menyimpannya sebagai teks, tetapi sistem koordinatnya tetap tidak ada |
+
+      Jadi, jika seseorang memerlukan shapefile, kirim bersama daftar nama kolomnya. GeoPackage lebih baik, karena tabelnya sudah dalam format ini.
+
+      ### Pertanyaan yang sama untuk sebuah gambar
+
+      `gdal raster compare` membandingkan dua raster. Jika tidak ada yang ditampilkan, keduanya sama:
+  - n: 82
+    en: "c23c3a5ffc1b"
+    id: |-
+      Tidak ada yang ditampilkan. GeoPackage dengan tile PNG memiliki sel yang persis sama. (Dengan `--skip-binary` dan `--skip-metadata`, filenya boleh berbeda, dan hanya isinya yang dibandingkan.)
+
+      Dengan WEBP dari bagian 6, baris yang sama melaporkan perbedaan di setiap band, sampai 26 tingkat dari 255. Perbedaan ini sulit terlihat. Namun, hasil perhitungan berubah karenanya. Jadi, pakai WEBP dan JPEG hanya untuk gambar yang dilihat orang, dan jangan pernah untuk ketinggian, untuk kelas, atau untuk data lain yang Anda perlukan dalam perhitungan.
+
+      `compare` juga mengembalikan jumlah perbedaan sebagai exit code-nya. Jadi, file-file dari bagian 2 dapat memakainya, untuk tidak melakukan apa pun jika gambar barunya sama dengan yang lama.
+  - n: 83
+    en: "4df8624ccd9e"
+    id: |-
+      ## 8. Yang tidak dilakukan GDAL
+
+      GDAL dapat melakukan banyak hal, tetapi tidak semuanya. Berikut lima pertanyaan yang umum, dan program yang dibuat untuknya. Semuanya gratis (ledger L159).
+
+      | Pertanyaan Anda | Yang dapat dilakukan GDAL | Program untuk pertanyaan ini |
+      |---|---|---|
+      | Berapa jauh jaraknya **melalui jalan**? | Menghitung garis lurusnya. Di Bab 15, garis ini dikalikan 1,4 | [pgRouting](https://pgrouting.org/) di basis data PostGIS, atau [OSRM](https://project-osrm.org/) |
+      | Ke mana **air** dari lereng ini mengalir? | Menghitung kemiringan setiap sel, bukan jalur airnya | [GRASS](https://grass.osgeo.org/grass-stable/manuals/r.watershed.html) (`r.watershed`), [WhiteboxTools](https://www.whiteboxgeo.com/), [TauDEM](http://hydrology.usu.edu/taudem/taudem5/index.html) |
+      | Berapa nilai di antara pengukuran saya, **dan seberapa pasti** nilainya? | Memiliki metode sederhana (Bab 0 dan 15), tanpa ketidakpastiannya | kriging, dengan [gstat](https://r-spatial.github.io/gstat/) di R atau [PyKrige](https://geostat-framework.readthedocs.io/projects/pykrige/en/stable/) di Python |
+      | Saya memiliki **point cloud** dari laser | Membaca raster yang dibuat program lain darinya | [PDAL](https://pdal.org/), yang juga bekerja dengan pipeline |
+      | Di mana **alamat ini**? | Tidak memiliki daftar jalan | [Nominatim](https://nominatim.org/) atau [Photon](https://github.com/komoot/photon), keduanya dengan data OpenStreetMap |
+
+      Pakai GDAL untuk mengonversi data bagi program-program ini, dan untuk membaca hasilnya kembali.
+  - n: 84
+    en: "36160f59d8bd"
+    id: |-
+      ## Coba sendiri
+
+      - **Kotak Anda sendiri.** Di bagian 1, pakai negara lain: ganti keempat angka di alamatnya, dan angka yang sama di `rasterize`. Anda juga memerlukan relief untuknya (Bab 2 memiliki relief untuk seluruh dunia).
+      - **Hanya yang kuat.** Tulis `minmagnitude=5` di alamatnya. File perintah mana yang Anda ubah, dan bagaimana dengan yang lain?
+      - **Satu gambar untuk setiap hari.** Di `morning.sh`, tambahkan `cp today.jpg "$(date +%F).jpg"` setelah `mv`. Setelah sebulan, Anda memiliki sekitar 30 gambar yang menunjukkan perubahannya.
+      - **Persegi lain.** Di bagian 4, tulis 0.16 sebagai pengganti 0.08. Gunung api mana yang sekarang tetangganya ada di dalam gambar?
+      - **Nilai yang muncul dua kali.** Apakah ada kolom lain yang nilainya sama untuk dua gunung api? Coba `height`.
+      - **Satu file untuk setiap magnitudo.** `partition` memerlukan sebuah kolom. Buat kolom itu dengan `cast(mag as int)`, lalu tulis satu file untuk setiap magnitudo.
+      - **Teks yang lebih panjang.** Buat catatannya sepanjang 300 karakter, lalu konversikan ke shapefile. Berapa banyak yang tersisa?
+  - n: 85
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 87
+    en: "7e63fac181d1"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | `not recognized as being in a supported file format` untuk file `.gdalg.json` | Programnya memiliki GDAL yang lebih lama dari 3.11 | Buat hasil untuknya: `gdal raster convert recipe.gdalg.json result.tif` |
+      | PowerShell menyatakan bahwa operator splatting `@` tidak dapat dipakai, atau nama file `.sql` tidak ada | Di PowerShell, kata yang dimulai dengan `@` memiliki arti khusus | Beri tanda kutip: `--sql "@rings.sql"` |
+      | Satu kolom atau baris ketinggian yang salah di pertemuan dua tile | Kotak di tabel file tidak persis sama dengan kotak filenya | Bandingkan dengan sudut yang diberikan `gdalinfo`. Di sini, selisihnya setengah sel |
+      | File perintah tidak dapat menemukan masukannya | File perintah membacanya dari foldernya sendiri | Pindahkan file perintah bersama masukannya, atau pakai path atau alamat lengkap |
+      | `The GDALG driver does not support update access` | `ogrinfo` juga mencoba membuka filenya untuk ditulis | Perintahnya tetap berfungsi. Dengan `-ro`, pesannya tidak muncul |
+      | Barisnya telah membuat file perintahnya, tetapi tidak selesai | Hal ini terjadi di Windows dengan GDAL 3.12.3, ketika masukannya raster di server dan tidak ada yang dibaca darinya | Potong sebagian ke TIFF, lalu tulis file perintah untuk bagian itu |
+      | `Field location is not of type string`, atau nama filenya salah, ketika SQL membuat teks | `||` dihitung sebelum `*` dan `+`: `'a'||2*3` bukan `a6` | Beri tanda kurung pada semua perhitungan: `'a'||(2*3)` |
+      | Filenya lebih sedikit daripada baris di `jobs.csv` | Dua baris memiliki nama hasil yang sama | Pakai nomor yang berbeda untuk setiap baris |
+      | `Argument list too long` | Shell mengganti tanda bintangnya, dan filenya sangat banyak | Beri tanda kutip pada `"days/*.csv"` |
+      | `concat` menampilkan `has no spatial reference system` | Salah satu file, sering file CSV, tidak memiliki sistem koordinat | Jangan sertakan, atau konversikan lebih dulu, seperti dengan `make-point` di bagian 6 |
+      | `has both raster and vector content` | `gdal info` tidak dapat memilih di antara dua isi GeoPackage ini | `gdal raster info` atau `gdal vector info` |
+  - n: 88
+    en: "725b8b5e4117"
+    id: |-
+      ## Selanjutnya
+
+      Baris-barisnya kini berulang sendiri, hasilnya mutakhir, dan orang lain dapat membukanya.
+
+      Satu topik masih tersisa: rancangan sebuah peta yang lengkap. [Bab 17: Lembar peta yang lengkap](17-complete-map-sheet.ipynb) memakai data dari seluruh tutorial untuk membuat satu peta besar yang dapat dicetak.
+
+      *Gempa: [U.S. Geological Survey](https://earthquake.usgs.gov/fdsnws/event/1/), di domain publik. Relief daratan dan laut: ETOPO 2022, [NOAA](https://doi.org/10.25921/fd45-gt74), CC0. Gunung api: Global Volcanism Program, 2026. [Database] Volcanoes of the World (v. 5.4.0; 7 Aug 2026). Didistribusikan oleh Smithsonian Institution, disusun oleh Venzke, E. [doi:10.5479/si.GVP.VOTW5-2026.5.4](https://doi.org/10.5479/si.GVP.VOTW5-2026.5.4). Reliefnya: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Padang: sumber-sumber dari [Bab 15](15-tsunami-walking-times.ipynb).*

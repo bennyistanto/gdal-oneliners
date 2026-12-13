@@ -1,0 +1,367 @@
+# Bab 14, edisi Bahasa Indonesia. Build: python tools/i18n.py build 14
+# Review: edit the `id` text; the English of each entry is in i18n/en/ch14.yml under the same n.
+# `en` is the sha1[:12] of the English block; build stops when it no longer matches.
+chapter: 14
+source: en/14-old-map-and-satellite-images.ipynb
+comments:
+  "# The repository root, whether the notebook runs from en/, id/ or the root itself": "# Root repositori, baik notebook dijalankan dari en/, id/ maupun dari root itu sendiri"
+  "#| fig-alt: \"A piece of the old map, with a thick black road along the western shore of Samosir. At Pangururan, the island nearly touches the mainland, and a road crosses to it. Many small yellow squares with names of villages, brown hills in the west.\"": "#| fig-alt: \"Sepotong peta lama, dengan jalan hitam tebal di sepanjang pantai barat Samosir. Di Pangururan, pulau itu hampir menyentuh daratan utama, dan sebuah jalan menyeberang ke sana. Banyak kotak kuning kecil dengan nama desa, dan perbukitan cokelat di barat.\""
+  "#| fig-alt: \"The same area in the satellite image: dark water in the north and in the south, green hills in the west, pale fields in the east, and a thin dark line of water between them at Pangururan.\"": "#| fig-alt: \"Daerah yang sama di citra satelit: air yang gelap di utara dan di selatan, perbukitan hijau di barat, ladang berwarna pucat di timur, dan garis air tipis yang gelap di antaranya di Pangururan.\""
+  "#| fig-alt: \"The whole old map of Lake Toba in pale colours, with a red pointed shape at every crossing of the grid. Neighbouring shapes point in nearly the same direction: to the south-west in the north, to the north-west in the middle, to the north-east at the right edge.\"": "#| fig-alt: \"Seluruh peta lama Danau Toba dalam warna pucat, dengan bentuk runcing merah di setiap perpotongan grid. Bentuk-bentuk yang berdekatan menunjuk ke arah yang hampir sama: ke barat daya di utara, ke barat laut di tengah, dan ke timur laut di tepi kanan.\""
+  "#| fig-alt: \"Lake Toba in pale blue, on a pale grey relief of the land. Thin red and dark blue strips follow parts of the shore. The red ones are widest along the north-west of Samosir and at the south-eastern end of the lake. In the open water are a few dark blue dots.\"": "#| fig-alt: \"Danau Toba berwarna biru pucat, di atas relief daratan abu-abu pucat. Jalur tipis merah dan biru tua mengikuti sebagian garis pantai. Jalur merah paling lebar di sepanjang barat laut Samosir dan di ujung tenggara danau. Di tengah perairan ada beberapa titik biru tua.\""
+  "#| fig-alt: \"A sheet with twelve columns and up to eight small square pictures in each. Most of them are white or full of white clouds. In about ten of them, a dark arm of the lake between green hills can be seen clearly.\"": "#| fig-alt: \"Selembar gambar dengan dua belas kolom dan paling banyak delapan gambar kecil berbentuk persegi di setiap kolom. Sebagian besar putih atau penuh awan putih. Di sekitar sepuluh gambar, lengan danau yang gelap di antara perbukitan hijau terlihat dengan jelas.\""
+  "#| fig-alt: \"Nine small maps at the left, with white holes of many shapes where the clouds were. At the right, one large map without holes: dark green forest in the south, green and yellow fields on the slopes, and brown strips of bare soil at the lower edge.\"": "#| fig-alt: \"Sembilan peta kecil di kiri, dengan lubang putih berbagai bentuk di tempat awan berada. Di kanan, satu peta besar tanpa lubang: hutan hijau tua di selatan, ladang hijau dan kuning di lereng, dan jalur cokelat tanah terbuka di tepi bawah.\""
+  "#| fig-alt: \"A dark grey map with many colours in the middle: hundreds of long narrow strips in blue, teal, pale green, yellow, orange and brown, each with the colour of one year. Beside them lies one large orange area. Around the black lake in the upper right, the hills are spotted with brown.\"": "#| fig-alt: \"Peta abu-abu tua dengan banyak warna di tengahnya: ratusan jalur panjang dan sempit berwarna biru, biru kehijauan, hijau pucat, kuning, jingga, dan cokelat, masing-masing dengan warna satu tahun. Di sampingnya ada satu daerah jingga yang luas. Di sekitar danau hitam di kanan atas, perbukitannya berbintik cokelat.\""
+  "#| fig-alt: \"Eight bars in the colours of the map, for the years 2019 to 2026. The bar of 2025 is by far the highest, and the one of 2026 the lowest.\"": "#| fig-alt: \"Delapan batang dalam warna peta, untuk tahun 2019 sampai 2026. Batang 2025 jauh lebih tinggi daripada yang lain, dan batang 2026 paling rendah.\""
+  "#| fig-alt: \"A strongly enlarged piece of the old map. Two blue bays, above and below, are joined by a short blue channel. A thin black road crosses it, beside the yellow town and a red star.\"": "#| fig-alt: \"Sepotong peta lama yang sangat diperbesar. Dua teluk biru, di atas dan di bawah, dihubungkan oleh saluran biru yang pendek. Sebuah jalan hitam tipis melintasinya, di samping kota berwarna kuning dan sebuah bintang merah.\""
+  "#| fig-alt: \"Twelve small satellite pictures in two rows. In the first, a thin dark line crosses the green land between two bays. In the next ones, it becomes pale and yellow and wider. From the fifth on, a broad dark canal with white banks joins the two bays, and later a white bridge crosses it. In the tenth, the water in the canal is bright yellow-green.\"": "#| fig-alt: \"Dua belas citra satelit kecil dalam dua baris. Di citra pertama, garis tipis yang gelap melintasi daratan hijau di antara dua teluk. Di citra berikutnya, garis itu menjadi pucat dan kuning serta lebih lebar. Sejak citra kelima, kanal gelap yang lebar dengan tepi putih menghubungkan kedua teluk, dan kemudian sebuah jembatan putih melintasinya. Di citra kesepuluh, air di kanal berwarna kuning kehijauan terang.\""
+  "#| fig-alt: \"Lake Toba, divided into 24 rays from one point, the canal of Pangururan. Every second ray shows the old printed map with its blue water, brown hills and names, and the others show the dark lake and green land of the satellite image. The shore continues from ray to ray without a break.\"": "#| fig-alt: \"Danau Toba, dibagi menjadi 24 juring dari satu titik, yaitu kanal Pangururan. Setiap juring kedua menampilkan peta cetak lama dengan airnya yang biru, perbukitan cokelat, dan nama-nama, dan juring lainnya menampilkan danau yang gelap dan daratan hijau dari citra satelit. Garis pantainya bersambung dari juring ke juring tanpa terputus.\""
+  "# The two lakes must cover each other": "# Kedua danau harus saling menutupi"
+cells:
+  - n: 0
+    en: "eaa85aa627e3"
+    id: |-
+      ---
+      title: "Bab 14: Membandingkan peta lama dan citra satelit"
+      glance:
+        story: "Bagian V, Dulu dan kini. Bab 13 membahas tahun rata-rata. Bab ini membandingkan tempat yang sama pada waktu yang berbeda, dan mencari perubahannya"
+        build: "Sebuah peta lama Angkatan Darat dengan posisinya di Bumi; danaunya digambar di atas danau saat ini; citra satelit selama satu tahun di satu lembar; peta tahun penebangan pohon; dan dua belas citra sebuah kanal yang dilebarkan"
+        needs: "Bab 0, untuk environment-nya, dan bagian 5 dari Bab 1, untuk baris yang berjalan di semua shell. Bab 8 menjelaskan kueri SQL pada raster"
+        time: "Perintah-perintahnya memerlukan sekitar empat menit saat diuji, termasuk unduhan sebesar sekitar 150 MB, atau jauh lebih sedikit dengan salinan di dalam folder. Ruang kosong sekitar 300 MB"
+        level: "Menengah; paruh kedua bagian 1, dan bagian 3, berisi kueri yang lebih panjang"
+      ---
+  - n: 1
+    en: "64c1c6add77d"
+    id: |-
+      # Bab 14: Membandingkan peta lama dan citra satelit
+
+      Bab ini membandingkan tempat yang sama pada dua waktu, dan mencari perbedaannya.
+
+      Ada tiga masalah yang umum. Posisi kedua gambar mungkin tidak sama. Sesuatu mungkin menutupi tanah, dan di Indonesia ini hampir selalu awan. Atau perbedaannya memang ada, tetapi berasal dari musim dan bukan perubahan yang menetap.
+
+      Tempatnya Danau Toba lagi, seperti di Bab 0. Ada peta lama danau ini buatan Angkatan Darat Amerika Serikat, dan ada satelit yang memotretnya setiap beberapa hari. Bab ini memakai keduanya.
+  - n: 2
+    en: "7958b0d268b1"
+    id: |-
+      **Tujuan pembelajaran.** Di akhir bab ini Anda akan mampu:
+
+      - memberikan posisi di Bumi kepada sebuah peta lama, dan menguji seberapa akurat posisi itu;
+      - membandingkan garis pantai di kertas dengan garis pantai saat ini, dalam meter;
+      - mencari di arsip citra satelit dengan satu baris;
+      - menampilkan banyak citra di satu lembar, tanpa mengunduhnya;
+      - membuat peta tanpa awan dari banyak hari yang berawan;
+      - menemukan tahun terjadinya sebuah perubahan;
+      - menampilkan dua waktu dalam satu gambar.
+  - n: 3
+    en: "9c27aef24da3"
+    id: |-
+      **Sebelum menjalankan** bab ini, kerjakan bagian 1 dari [Bab 0](00-one-command-one-file.ipynb) dan bagian 5 dari [Bab 1](01-other-side-of-the-earth.ipynb). Di terminal, buat folder kosong yang baru, lalu salin ke dalamnya file-file dari [`sample-data/ch14`](https://github.com/osgeoid/gdal-oneliners/tree/main/sample-data/ch14). Di notebook ini, sel berikut yang melakukannya.
+  - n: 5
+    en: "5915be5bdb93"
+    id: |-
+      ## Pemanasan
+
+      Ada dua file di dalam folder. `toba_map.jpg` adalah hasil pindai peta lama. `today.tif` adalah danaunya dalam warna alami, dari citra satelit tahun 2026. Potong tempat yang sama dari keduanya, yaitu kota Pangururan:
+  - n: 9
+    en: "5ba5c7ead257"
+    id: |-
+      **Periksa sebelum lanjut.** Temukan Pangururan di keduanya, dan teluk di utaranya. Apakah daratannya sama? Bandingkan garis pantainya.
+
+      Lalu lihat kedua perintahnya. Yang pertama memotong dengan **kolom dan baris** sebuah gambar (`--window`), dan yang kedua dengan **meter** di Bumi (`--bbox`). Bagi GDAL, hasil pindai peta lama itu hanya sebuah gambar, karena filenya tidak memiliki koordinat. Jendela di perintah pertama ditemukan dengan mencoba-coba.
+
+      Jadi, GDAL tidak memiliki informasi bahwa keduanya menampilkan tempat yang sama. Menambahkan informasi ini adalah tugas pertama.
+  - n: 10
+    en: "9ec58f65a791"
+    id: |-
+      ## 1. Memberikan posisi kepada peta lama
+
+      Petanya adalah *Indonesia 1:250,000* dari U. S. Army Map Service, digabung dari dua lembar, dari Wikimedia Commons (ledger L117). Di sana tidak ada tanggalnya. Peta ini menulis *Tandjung*, ejaan yang dipakai sebelum 1972, dan katalog sebuah perpustakaan di Hawaii tampaknya memiliki edisi pertama kedua lembar ini dari 1954 dan 1955 (ledger L131). Jadi, bab ini menyebutnya "peta lama", dan menganggapnya berasal dari 1950-an.
+
+      Di Bab 0, Anda memberikan posisi kepada sepotong kecil peta ini, dengan empat titik. Grid hitam di kertas memiliki garis setiap 10 km, dan di perpotongan dua garis, koordinatnya diketahui. Seluruh peta memiliki 140 perpotongan seperti itu. `crossings.csv` berisi 137 di antaranya:
+  - n: 12
+    en: "f17e7682b7f8"
+    id: |-
+      `column` dan `line` adalah letaknya di gambar. `x` dan `y` adalah letaknya di Bumi, dalam koordinat peta itu (`EPSG:3001`). Sebuah skrip kecil menemukan perpotongannya. Anda juga dapat menandainya secara manual di QGIS, dalam waktu sekitar satu sore. (Untuk tiga lainnya, hasil skripnya tidak pasti, sehingga tidak dimasukkan ke dalam file.)
+
+      Berikan semuanya kepada gambar itu, lalu transformasikan ke koordinat saat ini:
+  - n: 14
+    en: "d31fa01075d5"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `convert` | membuat GeoTIFF. Format ini dapat menyimpan titik kontrol, dan JPEG tidak |
+      | `--gcp "@crossings.csv"` | membaca titik kontrol tanah dari file dengan kolom `column`, `line`, `x`, dan `y`. Tanpa `@`, Anda menuliskannya satu per satu. Tanda kutipnya untuk PowerShell, karena di sana `@` memiliki arti khusus |
+      | `-tps` | sebuah *thin plate spline*: peta dilengkungkan dengan halus, sehingga setiap titik kontrol tepat berada di tempatnya. Tanpa ini, `gdalwarp` memakai satu rumus untuk seluruh peta |
+      | `-t_srs EPSG:32647` | dari datum Batavia milik peta itu ke WGS 84, dalam meter |
+
+      ### Seberapa akurat posisinya?
+
+      Pertanyaan ini sering dilupakan. `gdalwarp` tidak memberikan pesan galat ketika titiknya salah. Perintah itu mentransformasikan gambar dengan titik yang salah dengan cara yang sama seperti dengan titik yang benar.
+
+      Pengujian yang adil tidak memakai semua titik untuk transformasinya. Cocokkan petanya hanya dengan setiap perpotongan kedua, lalu periksa di mana perpotongan **lainnya** ditempatkan. SpatiaLite memiliki dua fungsi untuk ini, `gcp_compute` dan `gcp_transform`. Kuerinya panjang, tetapi menguji empat metode sekaligus:
+  - n: 16
+    en: "8f8425d87146"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `gcp_compute(a,b,k)` | mengambil semua pasangan titik dan menghitung satu transformasi. `k` adalah metodenya: 1 berarti datar (geser, putar, regang), 2 dan 3 semakin melengkungkan peta, dan 0 adalah *thin plate spline*, yang di sini disebut "rubber" |
+      | `gcp_transform(a,m)` | menerapkan transformasi `m` pada satu titik |
+      | `id-2*(id/2)` | adalah 0 untuk angka genap dan 1 untuk angka ganjil, karena bilangan bulat yang dibagi 2 kehilangan sisanya. Tanda yang biasa untuk ini memiliki arti lain di jendela perintah Windows |
+      | `used_m`, `kept_back_m` | galat yang khas dalam meter, di titik yang dipakai untuk transformasi, dan di titik yang tidak dipakai |
+
+      Bandingkan kedua kolomnya. *Thin plate spline* memiliki galat 0 di titiknya sendiri, karena metode ini menempatkannya dengan tepat. Jadi, angka ini tidak menunjukkan apa pun tentang akurasinya. Di titik yang disisihkan, galatnya 32 m, dan ini tetap yang terbaik dari keempatnya. Satu titik gambar hasil pindai selebar 37 m.
+
+      Jadi, posisi peta ini akurat sampai sekitar satu titik gambar, setidaknya pada gridnya sendiri. Lalu apa yang salah dengan transformasi datar? Gambar galatnya, diperbesar 80 kali:
+  - n: 19
+    en: "031d3145295a"
+    id: |-
+      Ujung tebal setiap bentuk merah berada di tempat perpotongan yang sebenarnya, dan ujung runcingnya menunjuk ke tempat hasil transformasi datar. Setiap bentuk adalah *convex hull* dari sebuah lingkaran dan sebuah titik (`st_convexhull`).
+
+      **Periksa sebelum lanjut.** Jika galat ini acak, bentuk-bentuk itu akan menunjuk ke segala arah. Kenyataannya tidak. Yang berdekatan sebagian besar menunjuk ke arah yang sama, dan arahnya berubah perlahan di seluruh peta. Jadi, kertasnya melengkung dengan halus. Penyebab yang mungkin adalah umurnya, lipatannya, alat pindainya, atau penggabungan kedua lembarnya. Inilah sebabnya *thin plate spline* berhasil di sini. Metode ini dapat mengoreksi galat yang berubah perlahan. Galat yang acak tidak dapat dikoreksinya.
+  - n: 20
+    en: "85f0915229d2"
+    id: |-
+      ## 2. Apakah garis pantainya di tempat yang benar?
+
+      Sekarang petanya akurat pada gridnya sendiri. Namun, apakah **daratan** di peta itu berada di tempat yang benar? Gridnya dicetak oleh mesin. Garis pantainya diukur oleh manusia.
+
+      Pengujiannya memerlukan satu objek yang ada di kedua data, dan sebuah danau cocok untuk ini. Di peta, danau berwarna biru. Di model ketinggian, danau itu datar. Mula-mula tempatkan keduanya pada sel yang sama, selebar 40 m:
+  - n: 22
+    en: "9156d668bfa9"
+    id: |-
+      Reliefnya adalah model Copernicus lagi (ledger L80). Di bagian ini, "kini" berarti tahun 2010 sampai 2014, karena satelitnya mengukur daratan pada tahun-tahun itu. **Tanpa koneksi,** pakai `offline_relief.tif` sebagai `relief.tif`.
+
+      Temukan danau yang lama dan danau yang baru, lalu buat poligonnya:
+  - n: 24
+    en: "dfcd7fe155fc"
+    id: |-
+      | Baris | Fungsinya |
+      |---|---|
+      | 1 | sebuah sel dianggap biru jika birunya (band 3) jelas lebih tinggi daripada merahnya (band 1), dan tidak lebih rendah daripada hijaunya (band 2). `sieve` menghapus bintik-bintik kecil |
+      | 2 | di model ini, danaunya datar, pada ketinggian 901 m |
+      | 3 | huruf dan garis grid dicetak di atas airnya, dan memotongnya menjadi beberapa bagian. Setiap bagian diperbesar 200 m, bagian-bagian itu digabung, lalu hasilnya diperkecil 200 m lagi. Dengan begitu sebagian besar garis hilang, dan garis pantainya kembali ke tempat semula |
+      | 4 dan 5 | kedua danau dalam satu layer, yang lama dengan `code` 1 dan yang baru dengan `code` 2. Hanya danau yang lebih luas dari 1.000 km2 yang dipertahankan |
+
+      Gambar keduanya bertumpuk. `gdal_rasterize -add` **menjumlahkan** kodenya: 1 adalah air hanya di peta lama, 2 adalah air hanya di data baru, dan 3 adalah air di keduanya:
+  - n: 27
+    en: "a77c60b983b0"
+    id: |-
+      **Periksa sebelum lanjut.** Biru pucat adalah air di peta lama dan di model ketinggian. Merah adalah air hanya di peta **lama**, dan biru tua adalah air hanya di data **baru**. Jalur merah dan birunya begitu tipis sehingga sulit ditemukan.
+
+      Titik-titik biru tua di tengah perairan bukan pulau yang hilang. Itu bagian dari kata *Danau Toba*, karena 200 m tidak cukup untuknya. Lihat juga Pangururan, di tempat tersempit di barat Samosir. Sebuah jalur merah menghubungkan kedua bagian danau di sana. Apakah ada air di peta lama? Bagian 6 menjawab pertanyaan ini.
+
+      Dalam angka, berapa bagian garis pantai lama yang terletak dalam jarak 50, 100, 200, dan 400 m dari yang baru?
+  - n: 29
+    en: "c7af3b15a4ee"
+    id: |-
+      Tiga perempat garis pantai lama terletak dalam jarak 100 m dari yang baru. Di kertas, 100 m adalah **0,4 milimeter**. Angka ini mencakup semua galat dari semua langkah: pengukuran, penggambaran, pencetakan, kertas, pemindaian, 137 titik itu, dan perubahan dari satu datum ke datum lain. Ini peta yang akurat.
+
+      Di mana warna merahnya? Sebagian besar di pantai yang datar, yang daratannya miring sangat landai ke dalam air: di sepanjang barat laut Samosir, dan di sekitar Porsea di tenggara. Di sana, jika permukaan danau turun satu meter, jalur yang lebar menjadi kering, cukup lebar untuk tampak di peta. Danau ini memang turun. Sebuah penelitian tentang tinggi muka airnya memberikan 905,2 m sebagai rata-rata tahun 1957 sampai 1983, dan 904,1 m untuk 1984 sampai 2020 (ledger L132). Ini tidak membuktikan bahwa itulah penyebab jalur merah. Namun, tempat dan arah perubahannya sesuai.
+  - n: 30
+    en: "6576a982fe52"
+    id: |-
+      ## 3. Berapa banyak citra dengan sedikit awan?
+
+      Data berikutnya adalah citra satelit. Satelit Sentinel-2 memotret daratan Bumi berulang-ulang, dengan sel 10 m, dan semua orang boleh memakai citranya (ledger L95). Bagian yang sulit adalah memilih citra yang tepat.
+
+      Ada sebuah arsip dengan fungsi pencarian di internet. Jawabannya adalah daftar citra dalam GeoJSON. Jadi, bagi `ogr2ogr`, daftar itu adalah tabel seperti tabel lainnya:
+  - n: 32
+    en: "b5d2253202f6"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `https://earth-search.../search?` | pencarian di arsip itu. `bbox` adalah kotak kecil dalam derajat, dan `datetime` berisi hari pertama dan terakhir. Semua citra yang menyentuh kotak itu ada dalam jawabannya. Kotaknya terletak di tengah satu tile satelit, sehingga ada satu citra untuk setiap hari ketika satelitnya lewat |
+      | `FLATTEN_NESTED_ATTRIBUTES` | jawabannya berisi daftar di dalam daftar. Opsi ini mengubahnya menjadi kolom, dengan titik di dalam namanya |
+      | `[eo:cloud_cover]` | awan dalam persen, untuk seluruh citra selebar 110 km. Nama dengan titik dua atau titik memerlukan kurung siku |
+      | `replace(...)` | folder citranya. Semua filenya ada di sana: `TCI.tif` berisi warna alami, `B08.tif` inframerah dekat, dan seterusnya |
+      | `where ...` | mencegah kesalahan yang dijelaskan di bawah |
+
+      **Tanpa koneksi,** pakai `offline_visits.csv` sebagai `visits.csv`.
+
+      **Perubahan pada angkanya.** Pada 25 Januari 2022, arti angka di file-file ini berubah. Sejak pengolahan dengan nomor 04.00, 1.000 ditambahkan ke setiap nilai (ledger L133). Arsip ini mengurangkan lagi 1.000 itu, tetapi tidak di semua filenya. Jika Anda membandingkan citra tahun 2021 dengan citra tahun 2022, Anda mungkin menemukan perubahan yang hanya berasal dari pengolahannya. `where` itu mempertahankan citra yang lebih lama, dan citra yang keterangannya menyatakan bahwa 1.000 itu telah dikurangkan.
+
+      Contohnya: di citra 20 Februari 2022, salah satu yang paling cerah pada tahun itu, perairan danau bernilai 1.118 di `B12`. Pada 28 Agustus 2026, nilainya 123.
+
+      Ada 81 citra dalam 335 hari, jadi satu setiap empat hari. Hampir setengahnya memiliki awan lebih dari 80 persen. Dan **tidak satu pun** kurang dari 10.
+
+      Langkah berikutnya menampilkan semuanya dalam satu gambar. Hanya dua baris yang diperlukan:
+  - n: 35
+    en: "beae604668e1"
+    id: |-
+      Setiap kolom adalah satu bulan tahun 2026, dari Januari sampai tanggal satu Desember. Di dalam kolom, harinya berurutan ke bawah. Setiap persegi kecil menampilkan daerah 20 km yang sama, dengan lengan barat danau.
+
+      **Periksa sebelum lanjut.** Hitung persegi yang menampilkan seluruh daratannya. Ada sekitar sepuluh. Inilah jumlah citra yang cerah dalam satu tahun di tempat ini. Citra satelit yang cerah dari tempat seperti ini dipilih dari banyak citra yang berawan.
+
+      Bagaimana cara kerjanya? Di sini dipakai dua metode yang juga berguna untuk banyak pekerjaan lain:
+
+      | Metode | Artinya |
+      |---|---|
+      | `vrt://FILE?...` | nama file dapat berisi **instruksi**. `projwin` memotong sebuah jendela, `outsize` menjadikannya 100 kali 100 sel, dan `a_ullr` memberikan posisi hasilnya. Di sini, posisinya adalah sebuah tempat di lembar kosong. Citranya sendiri tetap di server, dan GDAL hanya membaca bagian yang diperlukan |
+      | `GTI:sheet.gpkg` | tabel dengan kolom `location` dan sebuah kotak untuk setiap baris adalah **satu raster** bagi GDAL (*tile index*). File sebuah baris dibuka ketika tempatnya digambar |
+
+      Jadi, satu kueri menulis 81 nama dengan instruksi dan 81 tempat, dan `select` menggambar lembarnya, dalam merah, hijau, dan biru. Filenya adalah JPEG, karena foto jauh lebih kecil dalam format ini. JPEG tidak memiliki transparansi, sehingga tempat kosongnya hitam. Bagian terakhir baris itu, `GDAL_DISABLE_READDIR_ON_OPEN`, mencegah GDAL mencari file lain di samping setiap citra. Di sini, hal itu menghemat banyak waktu.
+  - n: 36
+    en: "e804bb48d87a"
+    id: |-
+      ## 4. Peta tanpa awan
+
+      Tidak ada hari yang sepenuhnya cerah. Namun, hampir setiap **sel** cerah pada suatu hari. Jadi, jangan mencari citra yang terbaik. Ambil sembilan citra terbaik, hapus awan di masing-masing citra, lalu hitung median dari nilai yang cerah untuk setiap sel.
+
+      Sebagai pengganti warna alami, bagian ini memakai dua band yang berisi lebih banyak informasi tentang tumbuhan. Daun memantulkan banyak cahaya inframerah dekat (`B08`) dan sedikit inframerah gelombang pendek (`B12`). Untuk tanah terbuka atau bekas terbakar, keadaannya terbalik. Kedua band itu bersama-sama menghasilkan ***normalized burn ratio***. Indeks ini dibuat untuk kebakaran, dan juga menunjukkan panen (ledger L134): `(B08 - B12) / (B08 + B12)`. Di sini nilainya dikalikan 100. Di bentang alam ini, hutan yang rapat bernilai sekitar 60, dan tanah terbuka 15 atau kurang.
+
+      File ketiga, `SCL`, berisi sebuah kelas untuk setiap sel. 4 sampai 7 adalah tumbuhan, tanah terbuka, air, dan "tidak terklasifikasi". Bayangan dan awan memiliki nomor lain (ledger L133).
+  - n: 38
+    en: "9529fc4be4a5"
+    id: |-
+      Tiga daftar dengan masing-masing sembilan nama, dan tiga tumpukan: sembilan hari menjadi sembilan band. `"@nir.csv"` berarti nama-nama filenya ada di dalam file ini, satu nama per baris. Sekarang dua baris yang menghapus awan:
+  - n: 40
+    en: "a18dabc052d2"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `-i N= -i S= -i C=` | tiga file dengan masing-masing sembilan band. `calc` mengambil band pertama dari ketiganya, lalu yang kedua, dan seterusnya. Jadi, ini satu baris untuk sembilan hari |
+      | `... : -128` dengan `--nodata -128` | awan menjadi "tanpa data" |
+      | `--dialect builtin --calc median` | nilai yang berada di tengah dari sembilan hari itu. Sel tanpa data tidak dihitung |
+      | `--flatten` | dari sembilan band menjadi satu |
+
+      Mengapa median, dan bukan rata-rata? Karena ada awan yang tidak tercakup oleh mask-nya. Satu nilai yang salah di antara tujuh sangat mengubah rata-rata, dan hanya sedikit mengubah median.
+
+      **Tanpa koneksi,** pakai `offline_days.tif` sebagai `days.tif`, dan mulai dengan baris kedua dari dua baris ini.
+
+      Tampilkan kesembilan hari di samping hasilnya. Ini metode dari bagian 3 lagi, dengan file lokal:
+  - n: 43
+    en: "138f9aef1983"
+    id: |-
+      **Periksa sebelum lanjut.** Ada sembilan peta dengan lubang, dan satu peta tanpa lubang. Hijau tua adalah hutan yang rapat, kuning lebih jarang, dan cokelat adalah tanah terbuka. Di tepi bawah, ada jalur-jalur cokelat yang sejajar di antara warna hijau. Bagian 5 menjelaskannya.
+
+      (Warna di danau tidak memiliki arti. Air memantulkan begitu sedikit cahaya di kedua band sehingga rasionya hanya derau.)
+  - n: 44
+    en: "58322e769b1e"
+    id: |-
+      ## 5. Apa yang berubah, dan sejak kapan?
+
+      `years.tif` adalah hasil dari metode yang sama, sembilan kali. File ini memiliki sembilan band, satu untuk setiap tahun dari 2018 sampai 2026, dan masing-masing adalah median dari sel yang cerah pada 15 hari paling cerah di tahunnya. Daerahnya lebih luas, dengan perbukitan di barat danau. Pembuatannya memerlukan waktu lama, jadi filenya sudah ada di dalam folder.
+
+      Ketika pohon ditebang, nilainya turun dari satu tahun ke tahun berikutnya, di sini biasanya dari 60 ke 20. Jadi, kurangkan setiap tahun dari tahun sebelumnya. Dengan dua tumpukan yang bergeser satu band, ini cukup satu baris:
+  - n: 46
+    en: "de7df00fb4b4"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `(A>35) ? A-B : 0` | sebuah sel hanya dipakai jika sebelumnya hijau. `drop.tif` memiliki delapan band, dari "2018 ke 2019" sampai "2025 ke 2026" |
+      | `max` | penurunan **terbesar** dari kedelapannya |
+      | `argmax` | **nomor band** dengan penurunan terbesar. Jadi, inilah tahunnya: band 1 berarti 2019 |
+      | `M>=20` | batas untuk penurunan yang jelas, dipilih untuk bab ini. Coba yang lain |
+      | `L<2` | bukan di danau, yang ada di `both.tif` dari bagian 2 |
+
+      `max` memberikan besarnya perubahan, dan `argmax` memberikan waktunya. Keduanya dapat dipakai untuk semua data dengan satu band untuk setiap waktu: bulan terbasah, jam terpanas, tahun dengan harga tertinggi.
+
+      Sekarang petanya. Tahun-tahunnya diberi warna, dan daratan yang tidak berubah tetap abu-abu, dengan nilai tahun terakhir:
+  - n: 50
+    en: "77cb2fcc2515"
+    id: |-
+      Batang-batang ini adalah legendanya, dan tingginya adalah luasnya. Dari kiri: 2019 biru tua, lalu biru muda, biru kehijauan, hijau pucat, kuning, jingga (2024), cokelat (2025), dan merah tua untuk 2026. Hal yang sama dalam hektare:
+  - n: 52
+    en: "c5206095b127"
+    id: |-
+      **Periksa sebelum lanjut.** Ada tiga pola yang berbeda dalam gambar ini.
+
+      1. **Jalur-jalur sempit.** Jalur ini terletak di sepanjang lembah, berdampingan, dan sebagian berubah setiap tahun. Pola yang teratur seperti ini adalah hasil pekerjaan manusia. Perbukitan ini ditanami eukaliptus untuk bubur kertas (ledger L135), dan jalur-jalurnya tampak seperti panennya. Setelah beberapa tahun, pohonnya tinggi lagi, dan dapat ditebang lagi. Jadi, sebuah jalur di sini tidak berarti hutan alam telah hilang. Keadaannya lebih mirip dengan panen di ladang.
+      2. **Daerah jingga** tahun 2024, di samping jalur-jalur itu. Luasnya sekitar 2.000 hektare dalam satu bagian, dan pohonnya hilang dalam satu tahun, dengan garis-garis halus yang sama di antaranya. Di sini pernah terjadi kehilangan sebelumnya, sebagian besar antara 2007 dan 2012 (ledger L137), dan pohonnya telah tumbuh lagi. Data satelit tidak menunjukkan apa yang dilakukan di sana pada 2024, dan untuk bab ini tidak ditemukan sumber tentang hal itu.
+      3. **Bintik-bintik cokelat** tahun 2025, di sekitar danau dan di Samosir. Bintik ini kecil, jumlahnya ribuan, dan tidak berpola. Pada Juli 2025, terjadi kebakaran di perbukitan kering di sini, dua di antaranya seluas 40 dan 50 hektare (ledger L136). Namun, mungkin tidak semua bintik ini terbakar. Penyebab yang lebih mungkin adalah cuaca kering. Dari 15 hari cerah tahun 2025, 10 di antaranya antara Juni dan Oktober. Di tahun-tahun lain, jumlahnya 4 sampai 8. Median sebuah tahun hanyalah median dari **hari-hari cerahnya**.
+
+      Baris yang sama menemukan ketiganya, dan tidak dapat membedakannya. Baris itu menunjukkan **bahwa** nilainya turun, dan **kapan**. Untuk penyebabnya, Anda memerlukan sumber lain.
+
+      Apakah setidaknya tahunnya benar? Sebuah kelompok peneliti di University of Maryland memetakan hilangnya pohon untuk seluruh dunia, dengan satelit lain (ledger L137). Peta mereka hanya mencatat kehilangan **pertama** di setiap tempat sejak 2001. Untuk 82 persen sel tahun 2019 sampai 2024 di bab ini, kehilangan itu terjadi sebelum 2019, jadi pohon di sana pernah hilang sebelumnya. Ini biasa untuk perkebunan. Di tempat kedua peta memiliki kehilangan antara 2019 dan 2024, tahunnya sama di 63 persen sel, dan berselisih tidak lebih dari satu tahun di 88 persen.
+  - n: 53
+    en: "e51660c7e293"
+    id: |-
+      ## 6. Sebuah kanal dilebarkan
+
+      Di bagian 2, ada jalur merah di Pangururan. Potong tempat ini dari peta lama, dan perbesar delapan kali:
+  - n: 56
+    en: "e58e76a702b8"
+    id: |-
+      **Periksa sebelum lanjut.** Di bawah jalan hitam yang tipis, ada saluran biru dari satu teluk ke teluk yang lain. Itu sebuah kanal, Tano Ponggol. Kanal ini digali pada awal abad ke-20, melalui jalur daratan sempit yang menghubungkan Samosir dengan daratan utama Sumatra. Jadi, Samosir adalah pulau karena kanal ini.
+
+      Di peta, lebar kanalnya lebih dari 200 m. Kenyataannya, lebarnya 25 sampai 30 m, yang di sini menjadi sepersepuluh milimeter, terlalu tipis untuk dicetak dengan warna biru. Sebuah peta menunjukkan **bahwa** suatu objek ada. Lebar yang sebenarnya sering tidak ditunjukkannya.
+
+      Dalamnya kanal ini juga hanya 3 m. Sejak akhir 2017, pemerintah melebarkan dan memperdalamnya, untuk kapal (ledger L138). Apakah pekerjaan ini terlihat di citra satelit?
+
+      `days.csv` berisi 12 hari tanpa awan di atas kanal. Jendelanya hanya selebar 1,2 km. Lembarnya dibuat dengan cara yang sama seperti di bagian 3:
+  - n: 59
+    en: "7491df129d82"
+    id: |-
+      **Periksa sebelum lanjut.** Gambar-gambar ini berurutan menurut waktu. Baris atas, dari kiri: Januari dan Juni 2018, Mei 2019, Februari dan Juni 2020, Mei 2021. Baris bawah: Juni 2022, Mei 2023, September 2024, Juli dan Desember 2025, Mei 2026.
+
+      Mula-mula ada garis yang tipis. Lalu tanahnya terbuka, dengan kolam kuning di dalamnya. Kemudian ada air dari teluk ke teluk, dan tepinya putih dan lurus. Pada 2022, sebuah jalan yang melingkar muncul di samping kanal, dan kemudian jembatan baru. Pada Juli 2025, seluruh kanal berwarna kuning kehijauan. Pada bulan yang sama, banyak ikan mati di danau dekat Pangururan, dan warna airnya telah berubah (ledger L139).
+
+      Luas airnya juga dapat diukur. Air hampir hitam di inframerah dekat. Ambil sebuah kotak 500 m di tengah kanal, letakkan ke-12 kotak berdampingan, lalu hitung sel yang gelap di masing-masing kotak:
+  - n: 61
+    en: "7ef57b7f7234"
+    id: |-
+      Tabel `strip.gpkg` dipakai dengan dua cara. Bagi `calc`, tabel itu adalah raster dengan 12 gambar di dalamnya (`GTI:`), dan bagi `zonal-stats`, layer dengan 12 kotak, dan masing-masing memiliki tanggal.
+
+      Pada Januari 2018, hampir tidak ada air. Kanal yang lama sempit, dengan tumbuhan di kedua sisinya, dan hampir tidak ada sel 10 m yang hanya berisi air. Pada Februari 2020, sebagian besar airnya sudah ada. Pada hari-hari berikutnya, kotak itu berisi antara 2,5 dan 3,6 hektare air, dan kapal dapat berlayar mengelilingi Samosir lagi.
+
+      **Tanpa koneksi,** pakai `offline_strip.tif` sebagai pengganti `GTI:strip.gpkg` di baris kedua.
+  - n: 62
+    en: "0a512a1961e2"
+    id: |-
+      ## 7. Peta lama dan citra baru dalam satu gambar
+
+      Di awal bab ini, peta lama dan citra satelit tidak dapat ditempatkan bertumpuk. Sekarang mudah, karena `old.tif` dan `today.tif` memiliki sel yang sama. Bagaimana satu gambar dapat menampilkan keduanya?
+
+      Salah satunya dapat dibuat setengah transparan. Namun, keduanya lalu tidak jelas. Cara lain adalah membagi gambar menjadi bagian-bagian yang menampilkan peta lama dan citra satelit secara bergantian:
+  - n: 65
+    en: "57642511b73d"
+    id: |-
+      | Bagian | Fungsinya |
+      |---|---|
+      | `_CENTER_X_`, `_CENTER_Y_` | di `calc`, koordinat titik tengah setiap sel |
+      | `atan2(...)` | arah dari kanal ke sel ini |
+      | `sin(12*...)>0` | benar dan salah bergantian, masing-masing 12 kali, sekali mengelilingi lingkaran |
+      | `40+B*1.5` | membuat citra satelit yang gelap menjadi lebih terang |
+
+      **Periksa sebelum lanjut.** Ikuti garis pantai dari juring ke juring. Garisnya hampir bersambung. Keduanya mungkin berselisih sekitar tujuh puluh tahun, dan dibuat oleh orang lain, dengan mesin lain dan datum lain. Garis pantainya sama.
+
+      Semua juring bertemu di kanal. Inilah tempat garis pantainya benar-benar berubah.
+  - n: 66
+    en: "7993c31d48a1"
+    id: |-
+      ## Coba sendiri
+
+      - **Tempat Anda sendiri.** Dalam pencarian di bagian 3, ganti `bbox` dengan kota Anda, dalam derajat, lalu ganti `projwin` dengan jendela di dekatnya, dalam meter. Berapa hari cerah yang Anda temukan? (Jika kotak Anda terletak di dua tile, saring salah satunya: nama tile ada di dalam `id` sebuah citra.)
+      - **Tanpa mask.** Di bagian 4, hilangkan syaratnya: `--calc "100*(N-S)/(N+S)" --nodata none`. Buat mediannya lagi. Di mana sisa-sisa awannya?
+      - **Batas lain.** Di bagian 5, tulis `M>=30`, lalu `M>=10`. Pola mana dari ketiganya yang hilang lebih dulu, dan mana yang tetap ada?
+      - **Arah sebaliknya.** Di mana nilainya **naik** paling banyak, dan kapan? Di baris `drop.tif`, pakai `(B>35) ? B-A : 0`.
+      - **Cincin.** Di bagian 7, pakai cincin sebagai pengganti juring: `sin(sqrt((_CENTER_X_-465700)^2+(_CENTER_Y_-288700)^2)/1200)>0`.
+      - **Empat titik.** Simpan hanya empat perpotongan yang terdekat dengan sudut-sudut peta di file `four.csv`, pakai untuk `map4.tif` yang baru, lalu transformasikan tanpa `-tps`. Sekarang seberapa besar galat garis pantainya?
+  - n: 67
+    en: "b060bcc3c891"
+    id: |-
+      ## Checkpoint
+
+      Sel di bawah berhenti dengan pesan galat jika hasilnya tidak sesuai dengan yang diharapkan bab ini.
+  - n: 69
+    en: "65d129236596"
+    id: |-
+      ## Pemecahan masalah
+
+      | Gejala | Penyebab | Solusi |
+      |---|---|---|
+      | Petanya sangat terdistorsi | Titik kontrol yang salah, sering karena `x` dan `y` tertukar | Gambar galatnya seperti di bagian 1. Titik yang salah memiliki bentuk yang jauh lebih panjang daripada tetangganya |
+      | Pencariannya menghasilkan tabel kosong | `bbox` adalah barat, selatan, timur, utara, dalam derajat; atau tanggalnya dalam bentuk lain | Buka alamatnya di peramban, lalu baca jawabannya |
+      | Semuanya berubah sekaligus antara 2021 dan 2022 | Angka 1.000 dari bagian 3 | `where` dari bagian 3 |
+      | `gdal raster stack` sangat lambat | GDAL mula-mula membaca daftar isi folder setiap citra | `--config GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR` |
+      | Peta tanpa awan memiliki lubang | Sel-sel ini tidak memiliki hari yang cerah | Ambil lebih banyak hari: `limit 15` |
+      | Sebuah lembar kosong, atau hanya berisi satu gambar | Kotak di tabel tidak berada di tempat yang ditentukan `a_ullr` untuk gambarnya | Keduanya memerlukan empat angka yang sama |
+      | `zonal-stats` tidak selesai | Namanya berakhir dengan `.gti.gpkg`, sehingga GDAL membaca kotak-kotaknya sebagai raster | Pakai `.gpkg` biasa, dan tulis `GTI:` hanya di tempat Anda memerlukan rasternya |
+  - n: 70
+    en: "111b55b0f9dd"
+    id: |-
+      ## Selanjutnya
+
+      Bab ini menunjukkan di mana dan kapan daratannya berubah. Namun, peta perubahan tidak berisi informasi tentang manusia. [Bab 15: Waktu berjalan ke tempat aman saat tsunami](15-tsunami-walking-times.ipynb) menggabungkan ketinggian, jarak, dan manusia untuk menjawab satu pertanyaan, lalu menguji jawabannya.
+
+      *Peta lama: U. S. Army Map Service, di domain publik, digabung oleh pengguna Geoethno, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_Lake_Toba.jpg). Citra satelit: memuat data Copernicus Sentinel 2018 sampai 2026 yang telah diubah, dari [Sentinel-2 COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/) di AWS, ditemukan dengan Earth Search dari Element 84. Relief: Copernicus DEM GLO-30, produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.*
