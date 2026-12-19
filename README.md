@@ -1,5 +1,10 @@
 # One Line, One Map
 
+<!-- working-repo -->
+> This is the working repository. The published version is rendered at <https://osgeo.id/gdal-oneliners/en/> from the
+> source at <https://github.com/osgeoid/gdal-oneliners>, where issues and pull requests go.
+<!-- /working-repo -->
+
 A tutorial by [OSGeo Indonesia](https://osgeo.id/) that makes maps with **GDAL and OGR from the command line**, for raster
 and vector data. Each chapter starts from a question, answers it with one line where GDAL allows it and a few where it does
 not, and then uses the same method for other questions and other data. The axes of the maps are not only longitude and

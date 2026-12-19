@@ -1,5 +1,10 @@
 # Satu Baris, Satu Peta
 
+<!-- working-repo -->
+> Ini adalah repositori kerja. Versi terbitnya dirender di <https://osgeo.id/gdal-oneliners/id/> dari sumber di
+> <https://github.com/osgeoid/gdal-oneliners>, tempat issue dan pull request diajukan.
+<!-- /working-repo -->
+
 Tutorial dari [OSGeo Indonesia](https://osgeo.id/) yang membuat peta dengan **GDAL dan OGR dari baris perintah**, untuk data
 raster dan vektor. Setiap bab dimulai dengan sebuah pertanyaan, menjawabnya dengan satu baris jika GDAL memungkinkan dan
 beberapa baris jika tidak, lalu memakai cara yang sama untuk pertanyaan dan data lain. Sumbu petanya bukan hanya bujur dan
